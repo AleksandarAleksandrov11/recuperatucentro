@@ -1,0 +1,73 @@
+{
+  "name": "recuperatucentro-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing de captación para Meta Ads de Recupera tu Centro (Lorena Ibáñez).",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/preview.mjs",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate:html": "html-validate \"dist/client/**/*.html\"",
+    "test": "npm run test:unit && npm run test:apps-script",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:apps-script": "node --test apps-script/test/code.test.mjs",
+    "test:static": "node --test \"tests/static/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "fotos": "node scripts/fotos.mjs",
+    "qa": "node scripts/qa.mjs",
+    "qa:build": "node scripts/qa-build.mjs",
+    "qa:server": "node scripts/qa-server.mjs",
+    "qa:lighthouse": "node scripts/lighthouse.mjs",
+    "qa:nav": "node scripts/nav-audit.mjs",
+    "qa:browsers": "node scripts/mobile-browsers.mjs",
+    "qa:pixel": "node scripts/pixel-check.mjs",
+    "qa:sheets": "node scripts/sheets-e2e.mjs",
+    "qa:contrast": "node scripts/contrast.mjs",
+    "qa:capturas": "node scripts/capturas.mjs",
+    "csp": "node scripts/csp-hash.mjs"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^9.0.5",
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "@fontsource/lato": "^5.2.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "astro": "^5.18.2",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/node": "^9.5.5",
+    "@axe-core/playwright": "^4.13.0",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.4",
+    "chrome-launcher": "^1.2.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.12.0",
+    "html-validate": "^9.7.1",
+    "lighthouse": "^13.5.0",
+    "path-to-regexp": "^6.3.0",
+    "prettier": "^3.9.9",
+    "prettier-plugin-astro": "^1.1.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.70.1"
+  },
+  "overrides": {
+    "sharp": "$sharp",
+    "path-to-regexp": "$path-to-regexp",
+    "playwright-core": "1.63.0",
+    "vite": "6.4.3"
+  }
+}
