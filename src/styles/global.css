@@ -1,0 +1,451 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Tokens de marca (sacados de recuperatucentro.com y del webinar)     */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --petroleo: #023b45; /* color principal: titulares, fondos oscuros */
+  --petroleo-2: #0b4d58; /* hover y fondos oscuros secundarios */
+  --petroleo-3: #012f37; /* footer (un punto más oscuro que el cierre) */
+  --oro: #c0a058; /* acento: líneas finas, progreso, botón sobre petróleo */
+  --oro-hover: #a9893f;
+  --oro-claro: #d4b978; /* hover del botón oro sobre petróleo */
+  --arena: #ded0a9; /* acento claro sobre petróleo */
+  --crema: #f6f1ea; /* fondo principal */
+  --lino: #ebe1d8; /* fondo alterno */
+  --rosa-empolvado: #e4c0b6;
+  --tinta: #1f2a2c; /* texto */
+  --tinta-suave: #5b6365; /* texto secundario */
+  --blanco: #ffffff;
+  /* Texto secundario sobre petróleo (contraste comprobado en scripts/contrast.mjs). */
+  --claro-suave: #c9d3d2;
+  --linea: rgba(2, 59, 69, 0.14);
+  --linea-oscura: rgba(222, 208, 169, 0.22);
+
+  --font-titular: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --font-texto: 'Lato', 'Lato Fallback', 'Helvetica Neue', Arial, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radio: 20px;
+  --radio-sm: 14px;
+  --header-h: 60px;
+  --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --section-y: 80px;
+  --ancho: 1120px;
+  --sticky-h: 0px;
+
+  color-scheme: light;
+}
+
+@media (width >= 768px) {
+  :root {
+    --header-h: 72px;
+    --gutter: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --section-y: 128px;
+    --radio: 24px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --section-y: 152px;
+  }
+}
+
+@media (width < 360px) {
+  :root {
+    --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+
+/* Fuentes de reserva con métrica ajustada: el cambio de fuente no mueve nada (CLS).
+   Valores medidos con scripts/font-metrics.mjs. */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src:
+    local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
+  font-weight: 600;
+  size-adjust: 92%;
+  ascent-override: 100%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Lato Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'), local('Helvetica');
+  size-adjust: 97%;
+  ascent-override: 101%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-petroleo: var(--petroleo);
+  --color-petroleo-2: var(--petroleo-2);
+  --color-oro: var(--oro);
+  --color-arena: var(--arena);
+  --color-crema: var(--crema);
+  --color-lino: var(--lino);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-blanco: var(--blanco);
+  --font-serif: var(--font-titular);
+  --font-sans: var(--font-texto);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    background: var(--crema);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--crema);
+    color: var(--tinta);
+    font-family: var(--font-texto);
+    font-size: 1.0625rem; /* 17 px */
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  @media (width >= 768px) {
+    body {
+      font-size: 1.125rem; /* 18 px */
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titular);
+    font-weight: 600;
+    color: var(--petroleo);
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  img,
+  picture {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  ::selection {
+    background: var(--arena);
+    color: var(--petroleo);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--petroleo);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  [data-tema='oscuro'] :focus-visible {
+    outline-color: var(--arena);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilidades de maquetación                                           */
+/* ------------------------------------------------------------------ */
+
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+
+.seccion {
+  padding-block: var(--section-y);
+}
+
+.seccion--lino {
+  background: var(--lino);
+}
+
+.seccion--petroleo {
+  background: var(--petroleo);
+  color: var(--crema);
+}
+
+.seccion--petroleo h2,
+.seccion--petroleo h3 {
+  color: var(--crema);
+}
+
+.titular {
+  font-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem); /* 30 px → 48 px */
+  max-width: 20ch;
+}
+
+.entradilla {
+  margin-top: 20px;
+  max-width: 34rem;
+  color: var(--tinta-suave);
+  font-size: 1.0625rem;
+}
+
+@media (width >= 768px) {
+  .entradilla {
+    margin-top: 24px;
+    font-size: 1.1875rem;
+  }
+}
+
+.seccion--petroleo .entradilla {
+  color: var(--claro-suave);
+}
+
+.texto {
+  max-width: 62ch;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Línea fina dorada: el único adorno de la web. */
+.filete {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--oro);
+  border: 0;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Botones                                                             */
+/* ------------------------------------------------------------------ */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--petroleo);
+  color: var(--blanco);
+  font-family: var(--font-texto);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+.boton:hover {
+  background: var(--petroleo-2);
+}
+
+.boton:active {
+  transform: translateY(1px);
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+@media (width >= 640px) {
+  .boton--ancho {
+    width: auto;
+  }
+}
+
+/* Sobre petróleo: oro con texto petróleo (contraste AA). */
+.boton--oro {
+  background: var(--oro);
+  color: var(--petroleo);
+}
+
+.boton--oro:hover {
+  background: var(--oro-claro);
+}
+
+[data-tema='oscuro'] .boton--oro:focus-visible {
+  outline-color: var(--arena);
+}
+
+.boton[disabled],
+.boton[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+/* Secundario: enlace con subrayado fino. */
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--petroleo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--oro);
+  transition: text-decoration-color 0.2s var(--ease);
+}
+
+.enlace:hover {
+  text-decoration-color: currentColor;
+}
+
+[data-tema='oscuro'] .enlace {
+  color: var(--arena);
+}
+
+/* CTA al final de cada sección. */
+.cta-seccion {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+@media (width >= 768px) {
+  .cta-seccion {
+    margin-top: 56px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Fotos                                                               */
+/* ------------------------------------------------------------------ */
+
+.foto {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--lino);
+}
+
+.foto picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Trazo fino dorado de las listas (posición en px enteros: nítido en todas las pantallas). */
+.lista-trazo {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.lista-trazo > li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.lista-trazo > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 14px;
+  height: 1px;
+  background: var(--oro);
+}
+
+@media (width >= 768px) {
+  .lista-trazo > li::before {
+    top: 14px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Aparición suave de secciones (solo con JS y sin reduced motion)     */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-aparecer] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+
+  .js [data-aparecer].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,72 @@
+---
+/**
+ * /gracias: solo para el envío sin JavaScript (con JS, la gracias sale en la tarjeta). Se genera
+ * en el servidor: lee la cookie corta que deja /api/lead y abre WhatsApp sola con
+ * <meta http-equiv="refresh"> al cabo de 1 segundo, con el mensaje escrito. Sin botones ni
+ * enlaces a WhatsApp; el número aparece como texto normal por si no se abre.
+ */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { SITE } from '../config/site';
+import { THANKS_COOKIE, decodeThanks, thanksWhatsappUrl } from '../lib/thanks';
+
+export const prerender = false;
+
+const data = decodeThanks(Astro.cookies.get(THANKS_COOKIE)?.value ?? '');
+const waUrl = thanksWhatsappUrl(data);
+Astro.response.headers.set('cache-control', 'no-store');
+---
+
+<Base
+  title="Gracias · Recupera tu Centro"
+  description="Tu mensaje está en camino."
+  path="/gracias"
+  noindex
+>
+  <meta slot="preload" http-equiv="refresh" content={`1;url=${waUrl}`} />
+  <main id="contenido" class="gracias-pag">
+    <div class="contenedor gracias-pag__dentro">
+      <Logo />
+      <span class="filete" aria-hidden="true"></span>
+      <h1 class="gracias-pag__titulo">{data ? `Gracias, ${data.nombre}.` : 'Gracias.'}</h1>
+      <p class="gracias-pag__texto">Te abro WhatsApp para que me escribas y empezamos a hablar.</p>
+      <p class="gracias-pag__planb">
+        Si no se ha abierto WhatsApp, escríbeme al{' '}
+        <span class="nowrap">{SITE.whatsappVisible}</span>
+      </p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .gracias-pag {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 64px;
+  }
+
+  .gracias-pag__dentro {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    max-width: calc(36rem + var(--gutter) * 2);
+  }
+
+  .gracias-pag__titulo {
+    margin-top: 8px;
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  }
+
+  .gracias-pag__texto {
+    font-size: 1.1875rem;
+  }
+
+  .gracias-pag__planb {
+    color: var(--tinta-suave);
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+</style>

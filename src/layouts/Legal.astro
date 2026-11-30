@@ -1,0 +1,152 @@
+---
+/** Páginas legales: cabecera sencilla con enlace de vuelta, texto legible y footer. */
+import Base from './Base.astro';
+import Logo from '../components/Logo.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+}
+
+const { title, description, path, heading } = Astro.props;
+---
+
+<Base title={title} description={description} path={path} robots="noindex, follow">
+  <header class="legal-cab">
+    <div class="contenedor legal-cab__fila">
+      <a href="/" class="legal-cab__logo" aria-label="Recupera tu Centro, volver a la web">
+        <Logo />
+      </a>
+      <a href="/" class="enlace legal-cab__volver">
+        Volver a la web
+      </a>
+    </div>
+  </header>
+  <main id="contenido" class="legal">
+    <article class="contenedor legal__dentro">
+      <h1 class="legal__titulo">{heading}</h1>
+      <div class="prosa">
+        <slot />
+      </div>
+      <p class="legal__fecha">Última actualización: {SITE.legal.ultimaActualizacion}</p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal-cab {
+    border-bottom: 1px solid var(--linea);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .legal-cab__fila {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .legal-cab__logo {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  @media (width < 420px) {
+    .legal-cab__volver {
+      font-size: 0.9375rem;
+    }
+
+    .legal-cab__logo :global(.logo__texto) {
+      display: none;
+    }
+  }
+
+  .legal {
+    padding-block: 56px 96px;
+  }
+
+  .legal__dentro {
+    max-width: calc(66ch + var(--gutter) * 2);
+  }
+
+  .legal__titulo {
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  }
+
+  .prosa {
+    margin-top: 32px;
+  }
+
+  .prosa :global(h2) {
+    margin: 40px 0 12px;
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  }
+
+  .prosa :global(h3) {
+    margin: 28px 0 8px;
+    font-size: 1.375rem;
+  }
+
+  .prosa :global(p),
+  .prosa :global(ul),
+  .prosa :global(ol),
+  .prosa :global(table) {
+    margin: 0 0 16px;
+  }
+
+  .prosa :global(ul),
+  .prosa :global(ol) {
+    padding-left: 1.25em;
+  }
+
+  .prosa :global(li) {
+    margin-bottom: 6px;
+  }
+
+  .prosa :global(a) {
+    color: var(--petroleo);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .prosa :global(.tabla) {
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+
+  .prosa :global(table) {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .prosa :global(th),
+  .prosa :global(td) {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--linea);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prosa :global(.destacado) {
+    padding: 16px 20px;
+    border-radius: var(--radio-sm);
+    background: var(--lino);
+  }
+
+  .legal__fecha {
+    margin-top: 48px;
+    font-size: 0.9375rem;
+    color: var(--tinta-suave);
+  }
+</style>

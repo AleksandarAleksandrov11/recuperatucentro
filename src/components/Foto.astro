@@ -1,0 +1,39 @@
+---
+/**
+ * Foto con <picture> AVIF + WebP, srcset y sizes. Solo la del hero va con prioridad.
+ * El encuadre (object-position) viene de src/data/fotos.ts.
+ */
+import { Picture } from 'astro:assets';
+import type { Foto } from '../data/fotos';
+
+interface Props {
+  foto: Foto;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+  class?: string;
+}
+const {
+  foto,
+  sizes,
+  widths = [480, 640, 768, 960, 1200, 1600],
+  priority = false,
+  class: className,
+} = Astro.props;
+const usable = widths.filter((w) => w <= foto.src.width);
+---
+
+<Picture
+  src={foto.src}
+  alt={foto.alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={usable}
+  sizes={sizes}
+  quality={62}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  class={className}
+  style={`object-position: ${foto.position}`}
+/>

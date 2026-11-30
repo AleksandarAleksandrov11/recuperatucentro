@@ -1,0 +1,156 @@
+---
+/**
+ * Footer: logo, quién es Lorena, aviso sanitario, legales (pestaña nueva) y "Configurar cookies".
+ * Sin redes, WhatsApp, email ni teléfono: ninguna salida antes de enviar el formulario.
+ */
+import Logo from './Logo.astro';
+import { SITE } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="pie" data-tema="oscuro">
+  <div class="contenedor">
+    <div class="pie__arriba">
+      <Logo tono="claro" />
+      <p class="pie__quien">
+        Lorena Ibáñez acompaña a mujeres que repiten patrones familiares a ver su origen y soltarlo.
+      </p>
+    </div>
+    <hr class="pie__linea" />
+    <p class="pie__aviso">
+      El acompañamiento de Lorena Ibáñez no es un tratamiento sanitario ni psicológico y no
+      sustituye la atención médica o psicológica. Si estás en tratamiento, no lo abandones.
+    </p>
+    <div class="pie__abajo">
+      <ul class="pie__legal">
+        <li>
+          <a href="/aviso-legal" target="_blank" rel="noopener">
+            Aviso legal
+          </a>
+        </li>
+        <li>
+          <a href="/privacidad" target="_blank" rel="noopener">
+            Privacidad
+          </a>
+        </li>
+        <li>
+          <a href="/cookies" target="_blank" rel="noopener">
+            Cookies
+          </a>
+        </li>
+        <li>
+          <button type="button" class="pie__cookies" data-abrir-cookies>
+            Configurar cookies
+          </button>
+        </li>
+      </ul>
+      <p class="pie__copy">
+        © {year} {SITE.legal.titular}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--petroleo-3);
+    color: var(--claro-suave);
+    padding: 56px 0 calc(32px + var(--hueco-sticky, 0px) + env(safe-area-inset-bottom));
+    font-size: 0.9375rem;
+  }
+
+  @media (width < 768px) {
+    .pie {
+      --hueco-sticky: 84px;
+    }
+  }
+
+  .pie__arriba {
+    display: grid;
+    gap: 16px;
+  }
+
+  .pie__quien {
+    max-width: 34rem;
+  }
+
+  .pie__linea {
+    margin: 28px 0 24px;
+    border: 0;
+    border-top: 1px solid var(--linea-oscura);
+  }
+
+  .pie__aviso {
+    max-width: 48rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .pie__abajo {
+    margin-top: 24px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .pie__legal {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .pie__legal a,
+  .pie__cookies {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--crema);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(246, 241, 234, 0.35);
+  }
+
+  .pie__cookies {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .pie__legal a:hover,
+  .pie__cookies:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .pie__copy {
+    font-size: 0.875rem;
+  }
+
+  @media (width >= 768px) {
+    .pie {
+      padding-top: 72px;
+    }
+
+    .pie__arriba {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .pie__quien {
+      justify-self: end;
+      text-align: right;
+    }
+
+    .pie__abajo {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>

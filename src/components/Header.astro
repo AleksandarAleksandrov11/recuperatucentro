@@ -1,0 +1,92 @@
+---
+/** Header fijo: logotipo y un único CTA. Sin menú. El borde aparece al hacer scroll (boot.ts). */
+import Logo from './Logo.astro';
+import CtaLink from './CtaLink.astro';
+---
+
+<div class="centinela" data-centinela aria-hidden="true"></div>
+<header class="header" data-header>
+  <div class="contenedor header__fila">
+    <a href="#inicio" class="header__logo" aria-label="Recupera tu Centro, ir al inicio">
+      <Logo />
+    </a>
+    <CtaLink location="header" class="header__cta">
+      <span class="header__cta-largo">Hablar con Lorena</span>
+      <span class="header__cta-corto">Hablemos</span>
+    </CtaLink>
+  </div>
+</header>
+
+<style>
+  .centinela {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 8px;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding-top: env(safe-area-inset-top);
+    background: var(--crema);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease);
+  }
+
+  .header:global(.is-scrolled) {
+    border-bottom-color: var(--linea);
+  }
+
+  .header__fila {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header__logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .header__fila :global(.header__cta) {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 0.9375rem;
+    flex: none;
+  }
+
+  .header__cta-corto {
+    display: none;
+  }
+
+  /* Móviles: el botón se acorta antes de pisar el logo o partirse en dos líneas. */
+  @media (width < 420px) {
+    .header__fila :global(.header__cta) {
+      padding: 0 16px;
+    }
+
+    .header__cta-largo {
+      display: none;
+    }
+
+    .header__cta-corto {
+      display: inline;
+    }
+  }
+
+  @media (width >= 768px) {
+    .header__fila :global(.header__cta) {
+      min-height: 48px;
+      padding: 0 26px;
+      font-size: 1rem;
+    }
+  }
+</style>

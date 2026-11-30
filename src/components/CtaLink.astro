@@ -1,0 +1,39 @@
+---
+/**
+ * Todos los CTA de la página: enlaces al formulario (#formulario). Sin JS funcionan como un ancla;
+ * con JS (src/scripts/cta.ts) hacen scroll suave, enfocan la pregunta pendiente y registran
+ * cta_click con su location.
+ */
+interface Props {
+  location:
+    | 'header'
+    | 'hero'
+    | 'pains'
+    | 'method'
+    | 'testimonials'
+    | 'about'
+    | 'forwho'
+    | 'faq'
+    | 'closing'
+    | 'sticky';
+  variante?: 'principal' | 'oro' | 'enlace';
+  ancho?: boolean;
+  class?: string;
+  tabindex?: number;
+}
+const { location, variante = 'principal', ancho = false, class: className, tabindex } = Astro.props;
+---
+
+<a
+  href="#formulario"
+  data-cta={location}
+  tabindex={tabindex}
+  class:list={[
+    variante === 'enlace' ? 'enlace' : 'boton',
+    variante === 'oro' && 'boton--oro',
+    ancho && 'boton--ancho',
+    className,
+  ]}
+>
+  <slot />
+</a>

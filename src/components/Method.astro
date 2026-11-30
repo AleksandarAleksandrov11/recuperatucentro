@@ -1,0 +1,200 @@
+---
+/** Saber no es liberar: por qué entender no basta, los dos pilares y qué incluye el proceso. */
+import CtaLink from './CtaLink.astro';
+import Foto from './Foto.astro';
+import { FOTOS } from '../data/fotos';
+
+const INCLUYE = [
+  'Tu carta natal, para entender tu diseño original.',
+  'Constelaciones familiares, para devolver las cargas a quien corresponden.',
+  'Trabajo con tu niña interior y tu autoridad interna, para poner límites sin culpa.',
+  'Sanación akáshica, para cortar lazos kármicos y cancelar votos de sacrificio.',
+  'Flores de Bach, Reiki y Yoga Nidra, para que tu cuerpo integre el cambio con suavidad.',
+];
+---
+
+<section
+  class="seccion seccion--petroleo metodo"
+  data-tema="oscuro"
+  aria-labelledby="metodo-titulo"
+>
+  <div class="contenedor">
+    <div class="metodo__intro" data-aparecer>
+      <div class="metodo__texto">
+        <h2 id="metodo-titulo" class="titular">
+          Saber no es liberar
+        </h2>
+        <div class="metodo__parrafos">
+          <p>
+            Entender de dónde viene lo que te pasa es un primer paso. Pero la información se queda
+            en la cabeza, y el patrón vive en el cuerpo, en el sistema nervioso y en el
+            inconsciente.
+          </p>
+          <p>
+            El inconsciente elige lo conocido, aunque duela, porque lo familiar se siente seguro.
+            Por eso, cuando un proceso se queda en lo mental, llegan los falsos cierres: crees que
+            has avanzado, el patrón vuelve y aparece esa sensación de «ya lo he probado todo».
+          </p>
+        </div>
+      </div>
+      <div class="foto metodo__foto">
+        <Foto
+          foto={FOTOS.metodo}
+          sizes="(min-width: 1024px) 440px, (min-width: 768px) 40vw, 100vw"
+        />
+      </div>
+    </div>
+
+    <div class="pilares">
+      <article class="pilar" data-aparecer>
+        <h3 class="pilar__titulo">Desvelar el Pacto Inconsciente</h3>
+        <p>
+          Construimos juntas el mapa de tu bloqueo, pieza a pieza, respetando tus tiempos y tu
+          historia. No aplico una plantilla: uso la astrología, tu árbol genealógico, la
+          bioneuroemoción y las constelaciones familiares según lo que necesites. A veces la
+          respuesta está en tu carta natal; otras, en una lealtad con tus ancestros que cargas sin
+          saberlo.
+        </p>
+      </article>
+      <article class="pilar" data-aparecer>
+        <h3 class="pilar__titulo">Anclaje de Frecuencia Original</h3>
+        <p>
+          Saber por qué te pasa algo no es lo mismo que dejar de sentirlo. Trabajamos sobre el nudo
+          que hemos visto hasta integrarlo en el cuerpo, para cerrar lo que otras terapias dejan
+          abierto y no quedarte en el entendimiento mental.
+        </p>
+      </article>
+    </div>
+
+    <div class="incluye" data-aparecer>
+      <div>
+        <h3 class="incluye__titulo">Qué incluye tu proceso</h3>
+        <p class="incluye__sub">Unos tres meses, hecho a tu medida.</p>
+      </div>
+      <ul class="incluye__lista lista-trazo">
+        {INCLUYE.map((i) => (
+          <li>{i}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="cta-seccion">
+      <CtaLink location="method" variante="oro" ancho>
+        Quiero hablar con Lorena
+      </CtaLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .metodo__intro {
+    display: grid;
+    gap: 40px;
+  }
+
+  .metodo__parrafos {
+    margin-top: 24px;
+    display: grid;
+    gap: 16px;
+    max-width: 36rem;
+    color: var(--claro-suave);
+  }
+
+  .metodo__parrafos p:first-child {
+    color: var(--crema);
+    font-size: 1.125rem;
+  }
+
+  .metodo__foto {
+    aspect-ratio: 4 / 3;
+    background: var(--petroleo-2);
+  }
+
+  @media (width >= 768px) {
+    .metodo__intro {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .metodo__foto {
+      aspect-ratio: 4 / 5;
+    }
+
+    .metodo__parrafos {
+      margin-top: 32px;
+      gap: 20px;
+    }
+
+    .metodo__parrafos p:first-child {
+      font-size: 1.25rem;
+    }
+  }
+
+  .pilares {
+    margin-top: 64px;
+    display: grid;
+    gap: 40px;
+  }
+
+  .pilar {
+    padding-top: 24px;
+    border-top: 1px solid var(--linea-oscura);
+    color: var(--claro-suave);
+  }
+
+  .pilar__titulo {
+    margin: 0 0 14px;
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    color: var(--crema);
+  }
+
+  .pilar p:last-child {
+    max-width: 40rem;
+  }
+
+  @media (width >= 768px) {
+    .pilares {
+      margin-top: 96px;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+  }
+
+  .incluye {
+    margin-top: 64px;
+    padding: 28px 24px;
+    border-radius: var(--radio);
+    background: var(--petroleo-2);
+  }
+
+  .incluye__titulo {
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    color: var(--crema);
+  }
+
+  .incluye__sub {
+    margin-top: 6px;
+    color: var(--arena);
+  }
+
+  .incluye__lista {
+    margin-top: 20px;
+    color: var(--crema);
+  }
+
+  @media (width >= 768px) {
+    .incluye {
+      margin-top: 96px;
+      padding: 48px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 48px;
+    }
+
+    .incluye__lista {
+      margin-top: 0;
+      gap: 14px;
+    }
+  }
+</style>

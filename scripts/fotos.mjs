@@ -19,7 +19,12 @@ const OUT = 'src/assets/fotos';
 const FOTOS = [
   // Mujer sentada junto a la ventana, con una taza (Pexels 11012771).
   { file: 'pexels-11012771.jpg', out: 'hero-movil.jpg', crop: [0, 0.25, 1, 0.5], width: 1600 },
-  { file: 'pexels-11012771.jpg', out: 'hero-escritorio.jpg', crop: [0, 0.1, 1, 0.8333], width: 1800 },
+  {
+    file: 'pexels-11012771.jpg',
+    out: 'hero-escritorio.jpg',
+    crop: [0, 0.1, 1, 0.8333],
+    width: 1800,
+  },
   // Libreta y taza de té (Pexels 3363111).
   { file: 'pexels-3363111.jpg', out: 'te-suena.jpg', crop: [0, 0, 1, 1], width: 2000 },
   // Luz entre los árboles (Pexels 7512583).
@@ -50,7 +55,11 @@ for (const f of FOTOS) {
 }
 
 // Capturas reales de testimonios (WhatsApp) de la web anterior de Lorena.
-const CAPTURAS = ['testimonio-whatsapp-1.jpg', 'testimonio-whatsapp-2.jpg', 'testimonio-whatsapp-3.jpg'];
+const CAPTURAS = [
+  'testimonio-whatsapp-1.jpg',
+  'testimonio-whatsapp-2.jpg',
+  'testimonio-whatsapp-3.jpg',
+];
 await mkdir('src/assets/testimonios', { recursive: true });
 for (const c of CAPTURAS) {
   await sharp(`source/web-anterior/${c}`)

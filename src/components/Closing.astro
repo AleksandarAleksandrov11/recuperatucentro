@@ -1,0 +1,98 @@
+---
+/** Cierre: fondo petróleo con foto, las preguntas del final del webinar, la guía y el CTA. */
+import CtaLink from './CtaLink.astro';
+import Foto from './Foto.astro';
+import { FOTOS } from '../data/fotos';
+import { SITE } from '../config/site';
+---
+
+<section
+  class="seccion seccion--petroleo cierre"
+  data-tema="oscuro"
+  aria-labelledby="cierre-titulo"
+>
+  <div class="contenedor cierre__grid">
+    <div class="foto cierre__foto" data-aparecer>
+      <Foto foto={FOTOS.cierre} sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, 100vw" />
+    </div>
+    <div class="cierre__texto" data-aparecer>
+      <h2 id="cierre-titulo" class="titular cierre__titulo">
+        ¿Te imaginas mirarte hacia dentro en tres meses y reconocerte con amor?
+      </h2>
+      <p class="cierre__sub">
+        Dejar de reaccionar en automático, poner límites sin culpa y saber quién eres más allá de
+        tus roles. Empezamos con una conversación.
+      </p>
+      <p class="cierre__regalo">
+        Al hablar conmigo te regalo la guía <em>{SITE.regalo.titulo}</em>, con ejercicios para
+        empezar a soltar lo que no te pertenece.
+      </p>
+      <div class="cta-seccion">
+        <CtaLink location="closing" variante="oro" ancho>
+          Quiero hablar con Lorena
+        </CtaLink>
+        <p class="cierre__plazas">
+          Respondo personalmente a cada mensaje, por eso las plazas para estas conversaciones son
+          limitadas.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cierre__grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  .cierre__foto {
+    aspect-ratio: 4 / 3;
+    background: var(--petroleo-2);
+  }
+
+  .cierre__titulo {
+    max-width: 21ch;
+  }
+
+  .cierre__sub {
+    margin-top: 24px;
+    max-width: 34rem;
+    color: var(--crema);
+    font-size: 1.125rem;
+  }
+
+  .cierre__regalo {
+    margin-top: 20px;
+    padding-top: 20px;
+    max-width: 34rem;
+    border-top: 1px solid var(--linea-oscura);
+    color: var(--claro-suave);
+  }
+
+  .cierre__regalo em {
+    color: var(--arena);
+  }
+
+  .cierre__plazas {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: var(--claro-suave);
+  }
+
+  @media (width >= 768px) {
+    .cierre__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(48px, 7vw, 112px);
+      align-items: center;
+    }
+
+    .cierre__foto {
+      aspect-ratio: 4 / 5;
+    }
+
+    .cierre__sub {
+      font-size: 1.25rem;
+    }
+  }
+</style>

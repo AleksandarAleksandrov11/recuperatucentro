@@ -1,0 +1,60 @@
+---
+/**
+ * Logotipo tipográfico: "Recupera tu Centro" en Cormorant con un símbolo mínimo (un círculo fino
+ * con un punto en el centro). Provisional hasta tener el logo oficial (PENDIENTES.md).
+ */
+interface Props {
+  /** claro = para fondos petróleo. */
+  tono?: 'oscuro' | 'claro';
+  class?: string;
+}
+const { tono = 'oscuro', class: className } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${tono}`, className]}>
+  <svg class="logo__marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <circle cx="12" cy="12" r="3" class="logo__punto"></circle>
+  </svg>
+  <span class="logo__texto">Recupera tu Centro</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--petroleo);
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: 1.3125rem; /* 21 px */
+    line-height: 1;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+  }
+
+  .logo--claro {
+    color: var(--crema);
+  }
+
+  .logo__marca {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+
+  .logo__punto {
+    fill: var(--oro);
+  }
+
+  @media (width >= 768px) {
+    .logo {
+      font-size: 1.5rem;
+    }
+
+    .logo__marca {
+      width: 26px;
+      height: 26px;
+    }
+  }
+</style>

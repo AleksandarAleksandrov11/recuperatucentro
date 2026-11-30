@@ -1,0 +1,93 @@
+---
+/**
+ * Quién soy. La imagen es un espacio tranquilo sin persona: el encuadre vertical está preparado
+ * para el retrato de Lorena (src/assets/fotos/quien-soy.jpg, ver PENDIENTES.md).
+ */
+import CtaLink from './CtaLink.astro';
+import Foto from './Foto.astro';
+import { FOTOS } from '../data/fotos';
+---
+
+<section class="seccion seccion--lino sobre" aria-labelledby="sobre-titulo">
+  <div class="contenedor sobre__grid">
+    <div class="foto sobre__foto" data-aparecer>
+      <Foto
+        foto={FOTOS.quienSoy}
+        sizes="(min-width: 1024px) 460px, (min-width: 768px) 42vw, 100vw"
+      />
+    </div>
+    <div class="sobre__texto" data-aparecer>
+      <h2 id="sobre-titulo" class="titular">
+        Soy Lorena Ibáñez
+      </h2>
+      <p class="sobre__rol">Bioneuroconsteladora especializada en astrogeneracional.</p>
+      <div class="sobre__parrafos">
+        <p>
+          Durante años me formé en astrología, bioneuroemoción, constelaciones familiares y
+          registros akáshicos, y cometí el error de aplicarlas por separado.
+        </p>
+        <p>
+          Vi que muchas mujeres entendían perfectamente de dónde venía su dolor y aun así seguían
+          repitiéndolo. Por eso creé Recupera tu Centro: un proceso a medida que va al origen y lo
+          integra en el cuerpo.
+        </p>
+        <p>
+          No te voy a dar respuestas fáciles ni píldoras mágicas. Te voy a dar herramientas para que
+          dejes de repetir guiones ajenos y escribas tu propia vida.
+        </p>
+      </div>
+      <div class="cta-seccion">
+        <CtaLink location="about" ancho>
+          Quiero hablar con Lorena
+        </CtaLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre__grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  .sobre__foto {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    background: var(--crema);
+  }
+
+  .sobre__rol {
+    margin-top: 12px;
+    color: var(--tinta-suave);
+    font-size: 1.0625rem;
+  }
+
+  .sobre__parrafos {
+    margin-top: 28px;
+    display: grid;
+    gap: 16px;
+    max-width: 34rem;
+  }
+
+  @media (width >= 768px) {
+    .sobre__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(48px, 7vw, 112px);
+      align-items: center;
+    }
+
+    .sobre__foto {
+      max-height: none;
+    }
+
+    .sobre__rol {
+      font-size: 1.1875rem;
+    }
+
+    .sobre__parrafos {
+      margin-top: 36px;
+      gap: 20px;
+    }
+  }
+</style>

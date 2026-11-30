@@ -1,0 +1,125 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE, legalValue } from '../config/site';
+
+const L = SITE.legal;
+---
+
+<Legal
+  title="Política de privacidad · Recupera tu Centro"
+  description="Cómo se tratan los datos que envías en el formulario de recuperatucentro.com."
+  path="/privacidad"
+  heading="Política de privacidad"
+>
+  <p>
+    Esta política explica qué datos se recogen en esta web, para qué y qué derechos tienes. Está
+    escrita para que se entienda: si tienes cualquier duda, pregunta.
+  </p>
+
+  <h2>Responsable del tratamiento</h2>
+  <ul>
+    <li>
+      Responsable: {L.titular} ({L.nombreComercial})
+    </li>
+    <li>NIF: {legalValue(L.nif, 'NIF')}</li>
+    <li>Domicilio: {legalValue(L.domicilio, 'Domicilio')}</li>
+    <li>Correo electrónico: {legalValue(L.email, 'Email de contacto')}</li>
+  </ul>
+  <!-- TODO (legal): completar NIF, domicilio y email en src/config/site.ts (PENDIENTES.md). -->
+
+  <h2>Qué datos se recogen</h2>
+  <p>Cuando rellenas el formulario:</p>
+  <ul>
+    <li>Tu nombre y tu número de WhatsApp.</li>
+    <li>
+      Tus respuestas a dos preguntas: qué es lo que más se repite en tu vida y si has hecho antes
+      terapia o algún proceso personal.
+    </li>
+    <li>
+      Datos técnicos de la visita: el anuncio o la campaña de la que vienes (parámetros UTM), el
+      tipo de dispositivo y la página desde la que envías el formulario.
+    </li>
+  </ul>
+  <p>
+    Las respuestas del formulario pueden revelar aspectos personales de tu vida. Solo las ve
+    {L.titular} (y la persona que gestiona su web y sus anuncios, como encargada) y no se comparten
+    con Meta ni con ninguna otra empresa.
+  </p>
+
+  <h2>Para qué se usan</h2>
+  <ul>
+    <li>
+      Para contactarte por WhatsApp, responder a tu solicitud y hablar contigo sobre tu situación y
+      sobre si el acompañamiento es para ti.
+    </li>
+    <li>
+      Para saber qué anuncios funcionan (de qué campaña llega cada solicitud) y, si aceptas las
+      cookies de marketing, medir los anuncios de Meta.
+    </li>
+  </ul>
+  <p>No se toman decisiones automatizadas ni se elaboran perfiles con tus respuestas.</p>
+
+  <h2>Base legal</h2>
+  <p>
+    Tu consentimiento, que das al marcar la casilla y enviar el formulario, y la aplicación de
+    medidas precontractuales a petición tuya (responder a tu solicitud). Puedes retirar el
+    consentimiento cuando quieras, sin que eso afecte a lo tratado antes.
+  </p>
+  <p>
+    Cuando envías el formulario, para medir los anuncios se comunica a Meta que se ha producido una
+    solicitud (evento «Lead»), junto con tu nombre y tu teléfono cifrados de forma irreversible
+    (SHA-256) para que Meta pueda relacionarla con un anuncio. Nunca se envían tus respuestas.
+    <!-- TODO (legal): revisar la base legal del envío del Lead a Meta por la API de conversiones
+    (consentimiento del formulario o interés legítimo) y si debe ser una casilla aparte. -->
+  </p>
+
+  <h2>Cuánto tiempo se guardan</h2>
+  <p>
+    Mientras haya una conversación o una relación contigo y, si no llegas a empezar el proceso, como
+    máximo 12 meses desde tu solicitud. Después se borran, salvo lo que haya que conservar por
+    obligación legal.
+    <!-- TODO (legal): confirmar el plazo de conservación con Aleks y Lorena. -->
+  </p>
+
+  <h2>Quién más trata tus datos (encargados del tratamiento)</h2>
+  <p>
+    No se ceden tus datos a terceros salvo obligación legal. Para que la web funcione se usan estos
+    proveedores, que solo tratan los datos siguiendo instrucciones y con las garantías del RGPD:
+  </p>
+  <ul>
+    <li>Vercel Inc. (alojamiento de la web y estadísticas de visitas sin cookies).</li>
+    <li>Google (Google Sheets y Gmail, donde se guardan las solicitudes y llega el aviso).</li>
+    <li>
+      Meta Platforms Ireland (píxel de Meta, solo si aceptas las cookies de marketing, y API de
+      conversiones para el evento de solicitud descrito arriba).
+    </li>
+    <li>WhatsApp (la conversación, cuando decides escribir a {L.titular}).</li>
+  </ul>
+  <p>
+    Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo (por
+    ejemplo, en Estados Unidos). Lo hacen con las garantías previstas en el RGPD, como el Marco de
+    Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.
+  </p>
+
+  <h2>Tus derechos</h2>
+  <p>
+    Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del
+    tratamiento y la portabilidad de tus datos, y retirar tu consentimiento, escribiendo a
+    {legalValue(L.email, 'Email de contacto')} con una copia de tu documento de identidad. Si crees
+    que no se han atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección
+    de Datos (
+    <a href="https://www.aepd.es/" target="_blank" rel="noopener">
+      www.aepd.es
+    </a>
+    ).
+  </p>
+
+  <h2>Seguridad</h2>
+  <p>
+    La web funciona con conexión cifrada (HTTPS), el formulario se guarda en una hoja privada y se
+    aplican medidas razonables para proteger tus datos.
+  </p>
+
+  <h2>Menores</h2>
+  <p>Esta web está dirigida a personas mayores de 18 años.</p>
+</Legal>

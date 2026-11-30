@@ -1,0 +1,89 @@
+---
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/lato/latin-400.css';
+import '@fontsource/lato/latin-700.css';
+import '../styles/global.css';
+import cormorant600 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+import lato400 from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
+import CookieBanner from '../components/CookieBanner.astro';
+import { SITE, SEO, isPending } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Ruta canónica: "/" o "/privacidad". */
+  path?: string;
+  noindex?: boolean;
+  /** Meta robots explícito (tiene prioridad). */
+  robots?: string;
+  /** Solo la home: manda las visitas a la API de conversiones (con consentimiento). */
+  landing?: boolean;
+  jsonLd?: Record<string, unknown>;
+  /** Precargas extra (la foto del hero). */
+  preload?: { href: string; as: string; type?: string; imagesrcset?: string; media?: string }[];
+}
+
+const {
+  title = SEO.title,
+  description = SEO.description,
+  path = Astro.url.pathname,
+  noindex = false,
+  robots: robotsProp,
+  landing = false,
+  jsonLd,
+} = Astro.props;
+
+const canonical = path === '/' ? `${SITE.url}/` : `${SITE.url}${path.replace(/\/+$/, '')}`;
+const robots = SITE.noindex || noindex ? 'noindex, nofollow' : (robotsProp ?? 'index, follow');
+const ogImage = `${SITE.url}/og.jpg`;
+const ogAlt = 'Recupera tu Centro, con Lorena Ibáñez. Deja de repetir lo que no es tuyo.';
+const pixelId = isPending(SITE.metaPixelId) ? undefined : SITE.metaPixelId;
+---
+
+<!doctype html>
+<html lang="es" data-pixel-id={pixelId} data-landing={landing ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#F6F1EA" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preload" href={cormorant600} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={lato400} as="font" type="font/woff2" crossorigin="anonymous" />
+    <slot name="preload" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <slot />
+    <CookieBanner />
+    <script>
+      import '../scripts/boot';
+    </script>
+  </body>
+</html>

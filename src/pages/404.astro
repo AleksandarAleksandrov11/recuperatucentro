@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<Base
+  title="Página no encontrada · Recupera tu Centro"
+  description="Esta página no existe."
+  path="/404"
+  noindex
+>
+  <main id="contenido" class="no-encontrada">
+    <div class="contenedor no-encontrada__dentro">
+      <a href="/" class="no-encontrada__logo" aria-label="Recupera tu Centro, ir al inicio">
+        <Logo />
+      </a>
+      <h1 class="no-encontrada__titulo">Esta página no existe.</h1>
+      <p class="no-encontrada__texto">
+        Puede que el enlace esté mal escrito o que la página ya no esté. Lo que buscas está en el
+        inicio.
+      </p>
+      <a href="/#formulario" class="boton" data-cta="404">
+        Quiero hablar con Lorena
+      </a>
+      <a href="/" class="enlace">
+        Ir al inicio
+      </a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .no-encontrada {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 64px;
+  }
+
+  .no-encontrada__dentro {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    max-width: calc(36rem + var(--gutter) * 2);
+  }
+
+  .no-encontrada__logo {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 16px;
+  }
+
+  .no-encontrada__titulo {
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  }
+
+  .no-encontrada__texto {
+    color: var(--tinta-suave);
+    margin-bottom: 8px;
+  }
+</style>

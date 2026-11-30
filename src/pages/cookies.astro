@@ -1,0 +1,144 @@
+---
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  title="Política de cookies · Recupera tu Centro"
+  description="Qué cookies y qué almacenamiento usa recuperatucentro.com y cómo configurarlos."
+  path="/cookies"
+  heading="Política de cookies"
+>
+  <p>
+    Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web usa solo las
+    imprescindibles para funcionar y, si las aceptas, las de Meta para medir los anuncios. Puedes
+    cambiar tu elección cuando quieras:
+  </p>
+  <p>
+    <button type="button" class="boton" data-abrir-cookies>
+      Configurar cookies
+    </button>
+  </p>
+
+  <h2>Técnicas (siempre activas)</h2>
+  <p>No guardan nada que te identifique y no necesitan tu consentimiento.</p>
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Para qué</th>
+          <th>Tipo</th>
+          <th>Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>rtc_consent</td>
+          <td>Recordar tu elección sobre las cookies.</td>
+          <td>Almacenamiento local</td>
+          <td>12 meses</td>
+        </tr>
+        <tr>
+          <td>rtc_form</td>
+          <td>No perder lo que llevas escrito en el formulario si recargas.</td>
+          <td>Almacenamiento de sesión</td>
+          <td>Hasta cerrar la pestaña</td>
+        </tr>
+        <tr>
+          <td>rtc_attribution</td>
+          <td>Saber de qué anuncio vienes (parámetros UTM) para enviarlo con tu solicitud.</td>
+          <td>Almacenamiento de sesión</td>
+          <td>Hasta cerrar la pestaña</td>
+        </tr>
+        <tr>
+          <td>rtc_pending_leads</td>
+          <td>
+            Si el envío falla por la conexión, guardar tu solicitud para enviarla en tu siguiente
+            visita.
+          </td>
+          <td>Almacenamiento local</td>
+          <td>Hasta que se envía</td>
+        </tr>
+        <tr>
+          <td>rtc_gracias</td>
+          <td>
+            Solo si tu navegador no ejecuta JavaScript: preparar el mensaje de WhatsApp tras enviar.
+          </td>
+          <td>Cookie propia</td>
+          <td>10 minutos</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Analítica</h2>
+  <p>
+    Vercel Web Analytics y Speed Insights cuentan las visitas y miden la velocidad de la web sin
+    usar cookies y sin identificarte. Puedes desactivarlas en «Configurar cookies».
+  </p>
+
+  <h2>Marketing (solo si las aceptas)</h2>
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Quién</th>
+          <th>Para qué</th>
+          <th>Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>_fbp</td>
+          <td>Meta</td>
+          <td>Relacionar tu visita con los anuncios de Meta.</td>
+          <td>3 meses</td>
+        </tr>
+        <tr>
+          <td>_fbc</td>
+          <td>Meta</td>
+          <td>Guardar el anuncio en el que hiciste clic.</td>
+          <td>3 meses</td>
+        </tr>
+        <tr>
+          <td>fr y otras de Meta</td>
+          <td>Meta</td>
+          <td>Medir y mejorar los anuncios, si tienes sesión iniciada en Facebook o Instagram.</td>
+          <td>Hasta 3 meses</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Más información en la política de privacidad de Meta:
+    <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">
+      facebook.com/privacy/policy
+    </a>
+    .
+  </p>
+
+  <h2>Cómo borrarlas desde el navegador</h2>
+  <p>También puedes bloquear o borrar las cookies desde tu navegador:</p>
+  <ul>
+    <li>
+      <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener">
+        Chrome
+      </a>
+    </li>
+    <li>
+      <a
+        href="https://support.apple.com/es-es/guide/safari/sfri11471/mac"
+        target="_blank"
+        rel="noopener"
+      >
+        Safari
+      </a>
+    </li>
+    <li>
+      <a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">
+        Firefox
+      </a>
+    </li>
+  </ul>
+</Legal>

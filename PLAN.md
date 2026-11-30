@@ -61,14 +61,14 @@ con texto petróleo sobre petróleo. El oro solo en líneas finas, el progreso y
 
 ## Fotos (Pexels, ver `source/fotos/README.md`)
 
-| Archivo | Foto | Encuadre |
-|---|---|---|
-| `hero-movil.jpg` | Mujer junto a la ventana con una taza, de perfil, jersey crema | 4:3, cabeza en el tercio superior |
-| `hero-escritorio.jpg` | La misma | 4:5, de la cabeza a la taza |
-| `te-suena.jpg` | Manos, libreta y té | 3:2 |
-| `metodo.jpg` | Camino entre árboles con rayos de luz | 4:5 |
-| `quien-soy.jpg` | Butaca y plantas junto a una ventana | 4:5 (retrato futuro) |
-| `cierre.jpg` | Mujer de espaldas en un campo de trigo | 4:5 |
+| Archivo               | Foto                                                           | Encuadre                          |
+| --------------------- | -------------------------------------------------------------- | --------------------------------- |
+| `hero-movil.jpg`      | Mujer junto a la ventana con una taza, de perfil, jersey crema | 4:3, cabeza en el tercio superior |
+| `hero-escritorio.jpg` | La misma                                                       | 4:5, de la cabeza a la taza       |
+| `te-suena.jpg`        | Manos, libreta y té                                            | 3:2                               |
+| `metodo.jpg`          | Camino entre árboles con rayos de luz                          | 4:5                               |
+| `quien-soy.jpg`       | Butaca y plantas junto a una ventana                           | 4:5 (retrato futuro)              |
+| `cierre.jpg`          | Mujer de espaldas en un campo de trigo                         | 4:5                               |
 
 ## Datos y medición
 

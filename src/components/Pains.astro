@@ -1,0 +1,111 @@
+---
+/** ¿Te suena? Situaciones del webinar, con sus palabras. Fondo lino. */
+import CtaLink from './CtaLink.astro';
+import Foto from './Foto.astro';
+import { FOTOS } from '../data/fotos';
+
+const DOLORES = [
+  'Eliges una y otra vez el mismo tipo de pareja.',
+  'Reaccionas con tus hijos o tu pareja como juraste que nunca harías.',
+  'Te cuesta poner límites sin sentir culpa.',
+  'Sabes que «esto viene de mi madre» o que «repito lo de mi padre», pero sigues igual.',
+  'Llevas años haciendo terapias y sientes que ya lo has probado todo.',
+  'Te has perdido entre tus roles de madre, pareja e hija y no sabes quién eres fuera de ellos.',
+];
+---
+
+<section class="seccion seccion--lino pains" aria-labelledby="pains-titulo">
+  <div class="contenedor pains__grid">
+    <div class="pains__texto" data-aparecer>
+      <h2 id="pains-titulo" class="titular">
+        ¿Te suena?
+      </h2>
+      <ul class="dolores">
+        {DOLORES.map((d) => (
+          <li>{d}</li>
+        ))}
+      </ul>
+      <p class="pains__cierre">No estás rota. Estás siendo leal a algo que no es tuyo.</p>
+      <div class="cta-seccion">
+        <CtaLink location="pains" ancho>
+          Quiero hablar con Lorena
+        </CtaLink>
+      </div>
+    </div>
+    <div class="foto pains__foto" data-aparecer>
+      <Foto
+        foto={FOTOS.teSuena}
+        sizes="(min-width: 1024px) 520px, (min-width: 768px) 90vw, 100vw"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .pains__grid {
+    display: grid;
+    gap: 48px;
+  }
+
+  .dolores {
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    max-width: 36rem;
+  }
+
+  .dolores li {
+    position: relative;
+    padding: 16px 0 16px 28px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .dolores li:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .dolores li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 29px;
+    width: 14px;
+    height: 1px;
+    background: var(--oro);
+  }
+
+  .pains__cierre {
+    margin-top: 36px;
+    max-width: 22ch;
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--petroleo);
+    text-wrap: balance;
+  }
+
+  .pains__foto {
+    aspect-ratio: 3 / 2;
+  }
+
+  @media (width >= 768px) {
+    .dolores li::before {
+      top: 30px;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .pains__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 96px;
+      align-items: center;
+    }
+
+    .pains__foto {
+      aspect-ratio: 4 / 5;
+      max-height: 640px;
+    }
+  }
+</style>

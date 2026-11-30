@@ -1,0 +1,172 @@
+---
+/**
+ * Hero. Móvil: foto horizontal a sangre arriba y el texto debajo, siempre sobre crema (se lee
+ * perfecto, sin velos). Desde 768 px: texto a la izquierda y foto vertical a la derecha.
+ * Sin animaciones de entrada: todo se ve en la primera pintura. Es la única foto con prioridad.
+ */
+import CtaLink from './CtaLink.astro';
+import { FOTOS } from '../data/fotos';
+import { responsive } from '../lib/images';
+
+export const HERO_MEDIA = '(min-width: 768px)';
+const movil = await responsive(FOTOS.heroMovil.src, [480, 640, 768, 960, 1200]);
+const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 960, 1200]);
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-titulo">
+  <div class="hero__grid contenedor">
+    <div class="hero__foto">
+      <picture>
+        <source
+          media={HERO_MEDIA}
+          type="image/avif"
+          srcset={escritorio.avif}
+          sizes="(min-width: 1200px) 540px, 45vw"
+        />
+        <source
+          media={HERO_MEDIA}
+          type="image/webp"
+          srcset={escritorio.webp}
+          sizes="(min-width: 1200px) 540px, 45vw"
+        />
+        <source type="image/avif" srcset={movil.avif} sizes="100vw" />
+        <source type="image/webp" srcset={movil.webp} sizes="100vw" />
+        <img
+          src={movil.fallback}
+          width={movil.width}
+          height={movil.height}
+          alt={FOTOS.heroMovil.alt}
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          class="hero__img"
+        />
+      </picture>
+    </div>
+
+    <div class="hero__texto">
+      <h1 id="hero-titulo" class="hero__titulo">
+        Deja de repetir <span class="hero__linea">lo que no es tuyo.</span>
+      </h1>
+      <p class="hero__sub">
+        Si ya sabes de dónde viene tu dolor pero sigues reaccionando igual, no te falta información.
+        Te acompaño a ver la lealtad familiar que lo sostiene y a soltarla desde la raíz.
+      </p>
+      <div class="hero__accion" data-hero-cta>
+        <CtaLink location="hero" ancho>
+          Quiero hablar con Lorena
+        </CtaLink>
+        <p class="hero__nota">
+          Conversación por WhatsApp, sin compromiso. Te respondo yo personalmente.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-bottom: 36px;
+  }
+
+  .hero__grid {
+    display: grid;
+  }
+
+  /* Móvil: foto a sangre (sale del contenedor). */
+  .hero__foto {
+    margin-inline: calc(var(--gutter) * -1);
+    aspect-ratio: 4 / 3;
+    max-height: 36svh;
+    min-height: 220px;
+    overflow: hidden;
+    background: var(--lino);
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+
+  .hero__texto {
+    padding-top: 28px;
+  }
+
+  .hero__titulo {
+    font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); /* 34 px en móvil → 64 px */
+    line-height: 1.04;
+  }
+
+  .hero__linea {
+    display: block;
+  }
+
+  .hero__sub {
+    margin-top: 16px;
+    max-width: 34rem;
+    color: var(--tinta);
+  }
+
+  .hero__accion {
+    margin-top: 24px;
+  }
+
+  .hero__nota {
+    margin-top: 12px;
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--tinta-suave);
+  }
+
+  @media (width >= 768px) {
+    .hero {
+      padding-top: 32px;
+      padding-bottom: 96px;
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: clamp(40px, 6vw, 96px);
+    }
+
+    .hero__foto {
+      order: 2;
+      margin-inline: 0;
+      aspect-ratio: 4 / 5;
+      max-height: none;
+      border-radius: var(--radio);
+    }
+
+    .hero__img {
+      object-position: 55% 40%;
+    }
+
+    .hero__texto {
+      padding-top: 0;
+    }
+
+    .hero__sub {
+      margin-top: 24px;
+      font-size: 1.1875rem;
+    }
+
+    .hero__accion {
+      margin-top: 36px;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .hero {
+      padding-top: 48px;
+      padding-bottom: 112px;
+    }
+
+    .hero__foto {
+      max-height: max(520px, calc(100svh - var(--header-h) - 120px));
+    }
+  }
+</style>
