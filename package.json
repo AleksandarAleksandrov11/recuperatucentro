@@ -32,7 +32,7 @@
     "qa:sheets": "node scripts/sheets-e2e.mjs",
     "qa:contrast": "node scripts/contrast.mjs",
     "qa:capturas": "node scripts/capturas.mjs",
-    "csp": "node scripts/csp-hash.mjs"
+    "qa:todo": "node scripts/qa-todo.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",

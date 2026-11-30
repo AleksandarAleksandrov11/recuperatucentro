@@ -151,6 +151,15 @@ test('ningún texto visible con guiones largos o medios, emojis ni datos pendien
   }
 });
 
+test('sin espacios sueltos antes de un signo de puntuación', () => {
+  for (const page of pages()) {
+    // Aquí las etiquetas se quitan sin dejar espacio (<em>tuyo</em>. es "tuyo.").
+    const text = visibleText(read(page).replace(/<[^>]+>/g, ''));
+    const bad = [...text.matchAll(/\p{L}\s+[.,;:](?=\s|$)/gu)].map((m) => m[0]);
+    assert.deepEqual(bad, [], page);
+  }
+});
+
 test('ningún texto menciona a Claude ni a una IA', () => {
   for (const page of pages()) {
     const text = visibleText(read(page));

@@ -53,6 +53,27 @@
   }
 }
 
+/* Monitores grandes: todo crece un poco (rem) para que la página no se quede pequeña. */
+@media (width >= 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+
+  :root {
+    --ancho: 1240px;
+  }
+}
+
+@media (width >= 2400px) {
+  html {
+    font-size: 125%;
+  }
+
+  :root {
+    --ancho: 1400px;
+  }
+}
+
 @media (width < 360px) {
   :root {
     --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));

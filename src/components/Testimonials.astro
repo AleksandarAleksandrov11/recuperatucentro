@@ -139,7 +139,7 @@ import { CASOS, MENSAJES } from '../data/testimonials';
 
   .capturas {
     grid-auto-columns: min(78%, 320px);
-    align-items: start;
+    align-items: stretch;
   }
 
   .caso,
@@ -232,23 +232,36 @@ import { CASOS, MENSAJES } from '../data/testimonials';
     margin-top: 24px;
   }
 
+  /* Cada captura en un marco lino del mismo alto: las distintas longitudes quedan ordenadas. */
+  .captura {
+    display: flex;
+  }
+
   .captura__boton {
-    display: block;
+    display: flex;
+    align-items: flex-start;
     width: 100%;
-    padding: 0;
+    padding: 14px;
     border: 0;
-    background: none;
-    border-radius: var(--radio-sm);
-    overflow: hidden;
+    background: var(--lino);
+    border-radius: var(--radio);
     cursor: zoom-in;
-    box-shadow:
-      0 1px 2px rgba(2, 59, 69, 0.06),
-      0 12px 28px -20px rgba(2, 59, 69, 0.4);
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .captura__boton:hover {
+    background: #e4d8cc;
+  }
+
+  .captura__boton :global(picture) {
+    width: 100%;
   }
 
   .captura__boton :global(img) {
     width: 100%;
     height: auto;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(2, 59, 69, 0.08);
   }
 
   /* ---------- Zoom ---------- */

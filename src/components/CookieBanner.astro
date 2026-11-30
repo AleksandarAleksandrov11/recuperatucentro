@@ -18,11 +18,10 @@
 >
   <p class="cb__texto">
     Uso cookies propias para que la web funcione y, si me dejas, de analítica y de Meta para medir
-    los anuncios. Puedes aceptarlas, rechazarlas o elegir. Lo explico en la{' '}
+    los anuncios.{' '}
     <a href="/cookies" target="_blank" rel="noopener">
-      política de cookies
+      Política de cookies
     </a>
-    .
   </p>
 
   <div class="cb__panel" id="cookies-panel" hidden>
@@ -216,6 +215,13 @@
 
   .cb__switch:checked::after {
     transform: translateX(18px);
+  }
+
+  @media (width < 360px) {
+    .cb__boton {
+      padding: 0 4px;
+      font-size: 0.875rem;
+    }
   }
 
   @media (width >= 768px) {

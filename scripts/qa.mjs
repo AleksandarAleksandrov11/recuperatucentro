@@ -248,10 +248,9 @@ try {
         .evaluate((e) => e.classList.contains('is-visible'));
       check(`${tag}: barra fija oculta con un campo enfocado`, !sticky);
       const covered = await page.evaluate(() => {
+        // Si el botón queda por debajo de la pantalla, se baja hasta él (como haría la persona).
         const b = document.querySelector('[data-enviar]').getBoundingClientRect();
-        const x = b.left + b.width / 2;
-        const y = Math.min(b.top + b.height / 2, window.innerHeight - 2);
-        b.top + 2 < window.innerHeight || window.scrollBy(0, b.bottom - window.innerHeight + 20);
+        if (b.bottom > window.innerHeight) window.scrollBy(0, b.bottom - window.innerHeight + 20);
         const r = document.querySelector('[data-enviar]').getBoundingClientRect();
         const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         return !el?.closest('[data-enviar]') ? (el?.className ?? 'nada') : '';
@@ -297,6 +296,8 @@ try {
     for (const path of PAGES) {
       for (const withBanner of [false, true]) {
         const ctx = await newContext(w, h, touch, !withBanner);
+        // /gracias abre WhatsApp al cabo de 1 s: se bloquea para analizar la propia página.
+        await ctx.route('https://wa.me/**', (route) => route.abort());
         const page = await ctx.newPage();
         await page.goto(`${SITE}${path}`, { waitUntil: 'networkidle' });
         if (path === '/') await loadAll(page);

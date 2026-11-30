@@ -201,10 +201,7 @@ try {
     await page.fill('#nombre', 'PRUEBA');
     await page.fill('#telefono', '600000000');
     await page.locator('#privacidad').check();
-    await Promise.all([
-      page.waitForURL(/\/gracias$/),
-      page.locator('button[type="submit"]').click(),
-    ]);
+    await Promise.all([page.waitForURL(/\/gracias$/), page.locator('[data-enviar]').click()]);
     const refresh = await page.locator('meta[http-equiv="refresh"]').getAttribute('content');
     const r = row(3);
     check(
