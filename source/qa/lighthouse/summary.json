@@ -1,0 +1,146 @@
+{
+  "mobile": {
+    "median": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "FCP": 753.6613,
+        "LCP": 1804.576625,
+        "TBT": 0,
+        "CLS": 0,
+        "SI": 753.6613,
+        "bytes": 347272
+      }
+    },
+    "runs": [
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "FCP": 769.5041000000001,
+          "LCP": 1824.3801250000001,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 769.5041000000001,
+          "bytes": 347272
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "FCP": 753.6613,
+          "LCP": 1804.576625,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 753.6613,
+          "bytes": 347272
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "FCP": 752.048,
+          "LCP": 1878.072,
+          "TBT": 0,
+          "CLS": 0,
+          "SI": 752.048,
+          "bytes": 347272
+        }
+      }
+    ]
+  },
+  "desktop": {
+    "median": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "FCP": 204.0953,
+        "LCP": 405.11912500000005,
+        "TBT": 0,
+        "CLS": 0.00005954292133637638,
+        "SI": 204.0953,
+        "bytes": 238248
+      }
+    },
+    "runs": [
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "FCP": 213.64659999999998,
+          "LCP": 382.46989999999994,
+          "TBT": 0,
+          "CLS": 0.00005954292133637638,
+          "SI": 218.36921026619103,
+          "bytes": 238248
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "FCP": 204.0953,
+          "LCP": 405.11912500000005,
+          "TBT": 0,
+          "CLS": 0.00005954292133637638,
+          "SI": 204.0953,
+          "bytes": 238248
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "FCP": 202.9869,
+          "LCP": 404.48035,
+          "TBT": 0,
+          "CLS": 0.00005954292133637638,
+          "SI": 202.9869,
+          "bytes": 238248
+        }
+      }
+    ]
+  }
+}

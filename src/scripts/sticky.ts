@@ -37,7 +37,7 @@ function update(): void {
   bar.classList.toggle('is-visible', show);
   bar.setAttribute('aria-hidden', String(!show));
   if (link) link.tabIndex = show ? 0 : -1;
-  document.documentElement.dataset.sticky = show ? 'visible' : 'oculta';
+  document.documentElement.dataset.barra = show ? 'visible' : 'oculta';
 }
 
 if (bar && 'IntersectionObserver' in window) {

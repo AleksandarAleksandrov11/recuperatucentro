@@ -56,7 +56,15 @@ const TYPES = {
 function applyHeaders(pathname, res) {
   for (const rule of headerRules) {
     if (!rule.re.test(pathname)) continue;
-    for (const { key, value } of rule.headers) res.setHeader(key, value);
+    for (const { key, value } of rule.headers) {
+      // En local se sirve por http: upgrade-insecure-requests haría que WebKit pidiera los recursos
+      // por https y fallaran. En producción (https) no cambia nada.
+      const v =
+        key === 'Content-Security-Policy'
+          ? value.replace(/;\s*upgrade-insecure-requests/, '')
+          : value;
+      res.setHeader(key, v);
+    }
   }
 }
 

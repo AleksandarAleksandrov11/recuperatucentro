@@ -143,7 +143,7 @@ async function fillForm(page, nombre = 'PRUEBA') {
   await page.getByRole('button', { name: 'Continuar' }).click();
   await page.waitForTimeout(600);
   await page.fill('#telefono', '600000000');
-  await page.locator('label.check').click();
+  await page.locator('#privacidad').check();
   await page.waitForTimeout(3100); // tiempo mínimo antispam
 }
 

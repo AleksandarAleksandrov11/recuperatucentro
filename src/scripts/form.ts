@@ -732,6 +732,33 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     }, WA_DELAY_MS);
   });
 
+  // Teclado abierto en móvil: el campo activo y su botón (Continuar o Enviar) a la vista.
+  const vv = window.visualViewport;
+  function keepVisible(): void {
+    const field = document.activeElement;
+    if (!vv || !(field instanceof HTMLInputElement) || !form.contains(field)) return;
+    if (field.type === 'radio' || field.type === 'checkbox') return;
+    const button = current === total ? submitBtn : nextBtn;
+    if (!button || button.hidden) return;
+    const headerH = document.querySelector<HTMLElement>('[data-header]')?.offsetHeight ?? 60;
+    const visibleBottom = vv.offsetTop + vv.height;
+    const fieldTop = field.getBoundingClientRect().top;
+    const buttonBottom = button.getBoundingClientRect().bottom + 12;
+    if (buttonBottom <= visibleBottom) return;
+    // Sube lo justo para ver el botón sin que el campo pase por debajo del header.
+    const delta = Math.min(buttonBottom - visibleBottom, fieldTop - headerH - 8);
+    if (delta > 4) window.scrollBy({ top: delta, behavior: 'auto' });
+  }
+  let vvTimer = 0;
+  vv?.addEventListener('resize', () => {
+    window.clearTimeout(vvTimer);
+    vvTimer = window.setTimeout(keepVisible, 120);
+  });
+  form.addEventListener('focusin', () => {
+    window.clearTimeout(vvTimer);
+    vvTimer = window.setTimeout(keepVisible, 350);
+  });
+
   // Antes de cerrar o recargar a medias: el progreso queda guardado.
   window.addEventListener('pagehide', saveProgress);
 

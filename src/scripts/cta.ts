@@ -28,6 +28,15 @@ document.addEventListener('click', (event) => {
   // En móvil el formulario va directamente a la tarjeta; en escritorio, al título de la sección.
   const anchor = window.innerWidth < 1024 ? card : (section ?? card);
   const top = anchor.getBoundingClientRect().top + window.scrollY - headerH - 16;
+  // Distancias largas (desde el cierre o el footer): salto casi hasta el formulario y el último
+  // tramo suave. Así llega en menos de medio segundo y sigue sintiéndose como un desplazamiento.
+  const distance = top - window.scrollY;
+  if (!reduceMotion() && Math.abs(distance) > window.innerHeight * 2) {
+    window.scrollTo({
+      top: top - Math.sign(distance) * window.innerHeight * 0.6,
+      behavior: 'auto',
+    });
+  }
   window.scrollTo({ top, behavior: reduceMotion() ? 'auto' : 'smooth' });
   history.replaceState(null, '', '#formulario');
   // El foco llega cuando termina el scroll (sin mover la página).

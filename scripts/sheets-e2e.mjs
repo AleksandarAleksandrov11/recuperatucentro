@@ -70,7 +70,7 @@ async function fillAndSend(page, { nombre = 'PRUEBA', telefono = '600000000' } =
   await page.keyboard.press('Enter');
   await page.waitForTimeout(500);
   await page.fill('#telefono', telefono);
-  await page.locator('label.check').click();
+  await page.locator('#privacidad').check();
   await page.waitForTimeout(3100);
   await page.getByRole('button', { name: 'Enviar y hablar con Lorena' }).click();
 }
@@ -200,7 +200,7 @@ try {
     await page.locator('label.opcion', { hasText: 'Sí, alguno' }).click();
     await page.fill('#nombre', 'PRUEBA');
     await page.fill('#telefono', '600000000');
-    await page.locator('label.check').click();
+    await page.locator('#privacidad').check();
     await Promise.all([
       page.waitForURL(/\/gracias$/),
       page.locator('button[type="submit"]').click(),

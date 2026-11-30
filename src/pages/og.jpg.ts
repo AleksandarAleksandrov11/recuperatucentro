@@ -33,14 +33,21 @@ export const GET: APIRoute = async () => {
   const marca = await text(
     '<span foreground="#023B45">Recupera tu Centro</span>',
     serif,
-    'Cormorant Garamond SemiBold 30',
+    'Cormorant Garamond SemiBold, 34',
     520,
   );
-  const titular = await text(
-    '<span foreground="#023B45">Deja de repetir lo que no es tuyo.</span>',
+  // Titular en dos líneas compuestas a mano (el interlineado de la serif en pango es enorme).
+  const linea1 = await text(
+    '<span foreground="#023B45">Deja de repetir</span>',
     serif,
-    'Cormorant Garamond SemiBold 76',
-    540,
+    'Cormorant Garamond SemiBold, 76',
+    560,
+  );
+  const linea2 = await text(
+    '<span foreground="#023B45">lo que no es tuyo.</span>',
+    serif,
+    'Cormorant Garamond SemiBold, 76',
+    560,
   );
   const firma = await text(
     '<span foreground="#5B6365">Con Lorena Ibáñez</span>',
@@ -58,9 +65,10 @@ export const GET: APIRoute = async () => {
     .composite([
       { input: photo, left: PANEL, top: 0 },
       { input: marca, left: 64, top: 64 },
-      { input: titular, left: 64, top: 200 },
-      { input: filete, left: 66, top: 470 },
-      { input: firma, left: 64, top: 500 },
+      { input: linea1, left: 62, top: 206 },
+      { input: linea2, left: 62, top: 290 },
+      { input: filete, left: 66, top: 420 },
+      { input: firma, left: 64, top: 446 },
     ])
     .jpeg({ quality: 84, mozjpeg: true })
     .toBuffer();

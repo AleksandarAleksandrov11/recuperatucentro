@@ -82,6 +82,28 @@ import CtaLink from './CtaLink.astro';
     }
   }
 
+  /* iPhone SE (1.ª generación) y similares: logo y botón algo más pequeños. */
+  @media (width < 360px) {
+    .header__fila {
+      gap: 8px;
+    }
+
+    .header__logo :global(.logo) {
+      font-size: 1.125rem;
+      gap: 8px;
+    }
+
+    .header__logo :global(.logo__marca) {
+      width: 20px;
+      height: 20px;
+    }
+
+    .header__fila :global(.header__cta) {
+      padding: 0 14px;
+      font-size: 0.875rem;
+    }
+  }
+
   @media (width >= 768px) {
     .header__fila :global(.header__cta) {
       min-height: 48px;

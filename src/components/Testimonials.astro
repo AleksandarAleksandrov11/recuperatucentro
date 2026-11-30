@@ -20,8 +20,8 @@ import { CASOS, MENSAJES } from '../data/testimonials';
       </p>
     </div>
 
-    <div class="carrusel" data-carrusel>
-      <ul class="casos" data-carrusel-pista aria-label="Casos de mujeres que han hecho el proceso">
+    <section class="carrusel" data-carrusel aria-label="Casos de mujeres que han hecho el proceso">
+      <ul class="casos" data-carrusel-pista>
         {CASOS.map((c) => (
           <li class="caso">
             <span class="filete" aria-hidden="true" />
@@ -35,12 +35,12 @@ import { CASOS, MENSAJES } from '../data/testimonials';
           <span class:list={['punto', i === 0 && 'is-activo']} />
         ))}
       </div>
-    </div>
+    </section>
 
     <div class="mensajes" data-aparecer>
       <h3 class="mensajes__titulo">Algunos mensajes que me han enviado</h3>
-      <div class="carrusel" data-carrusel>
-        <ul class="capturas" data-carrusel-pista aria-label="Capturas de mensajes de WhatsApp">
+      <section class="carrusel" data-carrusel aria-label="Capturas de mensajes de WhatsApp">
+        <ul class="capturas" data-carrusel-pista>
           {MENSAJES.map((m, i) => (
             <li class="captura">
               <button
@@ -62,7 +62,7 @@ import { CASOS, MENSAJES } from '../data/testimonials';
               </button>
               <dialog class="zoom" id={`zoom-${i}`} aria-label={`Mensaje ${i + 1}`}>
                 <form method="dialog" class="zoom__cerrar-form">
-                  <button class="zoom__cerrar" aria-label="Cerrar">
+                  <button type="submit" class="zoom__cerrar" aria-label="Cerrar">
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                       <path
                         d="M6 6l12 12M18 6L6 18"
@@ -93,7 +93,7 @@ import { CASOS, MENSAJES } from '../data/testimonials';
             <span class:list={['punto', i === 0 && 'is-activo']} />
           ))}
         </div>
-      </div>
+      </section>
     </div>
 
     <p class="aviso-testimonios">Son experiencias personales. Cada proceso es distinto.</p>
