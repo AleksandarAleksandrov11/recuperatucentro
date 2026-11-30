@@ -32,6 +32,7 @@ export default [
         SpreadsheetApp: 'readonly',
         PropertiesService: 'readonly',
         LockService: 'readonly',
+        CacheService: 'readonly',
         ContentService: 'readonly',
         MailApp: 'readonly',
         Utilities: 'readonly',
