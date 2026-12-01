@@ -70,7 +70,7 @@ redirige a la home nueva.
 ## Conectar el Apps Script
 
 Paso a paso en [`apps-script/README-apps-script.md`](apps-script/README-apps-script.md). Resumen:
-hoja nueva → Extensiones → Apps Script → pegar `apps-script/Code.gs` → propiedades `LEAD_SECRET` y
+hoja nueva → Extensiones → Apps Script → pegar `apps-script/Code.gs` → propiedad `LEAD_SECRET`
 → ejecutar `testLead` (crea las pestañas **Leads** y **Resumen** y una fila PRUEBA que
 hay que borrar) → Implementar como aplicación web (Ejecutar como: yo; acceso: cualquier usuario) →
 `GOOGLE_SCRIPT_URL` y `LEAD_SECRET` en Vercel.
