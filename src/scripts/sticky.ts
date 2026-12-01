@@ -43,14 +43,27 @@ function update(): void {
 if (bar && 'IntersectionObserver' in window) {
   const headerH = document.querySelector<HTMLElement>('[data-header]')?.offsetHeight ?? 0;
   if (heroCta) {
-    new IntersectionObserver(
-      ([entry]) => {
-        state.heroVisible =
-          !!entry && (entry.isIntersecting || entry.boundingClientRect.top > headerH);
-        update();
+    // Pasado el CTA del hero = su parte de abajo ya está por encima del header. Se calcula al hacer
+    // scroll (un IntersectionObserver no avisa si la página salta de golpe del final al principio).
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const passed = heroCta.getBoundingClientRect().bottom <= headerH;
+      if (state.heroVisible === !passed) return;
+      state.heroVisible = !passed;
+      update();
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(check);
+        }
       },
-      { rootMargin: `-${headerH}px 0px 0px 0px` },
-    ).observe(heroCta);
+      { passive: true },
+    );
+    check();
   }
   if (form) {
     new IntersectionObserver(([entry]) => {
