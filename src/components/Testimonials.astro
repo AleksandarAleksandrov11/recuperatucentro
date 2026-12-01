@@ -30,7 +30,7 @@ import { TESTIMONIOS } from '../data/testimonials';
     </button>
   </div>
 
-  <div class="marquesina" data-marquesina>
+  <section class="marquesina" data-marquesina aria-label="Testimonios">
     <div class="marquesina__pista">
       {[false, true].map((copia) => (
         <ul class="marquesina__grupo" aria-hidden={copia ? 'true' : undefined}>
@@ -49,7 +49,7 @@ import { TESTIMONIOS } from '../data/testimonials';
         </ul>
       ))}
     </div>
-  </div>
+  </section>
 
   <div class="contenedor">
     <p class="aviso-testimonios">Son experiencias personales. Cada proceso es distinto.</p>

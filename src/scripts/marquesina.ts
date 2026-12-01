@@ -6,6 +6,15 @@ const root = document.querySelector<HTMLElement>('[data-marquesina]');
 const boton = document.querySelector<HTMLButtonElement>('[data-marquesina-pausa]');
 
 if (root) {
+  // Con "reducir movimiento" se desliza a mano: entonces tiene que poder enfocarse con teclado.
+  const sync = () => {
+    if (root.scrollWidth > root.clientWidth + 1 && getComputedStyle(root).overflowX === 'auto') {
+      root.tabIndex = 0;
+    } else root.removeAttribute('tabindex');
+  };
+  sync();
+  window.addEventListener('resize', sync, { passive: true });
+
   let pausadaPorBoton = false;
   let toqueTimer = 0;
   const pintar = (pausada: boolean) => root.classList.toggle('is-pausada', pausada);
