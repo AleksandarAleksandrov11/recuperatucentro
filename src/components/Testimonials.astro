@@ -2,32 +2,20 @@
 /**
  * Lo que dicen ellas: un solo carrusel infinito que se mueve solo hacia la izquierda, en bucle
  * (src/scripts/marquesina.ts). La lista va dos veces seguidas (la copia, oculta para lectores de
- * pantalla) para que el bucle no tenga saltos. Se para al pasar el ratón, al tocarlo y con el botón
- * de pausa; con "reducir movimiento" no se mueve y se desliza a mano.
+ * pantalla) para que el bucle no tenga saltos. Se para al pasar el ratón y al tocarlo; con "reducir
+ * movimiento" no se mueve y se desliza a mano.
  */
 import CtaLink from './CtaLink.astro';
 import { TESTIMONIOS } from '../data/testimonials';
 ---
 
 <section class="seccion testimonios" aria-labelledby="testimonios-titulo">
-  <div class="contenedor testimonios__cabecera" data-aparecer>
-    <h2 id="testimonios-titulo" class="titular">
-      Lo que dicen ellas
-    </h2>
-    <button
-      type="button"
-      class="pausa"
-      data-marquesina-pausa
-      aria-pressed="false"
-      aria-label="Pausar el carrusel de testimonios"
-    >
-      <svg class="pausa__icono pausa__icono--pausa" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-      <svg class="pausa__icono pausa__icono--play" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 6.5v11l9-5.5z" fill="currentColor" />
-      </svg>
-    </button>
+  <div class="contenedor">
+    <div class="cabecera" data-aparecer>
+      <h2 id="testimonios-titulo" class="titular">
+        Lo que dicen ellas
+      </h2>
+    </div>
   </div>
 
   <section class="marquesina" data-marquesina aria-label="Testimonios">
@@ -52,7 +40,6 @@ import { TESTIMONIOS } from '../data/testimonials';
   </section>
 
   <div class="contenedor">
-    <p class="aviso-testimonios">Son experiencias personales. Cada proceso es distinto.</p>
     <div class="cta-seccion">
       <CtaLink location="testimonials" ancho>
         Quiero hablar con Lorena
@@ -62,52 +49,6 @@ import { TESTIMONIOS } from '../data/testimonials';
 </section>
 
 <style>
-  .testimonios__cabecera {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  /* ---------- Botón de pausa ---------- */
-  .pausa {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--linea);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--petroleo);
-    cursor: pointer;
-    transition: background-color 0.2s var(--ease);
-  }
-
-  .pausa:hover {
-    background: var(--lino);
-  }
-
-  .pausa__icono {
-    width: 20px;
-    height: 20px;
-  }
-
-  .pausa__icono--play,
-  .pausa[aria-pressed='true'] .pausa__icono--pausa {
-    display: none;
-  }
-
-  .pausa[aria-pressed='true'] .pausa__icono--play {
-    display: block;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pausa {
-      display: none;
-    }
-  }
-
   /* ---------- Carrusel infinito ---------- */
   .marquesina {
     --duracion: 75s;
@@ -233,11 +174,5 @@ import { TESTIMONIOS } from '../data/testimonials';
     .testimonio__texto {
       font-size: 1.4375rem;
     }
-  }
-
-  .aviso-testimonios {
-    margin-top: 24px;
-    font-size: 0.875rem;
-    color: var(--tinta-suave);
   }
 </style>

@@ -70,12 +70,12 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
     display: grid;
   }
 
-  /* Móvil: foto a sangre (sale del contenedor). */
+  /* Móvil: foto a todo el ancho de la pantalla y centrada en Lorena. Altura explícita (no
+     aspect-ratio + max-height, que en algunos navegadores estrecha la foto y la desplaza). */
   .hero__foto {
-    margin-inline: calc(var(--gutter) * -1);
-    aspect-ratio: 4 / 3;
-    max-height: 36svh;
-    min-height: 220px;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: clamp(240px, 38svh, 360px);
     overflow: hidden;
     background: var(--lino);
   }
@@ -84,11 +84,12 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
+    object-position: 44% 30%;
   }
 
   .hero__texto {
     padding-top: 28px;
+    text-align: center;
   }
 
   .hero__titulo {
@@ -101,7 +102,7 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
   }
 
   .hero__sub {
-    margin-top: 16px;
+    margin: 16px auto 0;
     max-width: 34rem;
     color: var(--tinta);
   }
@@ -124,9 +125,10 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
 
     .hero__foto {
       order: 2;
-      margin-inline: 0;
+      width: auto;
+      margin-left: 0;
+      height: auto;
       aspect-ratio: 4 / 5;
-      max-height: none;
       border-radius: var(--radio);
     }
 
@@ -136,10 +138,11 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
 
     .hero__texto {
       padding-top: 0;
+      text-align: left;
     }
 
     .hero__sub {
-      margin-top: 24px;
+      margin: 24px 0 0;
       font-size: 1.1875rem;
     }
 

@@ -35,22 +35,17 @@ const MESES = [
   aria-labelledby="metodo-titulo"
 >
   <div class="contenedor">
-    <div class="metodo__intro" data-aparecer>
-      <div>
-        <h2 id="metodo-titulo" class="titular">
-          Saber no es liberar
-        </h2>
-        <p class="metodo__entradilla">
-          Puedes entender por qué repites un patrón y seguir repitiéndolo. Por eso trabajamos en
-          tres claves.
-        </p>
-      </div>
-      <div class="foto metodo__foto">
-        <Foto
-          foto={FOTOS.metodo}
-          sizes="(min-width: 1024px) 420px, (min-width: 768px) 38vw, 100vw"
-        />
-      </div>
+    <div class="cabecera" data-aparecer>
+      <h2 id="metodo-titulo" class="titular">
+        Saber no es liberar
+      </h2>
+      <p class="entradilla">
+        Puedes entender por qué repites un patrón y seguir repitiéndolo. Por eso trabajamos en tres
+        claves.
+      </p>
+    </div>
+    <div class="foto metodo__foto" data-aparecer>
+      <Foto foto={FOTOS.metodo} sizes="(min-width: 1200px) 1120px, 100vw" />
     </div>
 
     <ol class="claves">
@@ -81,9 +76,9 @@ const MESES = [
       </p>
     </div>
 
-    <blockquote class="frase" data-aparecer>
-      <p>«Por fin puedo ser tu pareja, y no tu madre.»</p>
-    </blockquote>
+    <p class="frase-centro frase" data-aparecer>
+      «Por fin puedo ser tu pareja, y no tu madre.»
+    </p>
 
     <div class="cta-seccion">
       <CtaLink location="method" variante="oro" ancho>
@@ -94,36 +89,16 @@ const MESES = [
 </section>
 
 <style>
-  .metodo__intro {
-    display: grid;
-    gap: 36px;
-  }
-
-  .metodo__entradilla {
-    margin-top: 20px;
-    max-width: 30rem;
-    font-size: 1.125rem;
-    color: var(--claro-suave);
-  }
-
   .metodo__foto {
-    aspect-ratio: 16 / 10;
+    margin-top: 40px;
+    aspect-ratio: 4 / 3;
     background: var(--petroleo-2);
   }
 
   @media (width >= 768px) {
-    .metodo__intro {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 64px;
-      align-items: center;
-    }
-
     .metodo__foto {
-      aspect-ratio: 4 / 5;
-    }
-
-    .metodo__entradilla {
-      font-size: 1.25rem;
+      margin-top: 56px;
+      aspect-ratio: 21 / 9;
     }
   }
 
@@ -182,6 +157,7 @@ const MESES = [
   .programa__titulo {
     font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
     color: var(--crema);
+    text-align: center;
   }
 
   .linea {
@@ -239,7 +215,8 @@ const MESES = [
   }
 
   .programa__herramientas {
-    margin-top: 24px;
+    margin: 28px auto 0;
+    text-align: center;
     max-width: 36rem;
     font-size: 0.9375rem;
     color: var(--claro-suave);
@@ -278,18 +255,7 @@ const MESES = [
 
   /* ---------- Frase resultado ---------- */
   .frase {
-    margin: 72px 0 0;
-    padding: 0;
-  }
-
-  .frase p {
-    max-width: 18ch;
-    font-family: var(--font-titular);
-    font-weight: 600;
-    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-    line-height: 1.1;
-    color: var(--arena);
-    text-wrap: balance;
+    margin-top: 72px;
   }
 
   @media (width >= 768px) {

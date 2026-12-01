@@ -12,7 +12,7 @@ import { SITE } from '../config/site';
 
 <section id="formulario" class="seccion form-seccion" aria-labelledby="form-titulo">
   <div class="contenedor form-grid">
-    <div class="form-intro">
+    <div class="form-intro cabecera">
       <h2 id="form-titulo" class="titular">
         Cuéntame en un minuto qué te está pasando
       </h2>
@@ -242,22 +242,23 @@ import { SITE } from '../config/site';
     gap: 28px;
   }
 
-  @media (width >= 1024px) {
-    .form-grid {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 80px;
-      align-items: start;
-    }
+  /* La tarjeta, centrada y con un ancho cómodo de lectura. */
+  .tarjeta {
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+    box-sizing: border-box;
+  }
 
-    .form-intro {
-      position: sticky;
-      top: calc(var(--header-h) + 48px);
+  @media (width >= 768px) {
+    .form-grid {
+      gap: 40px;
     }
   }
 
   .oferta {
-    margin-top: 16px;
-    max-width: 26rem;
+    margin: 16px auto 0;
+    max-width: 30rem;
     font-size: 1.125rem;
     color: var(--tinta);
   }
@@ -282,7 +283,6 @@ import { SITE } from '../config/site';
     box-shadow:
       0 1px 2px rgba(2, 59, 69, 0.05),
       0 18px 40px -28px rgba(2, 59, 69, 0.35);
-    margin-inline: calc(var(--gutter) * -0.4);
   }
 
   .tarjeta:global(.is-resizing) {
@@ -299,7 +299,7 @@ import { SITE } from '../config/site';
 
   @media (width >= 1024px) {
     .tarjeta {
-      padding: 48px 48px 36px;
+      padding: 44px 48px 36px;
     }
   }
 

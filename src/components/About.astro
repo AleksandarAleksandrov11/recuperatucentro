@@ -8,82 +8,81 @@ import { FOTOS } from '../data/fotos';
 ---
 
 <section class="seccion seccion--lino sobre" aria-labelledby="sobre-titulo">
-  <div class="contenedor sobre__grid">
-    <div class="foto sobre__foto" data-aparecer>
-      <Foto
-        foto={FOTOS.quienSoy}
-        sizes="(min-width: 1024px) 460px, (min-width: 768px) 42vw, 100vw"
-      />
-    </div>
-    <div class="sobre__texto" data-aparecer>
+  <div class="contenedor">
+    <div class="cabecera" data-aparecer>
       <h2 id="sobre-titulo" class="titular">
         Soy Lorena Ibáñez
       </h2>
-      <p class="sobre__rol">
+      <p class="entradilla">
         Bioneuroconsteladora especializada en relaciones de pareja y patrones transgeneracionales.
       </p>
-      <div class="sobre__parrafos">
+    </div>
+    <div class="sobre__grid">
+      <div class="foto sobre__foto" data-aparecer>
+        <Foto
+          foto={FOTOS.quienSoy}
+          sizes="(min-width: 1024px) 440px, (min-width: 768px) 42vw, 100vw"
+        />
+      </div>
+      <div class="sobre__texto" data-aparecer>
         <p>
           En 2021 me enamoré de quien hoy sigue siendo mi pareja. Al poco tiempo yo organizaba, yo
           cuidaba, yo lo sostenía todo. Había dejado de ser su pareja para convertirme en su madre.
         </p>
         <p>Hasta que cambié la pregunta:</p>
-      </div>
-      <p class="sobre__pregunta">«¿Qué estoy repitiendo yo aquí?»</p>
-      <div class="sobre__parrafos">
+        <p class="frase-centro sobre__pregunta">«¿Qué estoy repitiendo yo aquí?»</p>
         <p>
           Descubrí que ocupaba el mismo lugar que otras mujeres de mi familia. Lo trabajé, nuestra
           relación cambió y hoy llevamos cinco años juntos. Ahora acompaño a otras mujeres a hacer
           ese camino.
         </p>
       </div>
-      <div class="cta-seccion">
-        <CtaLink location="about" ancho>
-          Quiero hablar con Lorena
-        </CtaLink>
-      </div>
+    </div>
+    <div class="cta-seccion">
+      <CtaLink location="about" ancho>
+        Quiero hablar con Lorena
+      </CtaLink>
     </div>
   </div>
 </section>
 
 <style>
   .sobre__grid {
+    margin-top: 40px;
     display: grid;
-    gap: 40px;
+    gap: 36px;
   }
 
   .sobre__foto {
     aspect-ratio: 4 / 5;
     max-height: 70svh;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
     background: var(--crema);
   }
 
-  .sobre__rol {
-    margin-top: 12px;
-    color: var(--tinta-suave);
-    font-size: 1.0625rem;
-  }
-
-  .sobre__parrafos {
-    margin-top: 24px;
+  .sobre__texto {
     display: grid;
     gap: 14px;
     max-width: 34rem;
+    justify-self: center;
   }
 
+  /* La pregunta, como cita destacada entre dos filetes dorados. */
   .sobre__pregunta {
-    margin-top: 16px;
-    font-family: var(--font-titular);
-    font-weight: 600;
-    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
-    line-height: 1.15;
-    color: var(--petroleo);
+    margin: 12px 0;
+    padding: 22px 0;
+    max-width: none;
+    border-top: 1px solid var(--oro);
+    border-bottom: 1px solid var(--oro);
   }
 
   @media (width >= 768px) {
     .sobre__grid {
+      margin-top: 56px;
       grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: clamp(48px, 7vw, 112px);
+      gap: clamp(48px, 7vw, 104px);
       align-items: center;
     }
 
@@ -91,12 +90,8 @@ import { FOTOS } from '../data/fotos';
       max-height: none;
     }
 
-    .sobre__rol {
-      font-size: 1.1875rem;
-    }
-
-    .sobre__parrafos {
-      margin-top: 28px;
+    .sobre__texto {
+      justify-self: start;
     }
   }
 </style>

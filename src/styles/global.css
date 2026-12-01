@@ -250,6 +250,35 @@
   max-width: 20ch;
 }
 
+/* Cabecera de sección: título y subtítulo centrados (listas y párrafos van a la izquierda). */
+.cabecera {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cabecera .titular,
+.cabecera .entradilla {
+  margin-inline: auto;
+}
+
+/* Frase destacada o cita: centrada y en la serif. */
+.frase-centro {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-family: var(--font-titular);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.625rem);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--petroleo);
+}
+
+.seccion--petroleo .frase-centro {
+  color: var(--arena);
+}
+
 .entradilla {
   margin-top: 20px;
   max-width: 34rem;
@@ -389,8 +418,9 @@
   margin-top: 40px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
+  text-align: center;
 }
 
 @media (width >= 768px) {

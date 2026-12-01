@@ -13,15 +13,17 @@ import { SITE } from '../config/site';
 >
   <div class="contenedor cierre__grid">
     <div class="foto cierre__foto" data-aparecer>
-      <Foto foto={FOTOS.cierre} sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, 100vw" />
+      <Foto foto={FOTOS.cierre} sizes="(min-width: 1024px) 440px, (min-width: 768px) 40vw, 100vw" />
     </div>
     <div class="cierre__texto" data-aparecer>
-      <h2 id="cierre-titulo" class="titular cierre__titulo">
-        Una relación en la que no tengas que perseguir, rescatar ni sostenerlo todo tú sola.
-      </h2>
-      <p class="cierre__regalo">
-        Al enviar el formulario te regalo mi taller <em>{SITE.taller.nombre}</em>.
-      </p>
+      <div class="cabecera">
+        <h2 id="cierre-titulo" class="titular cierre__titulo">
+          Una relación en la que no tengas que perseguir, rescatar ni sostenerlo todo tú sola.
+        </h2>
+        <p class="cierre__regalo">
+          Al enviar el formulario te regalo mi taller <em>{SITE.taller.nombre}</em>.
+        </p>
+      </div>
       <div class="cta-seccion">
         <CtaLink location="closing" variante="oro" ancho>
           Quiero hablar con Lorena
@@ -35,7 +37,7 @@ import { SITE } from '../config/site';
 <style>
   .cierre__grid {
     display: grid;
-    gap: 40px;
+    gap: 44px;
   }
 
   .cierre__foto {
@@ -44,14 +46,12 @@ import { SITE } from '../config/site';
   }
 
   .cierre__titulo {
-    max-width: 21ch;
+    max-width: 22ch;
   }
 
   .cierre__regalo {
-    margin-top: 24px;
-    padding-top: 20px;
-    max-width: 34rem;
-    border-top: 1px solid var(--linea-oscura);
+    margin: 24px auto 0;
+    max-width: 30rem;
     color: var(--claro-suave);
   }
 
@@ -68,12 +68,16 @@ import { SITE } from '../config/site';
   @media (width >= 768px) {
     .cierre__grid {
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: clamp(48px, 7vw, 112px);
+      gap: clamp(48px, 7vw, 104px);
       align-items: center;
     }
 
     .cierre__foto {
       aspect-ratio: 4 / 5;
+    }
+
+    .cierre__regalo {
+      font-size: 1.1875rem;
     }
   }
 </style>
