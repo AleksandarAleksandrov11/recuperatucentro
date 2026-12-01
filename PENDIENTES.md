@@ -8,7 +8,7 @@ guarda** (queda un aviso en los logs de Vercel).
 ## Aleks: conectar y publicar
 
 - [ ] **Apps Script y hoja de leads.** Seguir `apps-script/README-apps-script.md`: crear la hoja,
-      pegar `Code.gs`, poner `LEAD_SECRET` y `NOTIFY_EMAIL`, ejecutar `testLead` (y borrar la fila
+      pegar `Code.gs`, poner la propiedad `LEAD_SECRET`, ejecutar `testLead` (y borrar la fila
       PRUEBA), publicar como aplicación web y poner `GOOGLE_SCRIPT_URL` y `LEAD_SECRET` en Vercel.
 - [ ] **ID del Meta Pixel.** Pegarlo en `metaPixelId` de `src/config/site.ts` (o en la variable
       `PUBLIC_META_PIXEL_ID` de Vercel) y volver a desplegar. Ahora: `PENDIENTE_PIXEL_ID`.

@@ -85,7 +85,7 @@ Versión: Nueva versión → Implementar**. La URL no cambia, así que no hay qu
   de Vercel y el del script no son iguales.
 - **"invalid_phone", "invalid_name"...:** el dato no ha pasado la validación (la web valida lo
   mismo, así que no debería ocurrir).
-- **No llega el email pero sí la fila:** revisa la carpeta de spam y que `NOTIFY_EMAIL` está bien
+- **No llega el email pero sí la fila:** revisa la carpeta de spam y que `EMAIL` (primera línea de `Code.gs`) está bien
   escrito. El límite diario de emails de Apps Script (100 en cuentas gratuitas) sobra para esta web.
 
 ## Pruebas
