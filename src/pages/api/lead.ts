@@ -148,8 +148,6 @@ export const appsScriptBody = (lead: Lead, secret: string | undefined) => ({
   utm_campaign: lead.utm_campaign,
   utm_content: lead.utm_content,
   utm_term: lead.utm_term,
-  device: lead.device,
-  landing: lead.landing_url,
 });
 
 const saved = new Map<string, number>();

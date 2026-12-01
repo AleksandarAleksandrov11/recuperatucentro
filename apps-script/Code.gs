@@ -1,50 +1,27 @@
-/**
- * Recupera tu Centro · Recepción de leads en Google Sheets.
- *
- * La web (/api/lead en Vercel) envía cada solicitud a esta aplicación web. El script comprueba el
- * secreto, guarda el lead en la hoja "Leads" (una sola vez por solicitud) y avisa por email.
- * La pestaña "Resumen" cuenta los leads de hoy, de los últimos 7 días, los pendientes de contactar
- * y los totales por respuesta del paso 1, por campaña y por anuncio.
- *
- * La hoja es solo para Aleks: no se guarda ningún ID de Meta (ni fbclid, fbc, fbp, event_id ni IDs
- * de anuncio). Los UTM con nombres de campaña sí.
- *
- * Propiedades del script (Configuración del proyecto > Propiedades del script):
- *   LEAD_SECRET   Cadena larga y aleatoria. La misma que la variable LEAD_SECRET de Vercel.
- *   NOTIFY_EMAIL  Correo de los avisos. Si no existe: aaswebmarketing@gmail.com
- *
- * Instrucciones completas en README-apps-script.md.
- */
+var EMAIL = 'aaswebmarketing@gmail.com';
+var HOJA = 'Leads';
+var RESUMEN = 'Resumen';
+var ZONA = 'Europe/Madrid';
 
-var SHEET_NAME = 'Leads';
-var SUMMARY_NAME = 'Resumen';
-var DEFAULT_NOTIFY_EMAIL = 'aaswebmarketing@gmail.com';
-var TIMEZONE = 'Europe/Madrid';
-var DATE_FORMAT = 'dd/MM/yyyy HH:mm';
-
-// Columnas de la hoja "Leads", en este orden (A → N).
 var HEADERS = [
-  'Fecha y hora', // A
-  'Nombre', // B
-  'WhatsApp', // C
-  'Qué se repite', // D
-  'Terapia previa', // E
-  'utm_source', // F
-  'utm_medium', // G
-  'utm_campaign', // H
-  'utm_content', // I
-  'utm_term', // J
-  'Estado', // K
-  'Notas', // L
-  'Dispositivo', // M
-  'Landing', // N
+  'Fecha y hora',
+  'Nombre',
+  'WhatsApp',
+  'Qué se repite',
+  'Terapia previa',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'Estado',
 ];
-
-var COL = { fecha: 1, whatsapp: 3, repite: 4, terapia: 5, estado: 11, notas: 12 };
-var COLUMN_WIDTHS = [130, 140, 150, 300, 260, 110, 110, 180, 180, 160, 160, 260, 100, 220];
+var ANCHOS = [130, 140, 150, 320, 270, 110, 110, 180, 180, 160, 170];
+var COL_WHATSAPP = 3;
+var COL_ESTADO = 11;
 
 var ESTADOS = ['Nuevo', 'Contactada', 'Conversación hecha', 'Clienta', 'Descartada'];
-var ESTADO_COLORES = {
+var COLORES = {
   Nuevo: '#FBF0D9',
   Contactada: '#DDEBEE',
   'Conversación hecha': '#E6E0F2',
@@ -52,7 +29,6 @@ var ESTADO_COLORES = {
   Descartada: '#ECECEC',
 };
 
-// Valores válidos de las preguntas (los mismos que src/lib/lead.ts).
 var REPITE = [
   'Acabo haciendo de madre de mi pareja',
   'Me atraen hombres que no están disponibles',
@@ -65,17 +41,6 @@ var TERAPIA = [
   'Sí, alguno',
   'No, sería mi primer proceso',
 ];
-var DISPOSITIVOS = { mobile: 'Móvil', tablet: 'Tablet', desktop: 'Ordenador' };
-
-// Límites de longitud de cada campo.
-var MAX = { nombre: 40, utm: 200, landing: 300 };
-
-// Una misma solicitud (request_id) solo se guarda una vez durante 6 horas.
-var DEDUP_SECONDS = 6 * 60 * 60;
-
-/* ------------------------------------------------------------------ */
-/* Entrada                                                            */
-/* ------------------------------------------------------------------ */
 
 function doPost(e) {
   var data;
@@ -85,11 +50,9 @@ function doPost(e) {
     return json_({ ok: false, error: 'invalid_json' });
   }
 
-  var props = PropertiesService.getScriptProperties();
-  var secret = props.getProperty('LEAD_SECRET');
-  if (!secret || !data || data.secret !== secret) {
+  var secret = PropertiesService.getScriptProperties().getProperty('LEAD_SECRET');
+  if (!secret || !data || data.secret !== secret)
     return json_({ ok: false, error: 'unauthorized' });
-  }
 
   var check = validateLead_(data);
   if (!check.ok) return json_({ ok: false, error: check.error });
@@ -102,12 +65,12 @@ function doPost(e) {
     return json_({ ok: false, error: 'busy' });
   }
 
-  var duplicate = false;
+  var duplicado = false;
   try {
-    duplicate = alreadySaved_(lead.request_id);
-    if (!duplicate) {
+    duplicado = yaGuardado_(lead.request_id);
+    if (!duplicado) {
       appendLead_(lead, new Date());
-      markSaved_(lead.request_id);
+      marcarGuardado_(lead.request_id);
     }
   } catch (err) {
     console.error('Error guardando el lead: ' + (err && err.message));
@@ -116,24 +79,19 @@ function doPost(e) {
     lock.releaseLock();
   }
 
-  if (!duplicate) {
+  if (!duplicado) {
     try {
-      notify_(lead, props.getProperty('NOTIFY_EMAIL') || DEFAULT_NOTIFY_EMAIL);
+      notify_(lead);
     } catch (err) {
-      console.error('Lead guardado, pero el aviso por email falló: ' + (err && err.message));
+      console.error('Lead guardado, pero el email falló: ' + (err && err.message));
     }
   }
   return json_({ ok: true });
 }
 
-/** Comprueba que el despliegue responde: abre la URL en el navegador. */
 function doGet() {
   return json_({ ok: true, status: 'up' });
 }
-
-/* ------------------------------------------------------------------ */
-/* Validación y saneado                                               */
-/* ------------------------------------------------------------------ */
 
 function str_(value, max) {
   var s = value === null || value === undefined ? '' : String(value);
@@ -144,10 +102,6 @@ function str_(value, max) {
   return max ? s.slice(0, max) : s;
 }
 
-/**
- * Evita la inyección de fórmulas: si un texto empieza por =, +, - o @ se antepone un apóstrofo
- * (la celda lo muestra como texto). También limita la longitud.
- */
 function sanitize_(value, max) {
   if (value === null || value === undefined) return '';
   if (typeof value !== 'string') return value;
@@ -155,7 +109,6 @@ function sanitize_(value, max) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-/** WhatsApp en E.164: +34 seguido de un móvil (6/7 + 8 cifras) o +prefijo y de 8 a 15 cifras. */
 function validPhone_(phone) {
   if (typeof phone !== 'string' || !/^\+\d{8,15}$/.test(phone)) return false;
   if (phone.indexOf('+34') === 0) return /^\+34[67]\d{8}$/.test(phone);
@@ -164,7 +117,7 @@ function validPhone_(phone) {
 
 function validateLead_(d) {
   if (!d || typeof d !== 'object') return { ok: false, error: 'invalid_payload' };
-  var nombre = str_(d.nombre, MAX.nombre);
+  var nombre = str_(d.nombre, 40);
   if (nombre.length < 2 || !/\p{L}/u.test(nombre)) return { ok: false, error: 'invalid_name' };
   var telefono = str_(d.telefono, 20);
   if (!validPhone_(telefono)) return { ok: false, error: 'invalid_phone' };
@@ -172,7 +125,6 @@ function validateLead_(d) {
   if (REPITE.indexOf(repite) === -1) return { ok: false, error: 'invalid_repite' };
   var terapia = str_(d.terapia, 80);
   if (TERAPIA.indexOf(terapia) === -1) return { ok: false, error: 'invalid_terapia' };
-  var device = str_(d.device, 10);
   return {
     ok: true,
     lead: {
@@ -181,22 +133,16 @@ function validateLead_(d) {
       telefono: telefono,
       repite: repite,
       terapia: terapia,
-      utm_source: str_(d.utm_source, MAX.utm),
-      utm_medium: str_(d.utm_medium, MAX.utm),
-      utm_campaign: str_(d.utm_campaign, MAX.utm),
-      utm_content: str_(d.utm_content, MAX.utm),
-      utm_term: str_(d.utm_term, MAX.utm),
-      dispositivo: DISPOSITIVOS[device] || '',
-      landing: str_(d.landing, MAX.landing),
+      utm_source: str_(d.utm_source, 200),
+      utm_medium: str_(d.utm_medium, 200),
+      utm_campaign: str_(d.utm_campaign, 200),
+      utm_content: str_(d.utm_content, 200),
+      utm_term: str_(d.utm_term, 200),
     },
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Una sola fila por solicitud (sin guardar el identificador en la hoja) */
-/* ------------------------------------------------------------------ */
-
-function dedupKey_(id) {
+function clave_(id) {
   return (
     'lead_' +
     String(id)
@@ -205,27 +151,23 @@ function dedupKey_(id) {
   );
 }
 
-function alreadySaved_(id) {
+function yaGuardado_(id) {
   if (!id) return false;
-  return CacheService.getScriptCache().get(dedupKey_(id)) !== null;
+  return CacheService.getScriptCache().get(clave_(id)) !== null;
 }
 
-function markSaved_(id) {
+function marcarGuardado_(id) {
   if (!id) return;
-  CacheService.getScriptCache().put(dedupKey_(id), '1', DEDUP_SECONDS);
+  CacheService.getScriptCache().put(clave_(id), '1', 21600);
 }
-
-/* ------------------------------------------------------------------ */
-/* Hoja                                                               */
-/* ------------------------------------------------------------------ */
 
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName(SHEET_NAME);
+  var sheet = ss.getSheetByName(HOJA);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME, 0);
+    sheet = ss.insertSheet(HOJA, 0);
     setupSheet_(sheet);
-    setupSummary_(ss);
+    setupResumen_(ss);
   } else if (sheet.getLastRow() === 0) {
     setupSheet_(sheet);
   }
@@ -234,7 +176,7 @@ function getSheet_() {
 
 function setupSheet_(sheet) {
   var ss = sheet.getParent();
-  ss.setSpreadsheetTimeZone(TIMEZONE);
+  ss.setSpreadsheetTimeZone(ZONA);
   ss.setSpreadsheetLocale('es_ES');
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   sheet.setFrozenRows(1);
@@ -245,69 +187,50 @@ function setupSheet_(sheet) {
     .setFontColor('#F6F1EA')
     .setVerticalAlignment('middle');
   sheet.setRowHeight(1, 34);
-  for (var i = 0; i < COLUMN_WIDTHS.length; i++) {
-    sheet.setColumnWidth(i + 1, COLUMN_WIDTHS[i]);
-  }
+  for (var i = 0; i < ANCHOS.length; i++) sheet.setColumnWidth(i + 1, ANCHOS[i]);
   applyFormats_(sheet);
 }
 
-/** Formatos y validaciones de las filas de datos (al crear la hoja y al ampliarla). */
-function applyFormats_(sheet) {
-  columnRange_(sheet, COL.fecha).setNumberFormat(DATE_FORMAT);
-  // WhatsApp como texto: no pierde el "+".
-  columnRange_(sheet, COL.whatsapp).setNumberFormat('@');
-  columnRange_(sheet, COL.repite).setWrap(true);
-  columnRange_(sheet, COL.terapia).setWrap(true);
-  columnRange_(sheet, COL.notas).setWrap(true);
-  sheet.getRange(1, 1, sheet.getMaxRows(), HEADERS.length).setVerticalAlignment('top');
-  applyEstadoValidation_(sheet);
-  applyEstadoColors_(sheet);
-}
-
-function columnRange_(sheet, col) {
+function columna_(sheet, col) {
   return sheet.getRange(2, col, Math.max(sheet.getMaxRows() - 1, 1), 1);
 }
 
-/** Desplegable en la columna Estado. */
-function applyEstadoValidation_(sheet) {
-  var rule = SpreadsheetApp.newDataValidation()
+function applyFormats_(sheet) {
+  columna_(sheet, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  columna_(sheet, COL_WHATSAPP).setNumberFormat('@');
+  columna_(sheet, 4).setWrap(true);
+  columna_(sheet, 5).setWrap(true);
+  sheet.getRange(1, 1, sheet.getMaxRows(), HEADERS.length).setVerticalAlignment('top');
+  var regla = SpreadsheetApp.newDataValidation()
     .requireValueInList(ESTADOS, true)
     .setAllowInvalid(false)
-    .setHelpText('Estado del lead: ' + ESTADOS.join(', '))
     .build();
-  columnRange_(sheet, COL.estado).setDataValidation(rule);
+  columna_(sheet, COL_ESTADO).setDataValidation(regla);
+  var rango = columna_(sheet, COL_ESTADO);
+  sheet.setConditionalFormatRules(
+    ESTADOS.map(function (estado) {
+      return SpreadsheetApp.newConditionalFormatRule()
+        .whenTextEqualTo(estado)
+        .setBackground(COLORES[estado])
+        .setRanges([rango])
+        .build();
+    }),
+  );
 }
 
-/** Color de fondo según el Estado. */
-function applyEstadoColors_(sheet) {
-  var range = columnRange_(sheet, COL.estado);
-  var rules = ESTADOS.map(function (estado) {
-    return SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo(estado)
-      .setBackground(ESTADO_COLORES[estado])
-      .setRanges([range])
-      .build();
-  });
-  sheet.setConditionalFormatRules(rules);
-}
-
-/** Fila en el orden de HEADERS. Sin ningún identificador de Meta. */
 function buildRow_(lead, fecha) {
   return [
     fecha,
-    sanitize_(lead.nombre, MAX.nombre),
-    lead.telefono, // texto (formato @): conserva el "+"
+    sanitize_(lead.nombre, 40),
+    lead.telefono,
     sanitize_(lead.repite),
     sanitize_(lead.terapia),
-    sanitize_(lead.utm_source, MAX.utm),
-    sanitize_(lead.utm_medium, MAX.utm),
-    sanitize_(lead.utm_campaign, MAX.utm),
-    sanitize_(lead.utm_content, MAX.utm),
-    sanitize_(lead.utm_term, MAX.utm),
+    sanitize_(lead.utm_source, 200),
+    sanitize_(lead.utm_medium, 200),
+    sanitize_(lead.utm_campaign, 200),
+    sanitize_(lead.utm_content, 200),
+    sanitize_(lead.utm_term, 200),
     'Nuevo',
-    '',
-    sanitize_(lead.dispositivo),
-    sanitize_(lead.landing, MAX.landing),
   ];
 }
 
@@ -319,16 +242,11 @@ function appendLead_(lead, fecha) {
     sheet.insertRowsAfter(sheet.getMaxRows(), 1000);
     applyFormats_(sheet);
   }
-  sheet.getRange(next, COL.whatsapp).setNumberFormat('@');
+  sheet.getRange(next, COL_WHATSAPP).setNumberFormat('@');
   sheet.getRange(next, 1, 1, row.length).setValues([row]);
 }
 
-/* ------------------------------------------------------------------ */
-/* Resumen                                                            */
-/* ------------------------------------------------------------------ */
-
-/** Separador de argumentos de las fórmulas (coma o punto y coma según la configuración). */
-function formulaSeparator_(sheet) {
+function separador_(sheet) {
   var cell = sheet.getRange('Z1');
   cell.setFormula('=SUM(1,2)');
   SpreadsheetApp.flush();
@@ -337,12 +255,12 @@ function formulaSeparator_(sheet) {
   return ok ? ',' : ';';
 }
 
-function setupSummary_(ss) {
-  var sheet = ss.getSheetByName(SUMMARY_NAME) || ss.insertSheet(SUMMARY_NAME);
+function setupResumen_(ss) {
+  var sheet = ss.getSheetByName(RESUMEN) || ss.insertSheet(RESUMEN);
   sheet.clear();
-  var sep = formulaSeparator_(sheet);
-  var f = function (template) {
-    return template.split('|').join(sep);
+  var sep = separador_(sheet);
+  var f = function (t) {
+    return t.split('|').join(sep);
   };
   var query = function (col, label) {
     var q =
@@ -355,29 +273,29 @@ function setupSummary_(ss) {
       " '" +
       label +
       "', count(A) 'Leads'";
-    return f('=IFERROR(QUERY(Leads!A2:N|"' + q + '"|0)|"Sin datos todavía")');
+    return f('=IFERROR(QUERY(Leads!A2:K|"' + q + '"|0)|"Sin datos todavía")');
   };
 
-  sheet.getRange('A1').setValue('Resumen de leads').setFontWeight('bold').setFontSize(14);
-  var totals = [
-    ['A3', 'Leads hoy', '=COUNTIFS(Leads!A2:A|">="&TODAY()|Leads!A2:A|"<"&(TODAY()+1))'],
-    ['A4', 'Últimos 7 días', '=COUNTIFS(Leads!A2:A|">="&(TODAY()-6))'],
-    ['A5', 'Pendientes de contactar', '=COUNTIF(Leads!K2:K|"Nuevo")'],
-    ['A6', 'Leads totales', '=COUNTA(Leads!A2:A)'],
-  ];
-  totals.forEach(function (t) {
+  sheet.getRange('A1').setValue('Contador de leads').setFontWeight('bold').setFontSize(14);
+  [
+    ['A3', 'Leads totales', '=COUNTA(Leads!A2:A)'],
+    ['A4', 'Leads hoy', '=COUNTIFS(Leads!A2:A|">="&TODAY()|Leads!A2:A|"<"&(TODAY()+1))'],
+    ['A5', 'Últimos 7 días', '=COUNTIFS(Leads!A2:A|">="&(TODAY()-6))'],
+    ['A6', 'Este mes', '=COUNTIFS(Leads!A2:A|">="&EOMONTH(TODAY()|-1)+1)'],
+    ['A7', 'Pendientes de contactar', '=COUNTIF(Leads!K2:K|"Nuevo")'],
+    ['A8', 'Clientas', '=COUNTIF(Leads!K2:K|"Clienta")'],
+  ].forEach(function (t) {
     var cell = sheet.getRange(t[0]);
     cell.setValue(t[1]).setFontWeight('bold');
-    cell.offset(0, 1).setFormula(f(t[2]));
+    cell.offset(0, 1).setFormula(f(t[2])).setFontSize(13);
   });
 
-  var blocks = [
-    ['A8', 'Por lo que más se repite', 'D', 'Qué se repite'],
-    ['D8', 'Por campaña (utm_campaign)', 'H', 'Campaña'],
-    ['G8', 'Por anuncio (utm_content)', 'I', 'Anuncio'],
-    ['J8', 'Por terapia previa', 'E', 'Terapia previa'],
-  ];
-  blocks.forEach(function (b) {
+  [
+    ['A10', 'Por lo que más se repite', 'D', 'Qué se repite'],
+    ['D10', 'Por campaña', 'H', 'Campaña'],
+    ['G10', 'Por anuncio', 'I', 'Anuncio'],
+    ['J10', 'Por estado', 'K', 'Estado'],
+  ].forEach(function (b) {
     var head = sheet.getRange(b[0]);
     head.setValue(b[1]).setFontWeight('bold');
     head.offset(1, 0).setFormula(query(b[2], b[3]));
@@ -388,14 +306,9 @@ function setupSummary_(ss) {
   });
 }
 
-/** Ejecútala desde el editor para volver a crear la pestaña Resumen. */
 function rebuildSummary() {
-  setupSummary_(SpreadsheetApp.getActiveSpreadsheet());
+  setupResumen_(SpreadsheetApp.getActiveSpreadsheet());
 }
-
-/* ------------------------------------------------------------------ */
-/* Aviso por email                                                    */
-/* ------------------------------------------------------------------ */
 
 function escapeHtml_(s) {
   return String(s === null || s === undefined ? '' : s)
@@ -418,9 +331,8 @@ function buildEmail_(lead, sheetUrl) {
     ['Terapia previa', lead.terapia],
     ['Campaña', lead.utm_campaign || '(sin campaña)'],
     ['Anuncio', lead.utm_content || '(sin anuncio)'],
-    ['Conjunto', lead.utm_term || ''],
+    ['Conjunto', lead.utm_term],
     ['Origen', [lead.utm_source, lead.utm_medium].filter(String).join(' / ')],
-    ['Dispositivo', lead.dispositivo],
   ];
   var text = ['Nuevo lead desde la landing de Recupera tu Centro.', ''];
   rows.forEach(function (r) {
@@ -460,10 +372,10 @@ function buildEmail_(lead, sheetUrl) {
   };
 }
 
-function notify_(lead, to) {
+function notify_(lead) {
   var email = buildEmail_(lead, SpreadsheetApp.getActiveSpreadsheet().getUrl());
   MailApp.sendEmail({
-    to: to,
+    to: EMAIL,
     subject: email.subject,
     body: email.body,
     htmlBody: email.htmlBody,
@@ -471,42 +383,30 @@ function notify_(lead, to) {
   });
 }
 
-/* ------------------------------------------------------------------ */
-/* Utilidades                                                         */
-/* ------------------------------------------------------------------ */
-
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
     ContentService.MimeType.JSON,
   );
 }
 
-/**
- * Ejecútala una vez desde el editor (botón "Ejecutar") para dar permisos y comprobar la
- * instalación: crea las hojas "Leads" y "Resumen" si no existen, inserta una fila de prueba con
- * el nombre PRUEBA y envía el aviso. Después, borra esa fila.
- */
 function testLead() {
-  var props = PropertiesService.getScriptProperties();
   var check = validateLead_({
     request_id: Utilities.getUuid(),
     nombre: 'PRUEBA',
     telefono: '+34600000000',
-    repite: REPITE[2],
+    repite: REPITE[0],
     terapia: TERAPIA[1],
     utm_source: 'prueba',
     utm_medium: 'paid_social',
     utm_campaign: 'PRUEBA campaña',
     utm_content: 'PRUEBA anuncio',
     utm_term: 'PRUEBA conjunto',
-    device: 'desktop',
-    landing: 'https://recuperatucentro.com/',
   });
   appendLead_(check.lead, new Date());
-  if (!SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SUMMARY_NAME)) rebuildSummary();
-  notify_(check.lead, props.getProperty('NOTIFY_EMAIL') || DEFAULT_NOTIFY_EMAIL);
-  Logger.log('Fila PRUEBA añadida en "' + SHEET_NAME + '" y aviso enviado. Bórrala después.');
-  if (!props.getProperty('LEAD_SECRET')) {
+  if (!SpreadsheetApp.getActiveSpreadsheet().getSheetByName(RESUMEN)) rebuildSummary();
+  notify_(check.lead);
+  Logger.log('Fila PRUEBA añadida y email enviado a ' + EMAIL + '. Bórrala después.');
+  if (!PropertiesService.getScriptProperties().getProperty('LEAD_SECRET')) {
     Logger.log('AVISO: falta la propiedad LEAD_SECRET. Sin ella, la web no podrá guardar leads.');
   }
 }

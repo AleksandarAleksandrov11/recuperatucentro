@@ -94,9 +94,6 @@ test('un lead válido se guarda en el orden de la hoja y avisa por email', () =>
     'Anuncio 1',
     'Mujeres 35-55',
     'Nuevo',
-    '',
-    'Móvil',
-    'https://recuperatucentro.com/',
   ]);
   assert.equal(leads.cell(2, 3).fmt, '@', 'el WhatsApp va como texto');
   assert.ok(!row.some((v) => String(v).includes('0f8fad5b')), 'el request_id no va a la hoja');
@@ -107,10 +104,8 @@ test('un lead válido se guarda en el orden de la hoja y avisa por email', () =>
   assert.ok(!/0f8fad5b/.test(mails[0].body + mails[0].htmlBody), 'el email no lleva el request_id');
 });
 
-test('NOTIFY_EMAIL cambia el destinatario del aviso', () => {
-  const { ctx, mails } = makeContext({ notify: 'otro@example.com' });
-  post(ctx, valid());
-  assert.equal(mails[0].to, 'otro@example.com');
+test('el código no tiene comentarios (se copia y pega tal cual)', () => {
+  assert.ok(!/^\s*\/\/|\/\*/m.test(code));
 });
 
 test('la misma solicitud enviada dos veces se guarda una sola vez', () => {
@@ -134,16 +129,10 @@ test('los textos que parecen fórmulas se guardan como texto', () => {
 
 test('limita la longitud de los campos', () => {
   const { ctx, leads } = makeContext();
-  post(
-    ctx,
-    valid({
-      utm_campaign: 'x'.repeat(500),
-      landing: 'https://recuperatucentro.com/' + 'a'.repeat(600),
-    }),
-  );
+  post(ctx, valid({ utm_campaign: 'x'.repeat(500), utm_term: 'y'.repeat(500) }));
   const row = leads.row(2);
   assert.equal(row[7].length, 200);
-  assert.equal(row[13].length, 300);
+  assert.equal(row[9].length, 200);
 });
 
 test('el email escapa el HTML', () => {

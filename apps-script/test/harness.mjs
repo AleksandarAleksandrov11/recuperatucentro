@@ -20,9 +20,6 @@ export const HEADERS = [
   'utm_content',
   'utm_term',
   'Estado',
-  'Notas',
-  'Dispositivo',
-  'Landing',
 ];
 export const META_IDS = /fbclid|fbc|fbp|event_?id|ad_?id|adset_?id|campaign_?id|request_?id/i;
 

@@ -16,7 +16,7 @@ al navegador ni están en el código.
   `=`, `+`, `-` o `@` se guarda como texto).
 - Guarda una fila en la hoja **Leads**, una sola vez por solicitud (si la web reintenta el envío, no
   se duplica). Usa `LockService` para que dos envíos a la vez no se pisen.
-- Envía un email a `NOTIFY_EMAIL` (por defecto `aaswebmarketing@gmail.com`) con el asunto
+- Envía un email a `aaswebmarketing@gmail.com` con el asunto
   "Nuevo lead Recupera tu Centro: {nombre}", los datos y un botón para escribirle por WhatsApp.
 - Responde `{ "ok": true }` o `{ "ok": false, "error": "..." }`.
 
@@ -25,22 +25,16 @@ conjunto o campaña). Los UTM con los nombres de campaña, anuncio y conjunto s�
 
 ### Columnas de la hoja Leads
 
-|     | Columna                                                     | Qué contiene                                                                      |
-| --- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| A   | Fecha y hora                                                | `dd/MM/yyyy HH:mm`, hora de Madrid                                                |
-| B   | Nombre                                                      | Solo el nombre                                                                    |
-| C   | WhatsApp                                                    | En formato internacional (+34...), como texto                                     |
-| D   | Qué se repite                                               | Respuesta del paso 1                                                              |
-| E   | Terapia previa                                              | Respuesta del paso 2                                                              |
-| F-J | utm_source, utm_medium, utm_campaign, utm_content, utm_term | De qué anuncio viene                                                              |
-| K   | Estado                                                      | Desplegable con color: Nuevo, Contactada, Conversación hecha, Clienta, Descartada |
-| L   | Notas                                                       | Para escribir lo que quieras                                                      |
-| M   | Dispositivo                                                 | Móvil, Tablet u Ordenador                                                         |
-| N   | Landing                                                     | Página desde la que se envió (sin parámetros)                                     |
+Fecha y hora · Nombre · WhatsApp · Qué se repite · Terapia previa · utm_source · utm_medium ·
+utm_campaign · utm_content · utm_term · Estado (desplegable con color: Nuevo, Contactada,
+Conversación hecha, Clienta, Descartada).
 
-La pestaña **Resumen** muestra los leads de hoy, de los últimos 7 días, los pendientes de contactar
-(Estado = Nuevo), el total, y los totales por respuesta del paso 1, por campaña (`utm_campaign`), por
-anuncio (`utm_content`) y por terapia previa. Son fórmulas: se actualizan solas.
+La pestaña **Resumen** es el contador de leads: totales, hoy, últimos 7 días, este mes, pendientes de
+contactar (Estado = Nuevo) y clientas, más los totales por respuesta del paso 1, por campaña, por
+anuncio y por estado. Son fórmulas: se actualizan solas.
+
+Los avisos llegan siempre a `aaswebmarketing@gmail.com` (variable `EMAIL` al principio del código).
+`Code.gs` no lleva comentarios para poder copiarlo y pegarlo tal cual.
 
 ## Instalación paso a paso (una sola vez)
 
@@ -52,9 +46,8 @@ anuncio (`utm_content`) y por terapia previa. Son fórmulas: se actualizan solas
 4. **Crea el secreto.** Genera una cadena larga y aleatoria, por ejemplo en un terminal:
    `openssl rand -hex 32` (o cualquier generador de contraseñas, 40 caracteres o más, sin espacios).
 5. **Pon las propiedades.** En el editor: Configuración del proyecto (rueda dentada) → Propiedades
-   del script → Añadir propiedad:
+   del script → Añadir propiedad (solo hace falta una):
    - `LEAD_SECRET` = la cadena del paso 4.
-   - `NOTIFY_EMAIL` = `aaswebmarketing@gmail.com` (opcional: es el valor por defecto).
 6. **Da permisos y prueba.** Vuelve al editor, elige la función `testLead` en el desplegable de
    arriba y pulsa **Ejecutar**. Google pedirá permisos (hoja, email y caché): acéptalos con la cuenta
    de Aleks. Se crean las pestañas **Leads** y **Resumen**, aparece una fila con el nombre

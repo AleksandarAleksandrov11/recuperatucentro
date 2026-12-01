@@ -106,8 +106,6 @@ try {
       JSON.stringify(Object.keys(body ?? {}).sort()) ===
         JSON.stringify(
           [
-            'device',
-            'landing',
             'nombre',
             'repite',
             'request_id',
@@ -149,8 +147,8 @@ try {
       r[8],
     );
     check(
-      'Fila: Estado Nuevo, Dispositivo Móvil, Landing sin parámetros',
-      r[10] === 'Nuevo' && r[12] === 'Móvil' && r[13] === `${site.url}/`,
+      'Fila: Estado Nuevo y nada más después (11 columnas)',
+      r[10] === 'Nuevo' && r.length === 11,
     );
     check(
       'La fila no lleva ningún ID',
@@ -209,7 +207,7 @@ try {
       'Sin JS: la fila se guarda',
       r[1] === 'PRUEBA' &&
         r[3] === 'Repetimos las mismas discusiones una y otra vez' &&
-        r[12] === '',
+        r[10] === 'Nuevo',
     );
     check(
       'Sin JS: /gracias abre WhatsApp sola con el mensaje (meta refresh, 1 s)',
