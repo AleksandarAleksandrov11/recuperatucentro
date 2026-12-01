@@ -31,6 +31,6 @@ export function decodeThanks(value: string): { nombre: string; repite: string } 
 export function thanksWhatsappUrl(data: { nombre: string; repite: string } | null): string {
   const text = data
     ? whatsappMessage(data.nombre, data.repite)
-    : 'Hola Lorena, acabo de rellenar el formulario de tu web.';
+    : 'Hola Lorena, acabo de rellenar el formulario de tu web y quiero ver el taller gratuito.';
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 }

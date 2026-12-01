@@ -54,10 +54,10 @@ var ESTADO_COLORES = {
 
 // Valores válidos de las preguntas (los mismos que src/lib/lead.ts).
 var REPITE = [
-  'Elijo siempre el mismo tipo de pareja',
-  'Reacciono con mis hijos o mi pareja como no quiero',
-  'Me cuesta poner límites sin culpa',
-  'Me he perdido entre mis roles (madre, pareja, hija)',
+  'Acabo haciendo de madre de mi pareja',
+  'Me atraen hombres que no están disponibles',
+  'Repetimos las mismas discusiones una y otra vez',
+  'Cuando todo va bien, me entra miedo y lo boicoteo',
   'Otra cosa',
 ];
 var TERAPIA = [

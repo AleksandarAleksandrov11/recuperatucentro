@@ -1,5 +1,5 @@
 ---
-/** Cierre: fondo petróleo con foto, las preguntas del final del webinar, la guía y el CTA. */
+/** Cierre: fondo petróleo con foto, la promesa del webinar, el taller de regalo y el CTA. */
 import CtaLink from './CtaLink.astro';
 import Foto from './Foto.astro';
 import { FOTOS } from '../data/fotos';
@@ -17,24 +17,16 @@ import { SITE } from '../config/site';
     </div>
     <div class="cierre__texto" data-aparecer>
       <h2 id="cierre-titulo" class="titular cierre__titulo">
-        ¿Te imaginas mirarte hacia dentro en tres meses y reconocerte con amor?
+        Una relación en la que no tengas que perseguir, rescatar ni sostenerlo todo tú sola.
       </h2>
-      <p class="cierre__sub">
-        Dejar de reaccionar en automático, poner límites sin culpa y saber quién eres más allá de
-        tus roles. Empezamos con una conversación.
-      </p>
       <p class="cierre__regalo">
-        Al hablar conmigo te regalo la guía <em>{SITE.regalo.titulo}</em>, con ejercicios para
-        empezar a soltar lo que no te pertenece.
+        Al enviar el formulario te regalo mi taller <em>{SITE.taller.nombre}</em>.
       </p>
       <div class="cta-seccion">
         <CtaLink location="closing" variante="oro" ancho>
           Quiero hablar con Lorena
         </CtaLink>
-        <p class="cierre__plazas">
-          Respondo personalmente a cada mensaje, por eso las plazas para estas conversaciones son
-          limitadas.
-        </p>
+        <p class="cierre__plazas">Respondo yo a cada mensaje, por eso las plazas son limitadas.</p>
       </div>
     </div>
   </div>
@@ -55,15 +47,8 @@ import { SITE } from '../config/site';
     max-width: 21ch;
   }
 
-  .cierre__sub {
-    margin-top: 24px;
-    max-width: 34rem;
-    color: var(--crema);
-    font-size: 1.125rem;
-  }
-
   .cierre__regalo {
-    margin-top: 20px;
+    margin-top: 24px;
     padding-top: 20px;
     max-width: 34rem;
     border-top: 1px solid var(--linea-oscura);
@@ -89,10 +74,6 @@ import { SITE } from '../config/site';
 
     .cierre__foto {
       aspect-ratio: 4 / 5;
-    }
-
-    .cierre__sub {
-      font-size: 1.25rem;
     }
   }
 </style>

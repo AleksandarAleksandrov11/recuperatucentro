@@ -1,61 +1,80 @@
 /**
- * Testimonios. Los casos de Amaia, Yolanda, Gloria y Laura salen del webinar de Lorena: la línea
- * de contexto es suya (no son citas de ellas). Cuando estén las capturas reales de WhatsApp del
- * webinar, se añaden en `captura` (ver PENDIENTES.md).
- *
- * Las capturas de MENSAJES son mensajes reales de WhatsApp que Lorena ya publicaba en su web
- * anterior, sin nombre. Hay que confirmar los permisos de todas antes de lanzar anuncios.
+ * Testimonios del carrusel. Están reescritos a partir de mensajes reales de WhatsApp y de los casos
+ * del webinar (se respeta lo que dicen; se ha limpiado la redacción para que se lea bien). Los
+ * nombres son los que usa Lorena en el webinar; el resto va sin nombre, con una línea de contexto.
+ * Las capturas originales, ya recortadas sin datos personales, están en source/testimonios/capturas.
+ * Hay que confirmar los permisos de todas antes de lanzar anuncios (PENDIENTES.md).
  */
-import whatsapp1 from '../assets/testimonios/testimonio-whatsapp-1.jpg';
-import whatsapp2 from '../assets/testimonios/testimonio-whatsapp-2.jpg';
-import whatsapp3 from '../assets/testimonios/testimonio-whatsapp-3.jpg';
-import type { ImageMetadata } from 'astro';
 
-export type Caso = { nombre: string; contexto: string };
+export type Testimonio = {
+  texto: string;
+  /** Vacío si va sin nombre: entonces solo se ve el detalle. */
+  autora: string;
+  detalle: string;
+  /** cita = sus palabras; caso = lo cuenta Lorena. */
+  tipo: 'cita' | 'caso';
+};
 
-export const CASOS: Caso[] = [
+export const TESTIMONIOS: Testimonio[] = [
   {
-    nombre: 'Amaia',
-    contexto:
-      'En cuatro semanas dejó de reaccionar en automático con sus hijos y pudo poner límites sin culpa.',
-  },
-  {
-    nombre: 'Yolanda',
-    contexto:
-      'Llevaba años haciendo terapias sin integrar nada. En tres meses cerró un proceso que tenía abierto desde hacía una década.',
-  },
-  {
-    nombre: 'Gloria',
-    contexto:
-      'Descubrió una lealtad invisible con su abuela que le impedía ser feliz. Al soltarla, su relación de pareja cambió por completo.',
-  },
-  {
-    nombre: 'Laura',
-    contexto:
-      'Pasó de terapia en terapia sin resultados a cerrar un proceso de una década y sentir una paz que no tenía desde hacía años.',
-  },
-];
-
-export type Mensaje = { src: ImageMetadata; alt: string; texto: string };
-
-/** Capturas reales. `texto` es la transcripción exacta (para lectores de pantalla y el zoom). */
-export const MENSAJES: Mensaje[] = [
-  {
-    src: whatsapp3,
-    alt: 'Mensaje de WhatsApp de una clienta sobre su sesión de constelaciones familiares.',
+    tipo: 'cita',
     texto:
-      'La sesión de constelaciones familiares con Lorena fue una pasada! Es súper detallista. En todo momento me sentí muy cómoda con ella explicando mis sentimientos. Te hace ver tantas cosas..Me liberé de uno de los temas que me preocupaban. Por supuesto, el otro, a trabajarlo. TOTALMENTE RECOMENDABLE!',
+      'Siempre acababa con hombres que no estaban disponibles. Hoy he conocido a una persona maravillosa que me quiere, y estoy aprendiendo que la pareja es paz.',
+    autora: 'Belén',
+    detalle: 'Tras tres meses de proceso',
   },
   {
-    src: whatsapp2,
-    alt: 'Mensaje de WhatsApp de una clienta sobre su sesión de bioneuroemoción.',
+    tipo: 'cita',
     texto:
-      'La sesión que realicé con Lorena, de bioneuroemoción, se sirvió para darme cuenta que no me puedo responsabilizar de todos los problemas de las personas que me rodean, y que es mejor ayudarles, y acompañarle en el proceso, pero no intentar resolverlos yo misma. Además me ayudó a conectarme un poco conmigo misma y a darme cuenta por qué actuaba yo de esa manera y de cómo pequeños hechos de infancia pueden influir en nuestro presente. Gracias Lorena',
+      'Sentía un desasosiego que no me dejaba entregarme en la relación. Ahora siento que he recuperado mi centro: tranquilidad, paz y mucha energía vital.',
+    autora: 'Mónica',
+    detalle: 'Tras dos meses de proceso',
   },
   {
-    src: whatsapp1,
-    alt: 'Mensaje de WhatsApp de una clienta tras una constelación familiar.',
+    tipo: 'cita',
     texto:
-      'Gracias Lorena, por conectarme conmigo y presentarme mi presente, tras la constelación familiar, me enseñaste a identificar... Y mejorar mi entorno mejorándome a mi.',
+      'Que no tengan miedo de conocer su historia: se puede. La liberación que sientes al soltar lo que no es tuyo es indescriptible.',
+    autora: 'María Isabel',
+    detalle: 'Trabajó la historia de su abuela',
+  },
+  {
+    tipo: 'caso',
+    texto:
+      'Llegó pensando en dejar a su pareja por miedo a repetir la historia de su madre. Hoy disfruta de su relación con mucha más tranquilidad.',
+    autora: 'Manuela',
+    detalle: 'Lo cuenta Lorena',
+  },
+  {
+    tipo: 'cita',
+    texto: 'Me enseñaste a identificar lo que repetía y a mejorar mi entorno mejorándome a mí.',
+    autora: 'Javiera',
+    detalle: 'Tras una constelación familiar',
+  },
+  {
+    tipo: 'cita',
+    texto:
+      'Desde que conocí a Lorena se me han clarificado mucho las cosas. Mis pasos son pequeñitos, pero esto ha sido un antes y un después.',
+    autora: '',
+    detalle: 'Alumna de la comunidad Recupera tu Centro',
+  },
+  {
+    tipo: 'cita',
+    texto:
+      'Me hizo ver que algunos de mis comportamientos no son solo por lo que soy, sino por lo que arrastro de generaciones pasadas.',
+    autora: '',
+    detalle: 'Tras una sesión individual',
+  },
+  {
+    tipo: 'cita',
+    texto:
+      'Su manera de guiar transmite calma y confianza. Me llevo la certeza de haber dado un paso más en mi camino.',
+    autora: '',
+    detalle: 'Tras una sesión de bioneuroemoción',
+  },
+  {
+    tipo: 'cita',
+    texto: 'Me liberé de uno de los temas que más me preocupaban. Totalmente recomendable.',
+    autora: '',
+    detalle: 'Tras una constelación familiar',
   },
 ];

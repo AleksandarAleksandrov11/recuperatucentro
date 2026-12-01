@@ -12,14 +12,14 @@ import {
   isTerapia,
 } from '../../src/lib/lead.ts';
 
-test('las opciones son exactamente las del brief', () => {
+test('las opciones de los pasos 1 y 2', () => {
   assert.deepEqual(
     [...REPITE_OPCIONES],
     [
-      'Elijo siempre el mismo tipo de pareja',
-      'Reacciono con mis hijos o mi pareja como no quiero',
-      'Me cuesta poner límites sin culpa',
-      'Me he perdido entre mis roles (madre, pareja, hija)',
+      'Acabo haciendo de madre de mi pareja',
+      'Me atraen hombres que no están disponibles',
+      'Repetimos las mismas discusiones una y otra vez',
+      'Cuando todo va bien, me entra miedo y lo boicoteo',
       'Otra cosa',
     ],
   );
@@ -73,7 +73,7 @@ test('cleanText quita caracteres de control y espacios de más', () => {
 
 test('mensaje de WhatsApp tras enviar', () => {
   assert.equal(
-    whatsappMessage('Marta', 'Me cuesta poner límites sin culpa'),
-    'Hola Lorena, soy Marta. Acabo de rellenar el formulario de tu web. Lo que más se repite en mi vida: Me cuesta poner límites sin culpa.',
+    whatsappMessage('Marta', 'Repetimos las mismas discusiones una y otra vez'),
+    'Hola Lorena, soy Marta. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mis relaciones: Repetimos las mismas discusiones una y otra vez.',
   );
 });

@@ -1,7 +1,7 @@
 ---
 /**
- * Hero. Móvil: foto horizontal a sangre arriba y el texto debajo, siempre sobre crema (se lee
- * perfecto, sin velos). Desde 768 px: texto a la izquierda y foto vertical a la derecha.
+ * Hero con Lorena. Móvil: foto horizontal a sangre arriba (centrada en ella) y el texto debajo,
+ * siempre sobre crema. Desde 768 px: texto a la izquierda y foto vertical a la derecha.
  * Sin animaciones de entrada: todo se ve en la primera pintura. Es la única foto con prioridad.
  */
 import CtaLink from './CtaLink.astro';
@@ -46,19 +46,16 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
 
     <div class="hero__texto">
       <h1 id="hero-titulo" class="hero__titulo">
-        Deja de repetir <span class="hero__linea">lo que no es tuyo.</span>
+        Deja de repetir <span class="hero__linea">la misma historia en el amor.</span>
       </h1>
       <p class="hero__sub">
-        Si ya sabes de dónde viene tu dolor pero sigues reaccionando igual, no te falta información.
-        Te acompaño a ver la lealtad familiar que lo sostiene y a soltarla desde la raíz.
+        No es que elijas mal. Es un patrón, y se puede cambiar. Te acompaño a dejar de sostenerlo
+        todo y a vivir una relación tranquila y recíproca.
       </p>
       <div class="hero__accion" data-hero-cta>
         <CtaLink location="hero" ancho>
           Quiero hablar con Lorena
         </CtaLink>
-        <p class="hero__nota">
-          Conversación por WhatsApp, sin compromiso. Te respondo yo personalmente.
-        </p>
       </div>
     </div>
   </div>
@@ -87,7 +84,7 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 38%;
+    object-position: 50% 30%;
   }
 
   .hero__texto {
@@ -113,14 +110,6 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
     margin-top: 24px;
   }
 
-  .hero__nota {
-    margin-top: 12px;
-    max-width: 30rem;
-    font-size: 0.9375rem;
-    line-height: 1.45;
-    color: var(--tinta-suave);
-  }
-
   @media (width >= 768px) {
     .hero {
       padding-top: 32px;
@@ -142,7 +131,7 @@ const escritorio = await responsive(FOTOS.heroEscritorio.src, [480, 640, 768, 96
     }
 
     .hero__img {
-      object-position: 55% 40%;
+      object-position: 50% 25%;
     }
 
     .hero__texto {

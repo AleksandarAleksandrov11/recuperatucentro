@@ -1,15 +1,31 @@
 ---
-/** Saber no es liberar: por qué entender no basta, los dos pilares y qué incluye el proceso. */
+/**
+ * Método (fondo petróleo): las tres claves del webinar, el programa en tres meses como línea de
+ * tiempo y la frase resultado. Poco texto: titulares cortos y una frase por bloque.
+ */
 import CtaLink from './CtaLink.astro';
 import Foto from './Foto.astro';
 import { FOTOS } from '../data/fotos';
 
-const INCLUYE = [
-  'Tu carta natal, para entender tu diseño original.',
-  'Constelaciones familiares, para devolver las cargas a quien corresponden.',
-  'Trabajo con tu niña interior y tu autoridad interna, para poner límites sin culpa.',
-  'Sanación akáshica, para cortar lazos kármicos y cancelar votos de sacrificio.',
-  'Flores de Bach, Reiki y Yoga Nidra, para que tu cuerpo integre el cambio con suavidad.',
+const CLAVES = [
+  {
+    titulo: 'Tu pareja como espejo',
+    texto: 'Deja de intentar cambiarle y mira qué papel ocupas tú en la relación.',
+  },
+  {
+    titulo: 'Ve a la raíz',
+    texto: 'Tu historia familiar explica lo que aprendiste sobre el amor.',
+  },
+  {
+    titulo: 'Deja de representarlo',
+    texto: 'No basta con entenderlo: integras una nueva forma de estar en pareja.',
+  },
+];
+
+const MESES = [
+  { mes: 'Mes 1', titulo: 'Sueltas el rol de madre' },
+  { mes: 'Mes 2', titulo: 'Liberas los patrones heredados' },
+  { mes: 'Mes 3', titulo: 'Tomas tu propia dirección' },
 ];
 ---
 
@@ -20,63 +36,54 @@ const INCLUYE = [
 >
   <div class="contenedor">
     <div class="metodo__intro" data-aparecer>
-      <div class="metodo__texto">
+      <div>
         <h2 id="metodo-titulo" class="titular">
           Saber no es liberar
         </h2>
-        <div class="metodo__parrafos">
-          <p>
-            Entender de dónde viene lo que te pasa es un primer paso. Pero la información se queda
-            en la cabeza, y el patrón vive en el cuerpo, en el sistema nervioso y en el
-            inconsciente.
-          </p>
-          <p>
-            El inconsciente elige lo conocido, aunque duela, porque lo familiar se siente seguro.
-            Por eso, cuando un proceso se queda en lo mental, llegan los falsos cierres: crees que
-            has avanzado, el patrón vuelve y aparece esa sensación de «ya lo he probado todo».
-          </p>
-        </div>
+        <p class="metodo__entradilla">
+          Puedes entender por qué repites un patrón y seguir repitiéndolo. Por eso trabajamos en
+          tres claves.
+        </p>
       </div>
       <div class="foto metodo__foto">
         <Foto
           foto={FOTOS.metodo}
-          sizes="(min-width: 1024px) 440px, (min-width: 768px) 40vw, 100vw"
+          sizes="(min-width: 1024px) 420px, (min-width: 768px) 38vw, 100vw"
         />
       </div>
     </div>
 
-    <div class="pilares">
-      <article class="pilar" data-aparecer>
-        <h3 class="pilar__titulo">Desvelar el Pacto Inconsciente</h3>
-        <p>
-          Construimos juntas el mapa de tu bloqueo, pieza a pieza, respetando tus tiempos y tu
-          historia. No aplico una plantilla: uso la astrología, tu árbol genealógico, la
-          bioneuroemoción y las constelaciones familiares según lo que necesites. A veces la
-          respuesta está en tu carta natal; otras, en una lealtad con tus ancestros que cargas sin
-          saberlo.
-        </p>
-      </article>
-      <article class="pilar" data-aparecer>
-        <h3 class="pilar__titulo">Anclaje de Frecuencia Original</h3>
-        <p>
-          Saber por qué te pasa algo no es lo mismo que dejar de sentirlo. Trabajamos sobre el nudo
-          que hemos visto hasta integrarlo en el cuerpo, para cerrar lo que otras terapias dejan
-          abierto y no quedarte en el entendimiento mental.
-        </p>
-      </article>
+    <ol class="claves">
+      {CLAVES.map((c, i) => (
+        <li class="clave" data-aparecer>
+          <span class="clave__num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="clave__titulo">{c.titulo}</h3>
+          <p class="clave__texto">{c.texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="programa" data-aparecer>
+      <h3 class="programa__titulo">Recupera tu centro de pareja, en tres meses</h3>
+      <ol class="linea">
+        {MESES.map((m) => (
+          <li class="linea__paso">
+            <span class="linea__punto" aria-hidden="true" />
+            <span class="linea__mes">{m.mes}</span>
+            <span class="linea__texto">{m.titulo}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="programa__herramientas">
+        Con Bioneuroemoción, Constelaciones Familiares, tu árbol genealógico y tu carta astral.
+      </p>
     </div>
 
-    <div class="incluye" data-aparecer>
-      <div>
-        <h3 class="incluye__titulo">Qué incluye tu proceso</h3>
-        <p class="incluye__sub">Unos tres meses, hecho a tu medida.</p>
-      </div>
-      <ul class="incluye__lista lista-trazo">
-        {INCLUYE.map((i) => (
-          <li>{i}</li>
-        ))}
-      </ul>
-    </div>
+    <blockquote class="frase" data-aparecer>
+      <p>«Por fin puedo ser tu pareja, y no tu madre.»</p>
+    </blockquote>
 
     <div class="cta-seccion">
       <CtaLink location="method" variante="oro" ancho>
@@ -89,24 +96,18 @@ const INCLUYE = [
 <style>
   .metodo__intro {
     display: grid;
-    gap: 40px;
+    gap: 36px;
   }
 
-  .metodo__parrafos {
-    margin-top: 24px;
-    display: grid;
-    gap: 16px;
-    max-width: 36rem;
+  .metodo__entradilla {
+    margin-top: 20px;
+    max-width: 30rem;
+    font-size: 1.125rem;
     color: var(--claro-suave);
   }
 
-  .metodo__parrafos p:first-child {
-    color: var(--crema);
-    font-size: 1.125rem;
-  }
-
   .metodo__foto {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     background: var(--petroleo-2);
   }
 
@@ -121,80 +122,179 @@ const INCLUYE = [
       aspect-ratio: 4 / 5;
     }
 
-    .metodo__parrafos {
-      margin-top: 32px;
-      gap: 20px;
-    }
-
-    .metodo__parrafos p:first-child {
+    .metodo__entradilla {
       font-size: 1.25rem;
     }
   }
 
-  .pilares {
-    margin-top: 64px;
+  /* ---------- Tres claves ---------- */
+  .claves {
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
     display: grid;
-    gap: 40px;
+    gap: 14px;
   }
 
-  .pilar {
-    padding-top: 24px;
-    border-top: 1px solid var(--linea-oscura);
-    color: var(--claro-suave);
-  }
-
-  .pilar__titulo {
-    margin: 0 0 14px;
-    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-    color: var(--crema);
-  }
-
-  .pilar p:last-child {
-    max-width: 40rem;
-  }
-
-  @media (width >= 768px) {
-    .pilares {
-      margin-top: 96px;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-    }
-  }
-
-  .incluye {
-    margin-top: 64px;
+  .clave {
     padding: 28px 24px;
     border-radius: var(--radio);
     background: var(--petroleo-2);
   }
 
-  .incluye__titulo {
+  .clave__num {
+    display: block;
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--oro);
+  }
+
+  .clave__titulo {
+    margin-top: 18px;
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+    color: var(--crema);
+  }
+
+  .clave__texto {
+    margin-top: 10px;
+    color: var(--claro-suave);
+  }
+
+  @media (width >= 768px) {
+    .claves {
+      margin-top: 88px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .clave {
+      padding: 36px 32px;
+    }
+  }
+
+  /* ---------- Línea de tiempo ---------- */
+  .programa {
+    margin-top: 72px;
+  }
+
+  .programa__titulo {
     font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
     color: var(--crema);
   }
 
-  .incluye__sub {
-    margin-top: 6px;
+  .linea {
+    position: relative;
+    margin: 28px 0 0;
+    padding: 0 0 0 28px;
+    list-style: none;
+    display: grid;
+    gap: 22px;
+  }
+
+  /* Línea vertical (móvil) y horizontal (escritorio), fina y dorada. */
+  .linea::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--oro);
+    opacity: 0.6;
+  }
+
+  .linea__paso {
+    position: relative;
+    display: grid;
+    gap: 2px;
+  }
+
+  .linea__punto {
+    position: absolute;
+    left: -28px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--petroleo);
+    border: 1.5px solid var(--oro);
+    box-sizing: border-box;
+  }
+
+  .linea__mes {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     color: var(--arena);
   }
 
-  .incluye__lista {
-    margin-top: 20px;
+  .linea__texto {
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.25;
     color: var(--crema);
   }
 
+  .programa__herramientas {
+    margin-top: 24px;
+    max-width: 36rem;
+    font-size: 0.9375rem;
+    color: var(--claro-suave);
+  }
+
   @media (width >= 768px) {
-    .incluye {
-      margin-top: 96px;
-      padding: 48px 56px;
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 48px;
+    .programa {
+      margin-top: 104px;
     }
 
-    .incluye__lista {
-      margin-top: 0;
-      gap: 14px;
+    .linea {
+      margin-top: 40px;
+      padding: 32px 0 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .linea::before {
+      left: 6px;
+      right: 0;
+      top: 6px;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+
+    .linea__punto {
+      left: 0;
+      top: -32px;
+    }
+
+    .linea__texto {
+      font-size: 1.625rem;
+    }
+  }
+
+  /* ---------- Frase resultado ---------- */
+  .frase {
+    margin: 72px 0 0;
+    padding: 0;
+  }
+
+  .frase p {
+    max-width: 18ch;
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    line-height: 1.1;
+    color: var(--arena);
+    text-wrap: balance;
+  }
+
+  @media (width >= 768px) {
+    .frase {
+      margin-top: 104px;
     }
   }
 </style>

@@ -115,7 +115,7 @@ try {
 
     await page.locator('a[data-cta="hero"]').click();
     await sleep(1200);
-    await page.getByText('Elijo siempre el mismo tipo de pareja').click();
+    await page.getByText('Me atraen hombres que no están disponibles').click();
     await sleep(600);
     await page.getByText('Sí, varios, y sigo repitiendo lo mismo').click();
     await sleep(600);
@@ -147,7 +147,7 @@ try {
     check(
       `${b.name}: WhatsApp se abre solo con el número y el mensaje`,
       decodeURIComponent(wa ?? '').startsWith(
-        'https://wa.me/34661864120?text=Hola Lorena, soy PRUEBA. Acabo de rellenar el formulario de tu web. Lo que más se repite en mi vida: Elijo siempre el mismo tipo de pareja.',
+        'https://wa.me/34661864120?text=Hola Lorena, soy PRUEBA. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mis relaciones: Me atraen hombres que no están disponibles.',
       ),
     );
     check(`${b.name}: sin errores de JavaScript`, errors.length === 0, errors.join(' | '));

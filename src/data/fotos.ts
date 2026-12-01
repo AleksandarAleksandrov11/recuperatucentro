@@ -16,13 +16,13 @@ export type Foto = { src: ImageMetadata; alt: string; position: string };
 export const FOTOS = {
   heroMovil: {
     src: heroMovil,
-    alt: 'Una mujer sentada junto a una ventana, con una taza entre las manos, mirando hacia fuera en calma.',
-    position: '50% 38%',
+    alt: 'Lorena Ibáñez sonriendo en un jardín con olivos, con la luz de la tarde.',
+    position: '50% 30%',
   },
   heroEscritorio: {
     src: heroEscritorio,
-    alt: 'Una mujer sentada junto a una ventana, con una taza entre las manos, mirando hacia fuera en calma.',
-    position: '55% 40%',
+    alt: 'Lorena Ibáñez sonriendo en un jardín con olivos, con la luz de la tarde.',
+    position: '50% 25%',
   },
   teSuena: {
     src: teSuena,
@@ -36,8 +36,8 @@ export const FOTOS = {
   },
   quienSoy: {
     src: quienSoy,
-    alt: 'Una butaca de lino junto a una ventana con plantas, en un espacio tranquilo de sesión.',
-    position: '40% 50%',
+    alt: 'Retrato de Lorena Ibáñez sonriendo en un bosque.',
+    position: '50% 20%',
   },
   cierre: {
     src: cierre,

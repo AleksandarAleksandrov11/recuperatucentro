@@ -18,14 +18,13 @@ const L = SITE.legal;
     <strong>{SITE.url.replace('https://', '')}</strong>:
   </p>
   <ul>
-    <li>Titular: {L.titular}</li>
+    <li>Titular: {L.titularCompleto}</li>
     <li>Nombre comercial: {L.nombreComercial}</li>
     <li>NIF: {legalValue(L.nif, 'NIF')}</li>
     <li>Domicilio: {legalValue(L.domicilio, 'Domicilio')}</li>
     <li>Correo electrónico: {legalValue(L.email, 'Email de contacto')}</li>
     <li>Actividad: {L.actividad}</li>
   </ul>
-  <!-- TODO (legal): completar NIF, domicilio y email en src/config/site.ts (PENDIENTES.md). -->
 
   <h2>Qué ofrece esta web</h2>
   <p>
@@ -48,10 +47,11 @@ const L = SITE.legal;
 
   <h2>Propiedad intelectual</h2>
   <p>
-    Los textos, el diseño y la marca Recupera tu Centro pertenecen a {L.titular} o se usan con su
-    autorización. Las fotografías de ambiente proceden de bancos de imágenes con licencia de uso
-    comercial (Pexels) y no muestran a {L.titular} ni a sus clientas. No se permite copiar el
-    contenido de la web sin permiso.
+    Los textos, el diseño, la marca Recupera tu Centro y las fotografías de {L.titular} le
+    pertenecen o se usan con su autorización. Las fotografías de ambiente proceden de bancos de
+    imágenes con licencia de uso comercial (Pexels) y no muestran a sus clientas. Los testimonios se
+    basan en mensajes reales y en casos de clientas, con su nombre de pila o sin nombre, y sin datos
+    que permitan identificarlas. No se permite copiar el contenido de la web sin permiso.
   </p>
 
   <h2>Responsabilidad</h2>

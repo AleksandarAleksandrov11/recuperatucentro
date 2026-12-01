@@ -116,7 +116,7 @@ try {
     const layout = await page.evaluate(() => {
       const vw = document.documentElement.clientWidth;
       const scrollW = document.scrollingElement.scrollWidth;
-      const inCarousel = (el) => el.closest('[data-carrusel-pista], dialog');
+      const inCarousel = (el) => el.closest('[data-marquesina], dialog');
       const offenders = [];
       for (const el of document.querySelectorAll('body *')) {
         if (inCarousel(el)) continue;
@@ -148,7 +148,9 @@ try {
       const notCover = imgs
         .filter((i) => i.closest('.foto, .hero__foto') && getComputedStyle(i).objectFit !== 'cover')
         .map((i) => i.alt.slice(0, 30));
-      const eager = imgs.filter((i) => i.loading === 'eager').length;
+      const eager = imgs.filter(
+        (i) => i.loading === 'eager' && !i.classList.contains('logo__marca'),
+      ).length;
       const formTop =
         document.getElementById('formulario').getBoundingClientRect().top + window.scrollY;
       const h1 = document.querySelector('h1').getBoundingClientRect();

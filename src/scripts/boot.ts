@@ -10,7 +10,7 @@ import './cookie-banner';
 import './cta';
 import './sticky';
 import './faq';
-import './carrusel';
+import './marquesina';
 
 document.documentElement.classList.add('js');
 

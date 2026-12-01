@@ -62,7 +62,7 @@ const row = (n) => gas.leads.row(n);
 async function fillAndSend(page, { nombre = 'PRUEBA', telefono = '600000000' } = {}) {
   await page.getByRole('button', { name: 'Rechazar' }).click();
   await page.locator('#formulario').scrollIntoViewIfNeeded();
-  await page.getByText('Reacciono con mis hijos o mi pareja como no quiero').click();
+  await page.getByText('Acabo haciendo de madre de mi pareja').click();
   await page.waitForTimeout(500);
   await page.getByText('No, sería mi primer proceso').click();
   await page.waitForTimeout(500);
@@ -134,8 +134,7 @@ try {
     );
     check(
       'Fila: respuestas de los pasos 1 y 2',
-      r[3] === 'Reacciono con mis hijos o mi pareja como no quiero' &&
-        r[4] === 'No, sería mi primer proceso',
+      r[3] === 'Acabo haciendo de madre de mi pareja' && r[4] === 'No, sería mi primer proceso',
     );
     check(
       'Fila: UTM con nombres de campaña',
@@ -196,7 +195,9 @@ try {
     });
     const page = await ctx.newPage();
     await page.goto(`${site.url}/`);
-    await page.locator('label.opcion', { hasText: 'Me cuesta poner límites sin culpa' }).click();
+    await page
+      .locator('label.opcion', { hasText: 'Repetimos las mismas discusiones una y otra vez' })
+      .click();
     await page.locator('label.opcion', { hasText: 'Sí, alguno' }).click();
     await page.fill('#nombre', 'PRUEBA');
     await page.fill('#telefono', '600000000');
@@ -206,7 +207,9 @@ try {
     const r = row(3);
     check(
       'Sin JS: la fila se guarda',
-      r[1] === 'PRUEBA' && r[3] === 'Me cuesta poner límites sin culpa' && r[12] === '',
+      r[1] === 'PRUEBA' &&
+        r[3] === 'Repetimos las mismas discusiones una y otra vez' &&
+        r[12] === '',
     );
     check(
       'Sin JS: /gracias abre WhatsApp sola con el mensaje (meta refresh, 1 s)',

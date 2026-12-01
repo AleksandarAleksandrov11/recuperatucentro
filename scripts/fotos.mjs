@@ -17,20 +17,25 @@ const SRC = 'source/fotos/originales';
 const OUT = 'src/assets/fotos';
 
 const FOTOS = [
-  // Mujer sentada junto a la ventana, con una taza (Pexels 11012771).
-  { file: 'pexels-11012771.jpg', out: 'hero-movil.jpg', crop: [0, 0.25, 1, 0.5], width: 1600 },
+  // Hero: Lorena en un jardín al atardecer (foto suya). Móvil 4:3 centrada en ella; escritorio 4:5.
   {
-    file: 'pexels-11012771.jpg',
+    file: 'lorena-jardin.jpg',
+    out: 'hero-movil.jpg',
+    crop: [0.2072, 0.0368, 0.6492, 0.6492],
+    width: 1600,
+  },
+  {
+    file: 'lorena-jardin.jpg',
     out: 'hero-escritorio.jpg',
-    crop: [0, 0.1, 1, 0.8333],
-    width: 1800,
+    crop: [0.2935, 0.0368, 0.4751, 0.7919],
+    width: 1600,
   },
   // Libreta y taza de té (Pexels 3363111).
   { file: 'pexels-3363111.jpg', out: 'te-suena.jpg', crop: [0, 0, 1, 1], width: 2000 },
   // Luz entre los árboles (Pexels 7512583).
   { file: 'pexels-7512583.jpg', out: 'metodo.jpg', crop: [0, 0.08, 1, 0.8333], width: 1600 },
-  // Butaca junto a la ventana (Pexels 16269026). Hueco para el retrato vertical de Lorena.
-  { file: 'pexels-16269026.jpg', out: 'quien-soy.jpg', crop: [0, 0.04, 1, 0.96], width: 1600 },
+  // Quién soy: retrato de Lorena en el bosque (foto suya), vertical 4:5.
+  { file: 'lorena-bosque.jpg', out: 'quien-soy.jpg', crop: [0.0519, 0, 0.8962, 1], width: 1600 },
   // Mujer de espaldas en un campo de trigo (Pexels 26997897).
   { file: 'pexels-26997897.jpg', out: 'cierre.jpg', crop: [0, 0.1, 1, 0.8333], width: 1600 },
 ];
@@ -54,16 +59,6 @@ for (const f of FOTOS) {
   console.log(`${f.out}: ${region.width}x${region.height}`);
 }
 
-// Capturas reales de testimonios (WhatsApp) de la web anterior de Lorena.
-const CAPTURAS = [
-  'testimonio-whatsapp-1.jpg',
-  'testimonio-whatsapp-2.jpg',
-  'testimonio-whatsapp-3.jpg',
-];
-await mkdir('src/assets/testimonios', { recursive: true });
-for (const c of CAPTURAS) {
-  await sharp(`source/web-anterior/${c}`)
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(`src/assets/testimonios/${c}`);
-  console.log(c);
-}
+// Las capturas de testimonios (src/assets/testimonios/) no se generan aquí: están ya recortadas al
+// bocadillo del mensaje, sin nombres ni fotos de perfil. Los originales no se suben al repositorio
+// (es público). Ver source/fotos/README.md.

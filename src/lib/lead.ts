@@ -3,12 +3,12 @@
  * (src/pages/api/lead.ts), para que los dos validen exactamente lo mismo.
  */
 
-/** Paso 1: ¿Qué es lo que más se repite en tu vida ahora mismo? (el texto es el valor) */
+/** Paso 1: ¿Qué es lo que más se repite en tus relaciones? (el texto es el valor) */
 export const REPITE_OPCIONES = [
-  'Elijo siempre el mismo tipo de pareja',
-  'Reacciono con mis hijos o mi pareja como no quiero',
-  'Me cuesta poner límites sin culpa',
-  'Me he perdido entre mis roles (madre, pareja, hija)',
+  'Acabo haciendo de madre de mi pareja',
+  'Me atraen hombres que no están disponibles',
+  'Repetimos las mismas discusiones una y otra vez',
+  'Cuando todo va bien, me entra miedo y lo boicoteo',
   'Otra cosa',
 ] as const;
 
@@ -192,4 +192,4 @@ export type LeadPayload = {
 
 /** Mensaje de WhatsApp que se abre tras enviar el formulario. */
 export const whatsappMessage = (nombre: string, repite: string): string =>
-  `Hola Lorena, soy ${nombre}. Acabo de rellenar el formulario de tu web. Lo que más se repite en mi vida: ${repite}.`;
+  `Hola Lorena, soy ${nombre}. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mis relaciones: ${repite}.`;

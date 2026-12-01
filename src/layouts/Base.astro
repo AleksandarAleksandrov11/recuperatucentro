@@ -36,7 +36,8 @@ const {
 const canonical = path === '/' ? `${SITE.url}/` : `${SITE.url}${path.replace(/\/+$/, '')}`;
 const robots = SITE.noindex || noindex ? 'noindex, nofollow' : (robotsProp ?? 'index, follow');
 const ogImage = `${SITE.url}/og.jpg`;
-const ogAlt = 'Recupera tu Centro, con Lorena Ibáñez. Deja de repetir lo que no es tuyo.';
+const ogAlt =
+  'Recupera tu centro de pareja, con Lorena Ibáñez. Deja de repetir la misma historia en el amor.';
 const pixelId = isPending(SITE.metaPixelId) ? undefined : SITE.metaPixelId;
 ---
 
@@ -50,14 +51,14 @@ const pixelId = isPending(SITE.metaPixelId) ? undefined : SITE.metaPixelId;
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#F6F1EA" />
-    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
 
     <link rel="preload" href={cormorant600} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={lato400} as="font" type="font/woff2" crossorigin="anonymous" />
     <slot name="preload" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 

@@ -80,7 +80,7 @@ test('el número de Lorena solo aparece como texto no clicable', () => {
   const html = read('index.html');
   assert.ok(!/href="[^"]*661\s?86\s?41\s?20/.test(html));
   assert.ok(!/href="[^"]*34661864120/.test(html));
-  assert.match(html, /<meta name="format-detection" content="telephone=no"/);
+  assert.match(html, /<meta name="format-detection" content="telephone=no, email=no, address=no"/);
 });
 
 test('los legales solo enlazan fuera a sitios de referencia (AEPD, Meta, ayuda de navegadores)', () => {
@@ -204,7 +204,10 @@ test('el formulario sin JS envía a /api/lead por POST', () => {
 
 test('solo la foto del hero carga con prioridad', () => {
   const html = read('index.html');
-  const eager = [...html.matchAll(/<img\b[^>]*>/g)].filter((m) => /loading="eager"/.test(m[0]));
+  // El árbol del logo del header también carga al momento (pesa 3 KB), pero sin prioridad.
+  const eager = [...html.matchAll(/<img\b[^>]*>/g)].filter(
+    (m) => /loading="eager"/.test(m[0]) && !/logo__marca/.test(m[0]),
+  );
   assert.equal(eager.length, 1);
   assert.match(eager[0][0], /fetchpriority="high"/);
 });

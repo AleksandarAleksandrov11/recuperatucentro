@@ -10,7 +10,7 @@ const valid = (extra = {}) => ({
   request_id: '0f8fad5b-d9cb-469f-a165-70867728950e',
   nombre: 'PRUEBA',
   telefono: '+34600000000',
-  repite: 'Me cuesta poner límites sin culpa',
+  repite: 'Repetimos las mismas discusiones una y otra vez',
   terapia: 'Sí, alguno',
   utm_source: 'fb',
   utm_medium: 'paid_social',
@@ -86,7 +86,7 @@ test('un lead válido se guarda en el orden de la hoja y avisa por email', () =>
   assert.deepEqual(row.slice(1), [
     'PRUEBA',
     '+34600000000',
-    'Me cuesta poner límites sin culpa',
+    'Repetimos las mismas discusiones una y otra vez',
     'Sí, alguno',
     'fb',
     'paid_social',

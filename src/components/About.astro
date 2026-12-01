@@ -1,7 +1,6 @@
 ---
 /**
- * Quién soy. La imagen es un espacio tranquilo sin persona: el encuadre vertical está preparado
- * para el retrato de Lorena (src/assets/fotos/quien-soy.jpg, ver PENDIENTES.md).
+ * Quién soy: retrato de Lorena (src/assets/fotos/quien-soy.jpg, vertical 4:5) y su texto.
  */
 import CtaLink from './CtaLink.astro';
 import Foto from './Foto.astro';
@@ -20,20 +19,22 @@ import { FOTOS } from '../data/fotos';
       <h2 id="sobre-titulo" class="titular">
         Soy Lorena Ibáñez
       </h2>
-      <p class="sobre__rol">Bioneuroconsteladora especializada en astrogeneracional.</p>
+      <p class="sobre__rol">
+        Bioneuroconsteladora especializada en relaciones de pareja y patrones transgeneracionales.
+      </p>
       <div class="sobre__parrafos">
         <p>
-          Durante años me formé en astrología, bioneuroemoción, constelaciones familiares y
-          registros akáshicos, y cometí el error de aplicarlas por separado.
+          En 2021 me enamoré de quien hoy sigue siendo mi pareja. Al poco tiempo yo organizaba, yo
+          cuidaba, yo lo sostenía todo. Había dejado de ser su pareja para convertirme en su madre.
         </p>
+        <p>Hasta que cambié la pregunta:</p>
+      </div>
+      <p class="sobre__pregunta">«¿Qué estoy repitiendo yo aquí?»</p>
+      <div class="sobre__parrafos">
         <p>
-          Vi que muchas mujeres entendían perfectamente de dónde venía su dolor y aun así seguían
-          repitiéndolo. Por eso creé Recupera tu Centro: un proceso a medida que va al origen y lo
-          integra en el cuerpo.
-        </p>
-        <p>
-          No te voy a dar respuestas fáciles ni píldoras mágicas. Te voy a dar herramientas para que
-          dejes de repetir guiones ajenos y escribas tu propia vida.
+          Descubrí que ocupaba el mismo lugar que otras mujeres de mi familia. Lo trabajé, nuestra
+          relación cambió y hoy llevamos cinco años juntos. Ahora acompaño a otras mujeres a hacer
+          ese camino.
         </p>
       </div>
       <div class="cta-seccion">
@@ -64,10 +65,19 @@ import { FOTOS } from '../data/fotos';
   }
 
   .sobre__parrafos {
-    margin-top: 28px;
+    margin-top: 24px;
     display: grid;
-    gap: 16px;
+    gap: 14px;
     max-width: 34rem;
+  }
+
+  .sobre__pregunta {
+    margin-top: 16px;
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+    line-height: 1.15;
+    color: var(--petroleo);
   }
 
   @media (width >= 768px) {
@@ -86,8 +96,7 @@ import { FOTOS } from '../data/fotos';
     }
 
     .sobre__parrafos {
-      margin-top: 36px;
-      gap: 20px;
+      margin-top: 28px;
     }
   }
 </style>

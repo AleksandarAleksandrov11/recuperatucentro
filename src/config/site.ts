@@ -1,6 +1,6 @@
 /**
  * Configuración central de la landing. Todo lo que se puede editar sin tocar el diseño está aquí:
- * dominio, píxel, WhatsApp, datos legales, regalo y plazo de respuesta.
+ * dominio, píxel, WhatsApp, datos legales, taller de regalo y plazo de respuesta.
  *
  * Los valores PENDIENTE_... son datos que aún no tenemos (ver PENDIENTES.md). La web funciona igual
  * mientras tanto: sin ID de píxel no se carga nada de Meta.
@@ -41,30 +41,38 @@ export const SITE = {
   /** Plazo de respuesta que se promete en la web. PENDIENTE de confirmar con Aleks. */
   plazoRespuesta: 'normalmente en menos de 24 horas',
 
-  /** Guía de regalo. */
-  regalo: {
-    titulo: 'Las 3 señales de que cargas con algo que no es tuyo',
-    valor: '47 €',
+  /**
+   * Taller gratuito que se ofrece al enviar el formulario (como en la landing anterior del taller).
+   * Lorena manda el acceso por WhatsApp. Si se quiere enlazar el vídeo en la gracias, poner aquí su
+   * URL (PENDIENTES.md).
+   */
+  taller: {
+    nombre: 'Cómo dejar de repetir los mismos patrones en el amor',
+    url: 'PENDIENTE_TALLER_URL',
   },
 
   /** Modalidad de las sesiones. PENDIENTE de confirmar con Aleks (online, presencial o ambas). */
   modalidad: 'PENDIENTE_MODALIDAD',
 
   legal: {
+    /** Nombre comercial que se usa en la web (footer, formulario). */
     titular: 'Lorena Ibáñez',
+    /** Nombre completo para los textos legales. */
+    titularCompleto: 'Lorena Ibáñez Lacalle',
     nombreComercial: 'Recupera tu Centro',
-    nif: 'PENDIENTE_NIF',
-    domicilio: 'PENDIENTE_DOMICILIO',
-    email: 'PENDIENTE_EMAIL_CONTACTO',
+    nif: '44634658F',
+    domicilio: 'Calle Iturchipia, 17, 31250 Oteiza (Navarra)',
+    /** Solo como texto en los legales (nunca un enlace mailto). */
+    email: 'recuperatucentro@gmail.com',
     actividad: 'Acompañamiento personal en patrones familiares',
-    ultimaActualizacion: '30 de noviembre de 2026',
+    ultimaActualizacion: '1 de diciembre de 2026',
   },
 } as const;
 
 export const SEO = {
-  title: 'Recupera tu Centro · Deja de repetir lo que no es tuyo · Lorena Ibáñez',
+  title: 'Recupera tu centro de pareja · Lorena Ibáñez',
   description:
-    'Si ya sabes de dónde viene tu dolor pero sigues reaccionando igual, te acompaño a ver la lealtad familiar que lo sostiene y a soltarla desde la raíz.',
+    'Deja de repetir la misma historia en el amor. Te acompaño a dejar de sostenerlo todo y a vivir una relación tranquila y recíproca. Taller gratuito al escribirme.',
 } as const;
 
 /** Texto visible de un dato legal pendiente (en las páginas legales). */

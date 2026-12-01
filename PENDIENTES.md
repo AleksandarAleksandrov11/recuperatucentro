@@ -34,31 +34,25 @@ guarda** (queda un aviso en los logs de Vercel).
 
 ## Lorena: datos y material
 
-- [ ] **Datos legales** para el aviso legal y la privacidad (`src/config/site.ts`, `legal`):
-      **NIF** (`PENDIENTE_NIF`), **domicilio** (`PENDIENTE_DOMICILIO`) y **email de contacto**
-      (`PENDIENTE_EMAIL_CONTACTO`). Ahora las páginas legales muestran "[NIF pendiente]", etc. La
-      web anterior no tenía ningún dato legal que aprovechar.
-- [ ] **Retrato de Lorena para "Quién soy".** Ahora hay una butaca junto a una ventana (Pexels), sin
-      ninguna persona. Formato vertical 4:5. En su web anterior hay un retrato suyo
-      (`source/web-anterior/retrato-lorena-web-anterior.jpg`); si se puede usar, basta con
-      recortarlo a 4:5 y guardarlo como `src/assets/fotos/quien-soy.jpg` (ver
-      `source/fotos/README.md`).
-- [ ] **Fotos reales de Lorena** para sustituir las de banco (hero, ¿Te suena?, método, cierre).
-      Mismo nombre de archivo y formato: `source/fotos/README.md`.
-- [ ] **Logo oficial.** Ahora hay un logotipo tipográfico provisional (círculo con un punto). En sus
-      materiales usa un árbol de colores (`source/web-anterior/logo-bioneuroconsteladora.png`); si
-      tiene un vector (SVG o PDF), se sustituye `src/components/Logo.astro`, `public/favicon.svg` y
-      se ejecuta `node scripts/favicons.mjs`.
-- [ ] **Permisos de los testimonios.** Confirmar que **Amaia, Yolanda, Gloria y Laura** dan permiso
-      para aparecer con su nombre en una web pública con anuncios, y que las autoras de las **tres
-      capturas de WhatsApp** (sin nombre, sacadas de su web anterior) también. Si alguna no quiere,
-      se quita de `src/data/testimonials.ts`.
-- [ ] **Capturas de WhatsApp del webinar** (Amaia, Yolanda y Gloria). No estaba el PDF
-      (`source/webinar/WEBINAR_PLANTILLA.pdf`): sus casos van en texto, con la línea de contexto de
-      Lorena. Cuando llegue el PDF, extraerlas (`pdfimages -png` o `pdftoppm -r 200`), guardarlas
-      en `src/assets/testimonios/` y añadirlas a `MENSAJES` en `src/data/testimonials.ts`.
-- [ ] **Modalidad de las sesiones** (online, presencial o ambas): `modalidad` en
-      `src/config/site.ts`. Ahora la FAQ dice que se ve en la conversación por WhatsApp.
+- [x] **Datos legales**: Lorena Ibáñez Lacalle, NIF 44634658F, Calle Iturchipia, 17, 31250 Oteiza
+      (Navarra), recuperatucentro@gmail.com (`src/config/site.ts`). El email solo aparece como texto
+      en los legales, nunca como enlace.
+- [x] **Fotos de Lorena**: la del jardín en el hero y la del bosque en "Quién soy".
+- [ ] **Más fotos de Lorena** para sustituir las de banco que quedan (¿Te suena?, método y cierre):
+      por ejemplo, Lorena en una sesión, sus manos con un cuaderno o un espacio suyo. Y una del jardín
+      en más resolución (la actual mide 1448 px): en móviles grandes el hero se ve algo blando.
+- [x] **Logo**: el árbol del logo oficial, recortado y sin fondo, junto a "Recupera tu Centro"
+      (también en los favicons). Si hay un vector (SVG o PDF) se ve aún más nítido.
+- [ ] **Taller gratuito.** La web lo ofrece al enviar el formulario ("Cómo dejar de repetir los
+      mismos patrones en el amor") y el mensaje de WhatsApp dice "quiero ver el taller gratuito":
+      **Lorena tiene que responder con el enlace al vídeo**. Si se prefiere que la web lo muestre
+      directamente, pasadme el enlace y lo pongo en `taller.url` de `src/config/site.ts`.
+- [ ] **Permisos de los testimonios** (carrusel, `src/data/testimonials.ts`): confirmar que
+      **Belén, Mónica, María Isabel, Manuela y Javiera** dan permiso para salir con su nombre de pila
+      en una web pública con anuncios, y las autoras de los cuatro mensajes sin nombre también. Si
+      alguna no quiere, se quita su entrada. Los textos están reescritos a partir de sus mensajes y
+      de los casos del webinar: conviene que Lorena les dé el visto bueno.
+- [ ] **Modalidad de las sesiones** (online, presencial o ambas). Ahora la web no lo dice.
 - [ ] **Plazo de respuesta.** Ahora: "normalmente en menos de 24 horas" (`plazoRespuesta` en
       `src/config/site.ts`). Confirmar.
 - [ ] **Precio**: no se muestra en la web (como pide el brief). La FAQ dice que depende de lo que
@@ -71,7 +65,6 @@ guarda** (queda un aviso en los logs de Vercel).
       aparte.
 - [ ] `TODO (legal)` en `src/pages/privacidad.astro`: plazo de conservación (ahora, como máximo 12
       meses desde la solicitud si no empieza el proceso).
-- [ ] `TODO (legal)` en `src/pages/aviso-legal.astro`: datos de la titular.
 - [ ] Revisar la primera capa de protección de datos bajo la casilla del formulario
       (`src/components/LeadForm.astro`).
 - [ ] Revisión general de aviso legal, privacidad y cookies por un profesional.
@@ -90,5 +83,14 @@ guarda** (queda un aviso en los logs de Vercel).
   brief. axe marca ese retardo (`meta-refresh`); es la única regla excluida y solo en esa página.
 - **Validación del móvil español**: 6 o 7 y ocho cifras (como pide el brief). Se acepta
   `600000000` para poder hacer la prueba real.
-- **Cuatro preguntas**, sin pregunta de filtro extra.
-- **Hero**: titular "Deja de repetir lo que no es tuyo." (la propuesta del brief).
+- **Enfoque**: la web vende **Recupera tu centro de pareja** (el programa nuevo de Lorena), con los
+  textos de sus webinars de 7 y 10 minutos y de la presentación: hero "Deja de repetir la misma
+  historia en el amor", las tres claves y el plan de tres meses. No se mencionan la edad (+40) ni
+  el precio, los bonos o la garantía: Meta revisa la landing y no conviene afirmar atributos
+  personales de quien la lee.
+- **Cuatro preguntas**. Las opciones del paso 1 son ahora las del programa de pareja. **El Apps
+  Script valida esas opciones: hay que pegar el `Code.gs` actual** (si ya estaba pegado el
+  anterior, rechazaría los leads nuevos).
+- **Testimonios**: un solo carrusel infinito que se mueve solo hacia la izquierda (como se pidió).
+  Se para al pasar el ratón, al tocarlo y con un botón de pausa (accesibilidad); con "reducir
+  movimiento" activado no se mueve y se desliza a mano.

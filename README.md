@@ -1,7 +1,7 @@
 # Recupera tu Centro · Landing para Meta Ads
 
-Landing de captación para los anuncios de Meta de **Recupera tu Centro**, el acompañamiento de
-**Lorena Ibáñez** sobre patrones familiares. Dominio: **recuperatucentro.com**.
+Landing de captación para los anuncios de Meta de **Recupera tu centro de pareja**, el programa de
+**Lorena Ibáñez** para mujeres que quieren dejar de repetir la misma historia en el amor. Dominio: **recuperatucentro.com**.
 
 Una sola conversión: un formulario de cuatro preguntas. Al enviarlo, el lead se guarda en Google
 Sheets (con aviso por email a `aaswebmarketing@gmail.com`), se registra el `Lead` en Meta (píxel y
@@ -114,18 +114,18 @@ La pestaña **Resumen** de la hoja cuenta los leads por campaña (`utm_campaign`
 
 ## Dónde se edita cada cosa
 
-| Qué                                                                                       | Dónde                                                                           |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Píxel, WhatsApp, dominio, datos legales, regalo, plazo de respuesta, modalidad, `noindex` | `src/config/site.ts`                                                            |
-| Preguntas y opciones del formulario, validación del teléfono, mensaje de WhatsApp         | `src/lib/lead.ts` (y las mismas opciones en `apps-script/Code.gs`)              |
-| Preguntas frecuentes                                                                      | `src/data/faq.ts`                                                               |
-| Testimonios y capturas                                                                    | `src/data/testimonials.ts` y `src/assets/testimonios/`                          |
-| Fotos (y su encuadre y texto alternativo)                                                 | `src/assets/fotos/` y `src/data/fotos.ts` · guía en `source/fotos/README.md`    |
-| Textos de cada sección                                                                    | `src/components/*.astro` (un componente por sección)                            |
-| Colores, tipografía, espaciados                                                           | `src/styles/global.css`                                                         |
-| Legales                                                                                   | `src/pages/aviso-legal.astro`, `privacidad.astro`, `cookies.astro`              |
-| Cabeceras, CSP, redirecciones                                                             | `vercel.json`                                                                   |
-| Logo y favicons                                                                           | `src/components/Logo.astro`, `public/favicon.svg` y `node scripts/favicons.mjs` |
+| Qué                                                                                       | Dónde                                                                                |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Píxel, WhatsApp, dominio, datos legales, regalo, plazo de respuesta, modalidad, `noindex` | `src/config/site.ts`                                                                 |
+| Preguntas y opciones del formulario, validación del teléfono, mensaje de WhatsApp         | `src/lib/lead.ts` (y las mismas opciones en `apps-script/Code.gs`)                   |
+| Preguntas frecuentes                                                                      | `src/data/faq.ts`                                                                    |
+| Testimonios (carrusel)                                                                    | `src/data/testimonials.ts` (capturas originales recortadas en `source/testimonios/`) |
+| Fotos (y su encuadre y texto alternativo)                                                 | `src/assets/fotos/` y `src/data/fotos.ts` · guía en `source/fotos/README.md`         |
+| Textos de cada sección                                                                    | `src/components/*.astro` (un componente por sección)                                 |
+| Colores, tipografía, espaciados                                                           | `src/styles/global.css`                                                              |
+| Legales                                                                                   | `src/pages/aviso-legal.astro`, `privacidad.astro`, `cookies.astro`                   |
+| Cabeceras, CSP, redirecciones                                                             | `vercel.json`                                                                        |
+| Logo y favicons                                                                           | `src/components/Logo.astro`, `public/favicon.svg` y `node scripts/favicons.mjs`      |
 
 ## Decisiones de diseño
 
@@ -140,7 +140,7 @@ La pestaña **Resumen** de la hoja cuenta los leads por campaña (`utm_campaign`
   sobre petróleo.
 - **Botones**: petróleo con texto blanco sobre fondos claros; oro con texto petróleo sobre petróleo.
   Blanco sobre oro **no se usa** (2,5:1, no pasa AA).
-- **Hero**: en móvil la foto va arriba a sangre y el texto siempre sobre crema (se lee perfecto, sin
+- **Hero**: Lorena en el jardín; en móvil la foto va arriba a sangre, centrada en ella, y el texto siempre sobre crema (se lee perfecto, sin
   velos); la sección del formulario empieza a 750 px del inicio en un iPhone 14 (menos de una pantalla). En escritorio, texto a la
   izquierda y foto a la derecha.
 - **Sin badges, eyebrows, emojis ni guiones largos** (un test lo comprueba sobre `dist/`).

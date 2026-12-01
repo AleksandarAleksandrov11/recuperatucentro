@@ -135,7 +135,7 @@ const evs = (log, name) => log.events.filter((e) => e.ev === name);
 async function fillForm(page, nombre = 'PRUEBA') {
   await page.locator('a[data-cta="hero"]').click();
   await page.waitForTimeout(900);
-  await page.getByText('Me cuesta poner límites sin culpa').click();
+  await page.getByText('Repetimos las mismas discusiones una y otra vez').click();
   await page.waitForTimeout(600);
   await page.getByText('Sí, alguno', { exact: true }).click();
   await page.waitForTimeout(600);

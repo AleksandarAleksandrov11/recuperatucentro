@@ -1,21 +1,30 @@
 ---
 /**
- * Logotipo tipográfico: "Recupera tu Centro" en Cormorant con un símbolo mínimo (un círculo fino
- * con un punto en el centro). Provisional hasta tener el logo oficial (PENDIENTES.md).
+ * Logotipo: el árbol del logo de Lorena (src/assets/marca/arbol.png, recortado del logo oficial
+ * con fondo transparente) y "Recupera tu Centro" en Cormorant.
  */
+import { Image } from 'astro:assets';
+import arbol from '../assets/marca/arbol.png';
+
 interface Props {
   /** claro = para fondos petróleo. */
   tono?: 'oscuro' | 'claro';
+  /** true solo en el header (se ve al cargar). */
+  arriba?: boolean;
   class?: string;
 }
-const { tono = 'oscuro', class: className } = Astro.props;
+const { tono = 'oscuro', arriba = false, class: className } = Astro.props;
 ---
 
 <span class:list={['logo', `logo--${tono}`, className]}>
-  <svg class="logo__marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-    <circle cx="12" cy="12" r="3" class="logo__punto"></circle>
-  </svg>
+  <Image
+    src={arbol}
+    alt=""
+    width={84}
+    height={85}
+    class="logo__marca"
+    loading={arriba ? 'eager' : 'lazy'}
+  />
   <span class="logo__texto">Recupera tu Centro</span>
 </span>
 
@@ -37,14 +46,10 @@ const { tono = 'oscuro', class: className } = Astro.props;
     color: var(--crema);
   }
 
-  .logo__marca {
-    width: 24px;
-    height: 24px;
+  .logo :global(.logo__marca) {
+    width: 34px;
+    height: auto;
     flex: none;
-  }
-
-  .logo__punto {
-    fill: var(--oro);
   }
 
   @media (width >= 768px) {
@@ -52,9 +57,8 @@ const { tono = 'oscuro', class: className } = Astro.props;
       font-size: 1.5rem;
     }
 
-    .logo__marca {
-      width: 26px;
-      height: 26px;
+    .logo :global(.logo__marca) {
+      width: 38px;
     }
   }
 </style>
