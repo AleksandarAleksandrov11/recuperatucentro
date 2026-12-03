@@ -127,7 +127,7 @@ try {
     await page.locator('#telefono').focus();
     await page.fill('#telefono', '600000000');
     await page.locator('#privacidad').check();
-    await page.screenshot({ path: `${OUT}/${b.name}-paso-4.png` });
+    await page.screenshot({ path: `${OUT}/${b.name}-paso-5.png` });
     await sleep(3000);
     await page.getByRole('button', { name: 'Enviar y hablar con Lorena' }).click();
     await sleep(500);
