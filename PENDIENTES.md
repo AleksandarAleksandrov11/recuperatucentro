@@ -43,8 +43,9 @@ guarda** (queda un aviso en los logs de Vercel).
       en más resolución (la actual mide 1448 px): en móviles grandes el hero se ve algo blando.
 - [x] **Logo**: el árbol del logo oficial, recortado y sin fondo, junto a "Recupera tu Centro"
       (también en los favicons). Si hay un vector (SVG o PDF) se ve aún más nítido.
-- [ ] **Taller gratuito.** La web lo ofrece al enviar el formulario ("Cómo dejar de repetir los
-      mismos patrones en el amor") y el mensaje de WhatsApp dice "quiero ver el taller gratuito":
+- [ ] **Taller de 7 minutos.** La web lo regala al enviar el formulario ("Cómo dejar de repetir
+      los mismos patrones en el amor", gratis por tiempo limitado) y el mensaje de WhatsApp dice
+      "quiero ver el taller gratuito":
       **Lorena tiene que responder con el enlace al vídeo**. Si se prefiere que la web lo muestre
       directamente, pasadme el enlace y lo pongo en `taller.url` de `src/config/site.ts`.
 - [ ] **Permisos de los testimonios** (carrusel, `src/data/testimonials.ts`): confirmar que
@@ -83,14 +84,18 @@ guarda** (queda un aviso en los logs de Vercel).
   brief. axe marca ese retardo (`meta-refresh`); es la única regla excluida y solo en esa página.
 - **Validación del móvil español**: 6 o 7 y ocho cifras (como pide el brief). Se acepta
   `600000000` para poder hacer la prueba real.
-- **Enfoque**: la web vende **Recupera tu centro de pareja** (el programa nuevo de Lorena), con los
-  textos de sus webinars de 7 y 10 minutos y de la presentación: hero "Deja de repetir la misma
-  historia en el amor", las tres claves y el plan de tres meses. No se mencionan la edad (+40) ni
-  el precio, los bonos o la garantía: Meta revisa la landing y no conviene afirmar atributos
-  personales de quien la lee.
-- **Cuatro preguntas**. Las opciones del paso 1 son ahora las del programa de pareja. **El Apps
-  Script valida esas opciones: hay que pegar el `Code.gs` actual** (si ya estaba pegado el
-  anterior, rechazaría los leads nuevos).
+- **Enfoque**: toda la web va de **patrones familiares heredados** (lo que mejor ha funcionado):
+  hero "Deja de repetir lo que no es tuyo", lealtades familiares, "saber no es liberar", la
+  historia de Lorena con su madre y su bisabuela y una sección de preguntas clave ("¿Qué se repite
+  en mi vida?", "¿De quién lo aprendí?", "¿Esto es mío, o lo cargo por lealtad a mi familia?").
+  El regalo es el taller de 7 minutos, gratis por tiempo limitado. No se mencionan la edad (+40)
+  ni el precio: Meta revisa la landing y no conviene afirmar atributos personales de quien la lee.
+- **Cinco preguntas** en el formulario, todas de un toque salvo nombre y WhatsApp: qué se repite
+  en tu vida, si lo has visto en tu madre, tu padre o tus abuelos (pregunta nueva), si has hecho
+  terapia antes, nombre y WhatsApp. **Hay que pegar el `Code.gs` actual** (añade la columna "En
+  su familia"). Si la hoja ya tenía leads con las columnas antiguas, se adapta sola con el primer
+  lead nuevo, sin perder nada. Desde esta versión el Apps Script acepta cualquier texto en las
+  respuestas, así que cambiar las opciones de la web ya no obliga a volver a pegarlo.
 - **Testimonios**: un solo carrusel infinito que se mueve solo hacia la izquierda (como se pidió).
   Se para al pasar el ratón, al tocarlo y con un botón de pausa (accesibilidad); con "reducir
   movimiento" activado no se mueve y se desliza a mano.

@@ -3,16 +3,24 @@
  * (src/pages/api/lead.ts), para que los dos validen exactamente lo mismo.
  */
 
-/** Paso 1: ¿Qué es lo que más se repite en tus relaciones? (el texto es el valor) */
+/** Paso 1: ¿Qué es lo que más se repite en tu vida? (el texto es el valor) */
 export const REPITE_OPCIONES = [
-  'Acabo haciendo de madre de mi pareja',
-  'Me atraen hombres que no están disponibles',
-  'Repetimos las mismas discusiones una y otra vez',
-  'Cuando todo va bien, me entra miedo y lo boicoteo',
+  'Repito la historia de mi madre o de mi familia',
+  'Elijo siempre el mismo tipo de pareja',
+  'Reacciono con mis hijos o mi pareja como no quiero',
+  'Me cuesta poner límites sin culpa',
+  'Me he perdido entre mis roles de madre, pareja e hija',
   'Otra cosa',
 ] as const;
 
-/** Paso 2: ¿Has hecho antes terapia o algún proceso personal? */
+/** Paso 2: ¿Lo has visto antes en tu madre, tu padre o tus abuelos? */
+export const ORIGEN_OPCIONES = [
+  'Sí, lo veo claramente en mi familia',
+  'Creo que sí, pero no sé de dónde viene',
+  'No lo sé, nunca lo he mirado',
+] as const;
+
+/** Paso 3: ¿Has intentado cambiarlo antes? */
 export const TERAPIA_OPCIONES = [
   'Sí, varios, y sigo repitiendo lo mismo',
   'Sí, alguno',
@@ -20,10 +28,11 @@ export const TERAPIA_OPCIONES = [
 ] as const;
 
 export type Repite = (typeof REPITE_OPCIONES)[number];
+export type Origen = (typeof ORIGEN_OPCIONES)[number];
 export type Terapia = (typeof TERAPIA_OPCIONES)[number];
 
 /** Nombre de cada paso para los eventos (FormStep step_name y form_step). */
-export const STEP_NAMES = ['repite', 'terapia', 'nombre', 'whatsapp'] as const;
+export const STEP_NAMES = ['repite', 'origen', 'terapia', 'nombre', 'whatsapp'] as const;
 export type StepName = (typeof STEP_NAMES)[number];
 
 /**
@@ -70,6 +79,7 @@ export const LIMITS = {
 
 export const MESSAGES = {
   repite: 'Elige la opción que más se parezca a lo que vives.',
+  origen: 'Elige la respuesta que más se acerque.',
   terapia: 'Elige una opción para seguir.',
   nombre: 'Escribe tu nombre para que sepa cómo llamarte.',
   telefono:
@@ -85,6 +95,9 @@ export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-
 
 export const isRepite = (value: unknown): value is Repite =>
   typeof value === 'string' && (REPITE_OPCIONES as readonly string[]).includes(value);
+
+export const isOrigen = (value: unknown): value is Origen =>
+  typeof value === 'string' && (ORIGEN_OPCIONES as readonly string[]).includes(value);
 
 export const isTerapia = (value: unknown): value is Terapia =>
   typeof value === 'string' && (TERAPIA_OPCIONES as readonly string[]).includes(value);
@@ -169,6 +182,7 @@ export type Device = 'mobile' | 'tablet' | 'desktop' | '';
 /** Lo que el navegador envía a /api/lead. */
 export type LeadPayload = {
   repite: Repite;
+  origen: Origen;
   terapia: Terapia;
   nombre: string;
   telefono: string;
@@ -192,4 +206,4 @@ export type LeadPayload = {
 
 /** Mensaje de WhatsApp que se abre tras enviar el formulario. */
 export const whatsappMessage = (nombre: string, repite: string): string =>
-  `Hola Lorena, soy ${nombre}. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mis relaciones: ${repite}.`;
+  `Hola Lorena, soy ${nombre}. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mi vida: ${repite}.`;

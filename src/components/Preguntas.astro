@@ -1,0 +1,96 @@
+---
+/**
+ * Preguntas clave del webinar: las tres que Lorena propone para empezar a ver un patrón familiar.
+ * Centradas, en la serif y separadas por un trazo fino en oro. Sin CTA: la sección anterior y la
+ * siguiente ya lo tienen.
+ */
+const PREGUNTAS = [
+  '¿Qué se repite en mi vida?',
+  '¿De quién lo aprendí?',
+  '¿Esto es mío, o lo cargo por lealtad a mi familia?',
+];
+---
+
+<section class="seccion preguntas" aria-labelledby="preguntas-titulo">
+  <div class="contenedor">
+    <div class="cabecera" data-aparecer>
+      <h2 id="preguntas-titulo" class="titular">
+        Empieza por tres preguntas
+      </h2>
+      <p class="entradilla">
+        Lo que repites no siempre nace contigo. Muchas veces lo aprendiste en casa, o lo cargas por
+        lealtad a alguien de tu familia.
+      </p>
+    </div>
+
+    <ol class="preguntas__lista">
+      {PREGUNTAS.map((p) => (
+        <li class="pregunta" data-aparecer>
+          <span class="pregunta__trazo" aria-hidden="true" />
+          <p class="pregunta__texto">{p}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="preguntas__cierre" data-aparecer>
+      Las respuestas no suelen estar en tu cabeza. Están en tu historia familiar, y se pueden ver.
+    </p>
+  </div>
+</section>
+
+<style>
+  .preguntas__lista {
+    margin: 48px auto 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 36px;
+    max-width: 40rem;
+  }
+
+  .pregunta {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .pregunta__trazo {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--oro);
+  }
+
+  .pregunta__texto {
+    margin: 0;
+    max-width: 22ch;
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.375rem);
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--petroleo);
+  }
+
+  .preguntas__cierre {
+    margin: 48px auto 0;
+    max-width: 30rem;
+    text-align: center;
+    color: var(--tinta-suave);
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+  }
+
+  @media (width >= 768px) {
+    .preguntas__lista {
+      margin-top: 64px;
+      gap: 44px;
+    }
+
+    .preguntas__cierre {
+      margin-top: 64px;
+      font-size: 1.1875rem;
+    }
+  }
+</style>

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Pains from '../components/Pains.astro';
+import Preguntas from '../components/Preguntas.astro';
 import Method from '../components/Method.astro';
 import Testimonials from '../components/Testimonials.astro';
 import About from '../components/About.astro';
@@ -29,8 +30,7 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${SITE.url}/#lorena`,
       name: 'Lorena Ibáñez',
-      jobTitle:
-        'Bioneuroconsteladora especializada en relaciones de pareja y patrones transgeneracionales',
+      jobTitle: 'Bioneuroconsteladora especializada en patrones familiares y transgeneracionales',
       url: `${SITE.url}/`,
       description: SEO.description,
     },
@@ -44,6 +44,7 @@ const jsonLd = {
     <Hero />
     <LeadForm />
     <Pains />
+    <Preguntas />
     <Method />
     <Testimonials />
     <About />

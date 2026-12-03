@@ -44,7 +44,7 @@ export const GET: APIRoute = async () => {
     560,
   );
   const linea2 = await text(
-    '<span foreground="#023B45">la misma historia en el amor.</span>',
+    '<span foreground="#023B45">lo que no es tuyo.</span>',
     serif,
     'Cormorant Garamond SemiBold, 76',
     560,

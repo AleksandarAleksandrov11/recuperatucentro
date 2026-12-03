@@ -29,7 +29,9 @@ Astro.response.headers.set('cache-control', 'no-store');
       <Logo />
       <span class="filete" aria-hidden="true"></span>
       <h1 class="gracias-pag__titulo">{data ? `Gracias, ${data.nombre}.` : 'Gracias.'}</h1>
-      <p class="gracias-pag__texto">Te abro WhatsApp para que me escribas y empezamos a hablar.</p>
+      <p class="gracias-pag__texto">
+        Te abro WhatsApp: mándame el mensaje y te envío el taller de {SITE.taller.duracion}.
+      </p>
       <p class="gracias-pag__planb">
         Si no se ha abierto WhatsApp, escríbeme al{' '}
         <span class="nowrap">{SITE.whatsappVisible}</span>

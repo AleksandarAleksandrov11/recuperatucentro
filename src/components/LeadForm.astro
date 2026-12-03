@@ -1,12 +1,18 @@
 ---
 /**
- * Formulario de cuatro preguntas. Sin JS es un único <form> nativo con todo visible que envía a
+ * Formulario de cinco preguntas. Sin JS es un único <form> nativo con todo visible que envía a
  * /api/lead (el servidor guarda el lead y redirige a /gracias, que abre WhatsApp sola).
  * Con JS (src/scripts/form.ts) se convierte en una pregunta por pantalla dentro de la tarjeta, que
  * anima su alto entre pasos, guarda el progreso y, al enviar, muestra la gracias en la tarjeta y
  * abre WhatsApp. El enlace de WhatsApp no existe en el HTML: lo construye form.ts tras el envío.
  */
-import { MESSAGES, PREFIJOS, REPITE_OPCIONES, TERAPIA_OPCIONES } from '../lib/lead';
+import {
+  MESSAGES,
+  ORIGEN_OPCIONES,
+  PREFIJOS,
+  REPITE_OPCIONES,
+  TERAPIA_OPCIONES,
+} from '../lib/lead';
 import { SITE } from '../config/site';
 ---
 
@@ -14,10 +20,11 @@ import { SITE } from '../config/site';
   <div class="contenedor form-grid">
     <div class="form-intro cabecera">
       <h2 id="form-titulo" class="titular">
-        Cuéntame en un minuto qué te está pasando
+        ¿Qué patrón de tu familia estás repitiendo?
       </h2>
       <p class="oferta">
-        Y te regalo mi taller <strong>{SITE.taller.nombre}</strong>.
+        Responde cinco preguntas y te regalo mi taller de {SITE.taller.duracion}
+        <strong>{SITE.taller.nombre}</strong>, gratis por tiempo limitado.
       </p>
     </div>
 
@@ -26,7 +33,7 @@ import { SITE } from '../config/site';
 
       <div class="progreso" data-progreso hidden>
         <p class="progreso__texto" data-progreso-texto>
-          1 de 4
+          1 de 5
         </p>
         <div class="progreso__barra" aria-hidden="true">
           <span class="progreso__relleno" data-progreso-relleno></span>
@@ -43,7 +50,7 @@ import { SITE } from '../config/site';
         <fieldset class="paso" data-step="1" aria-describedby="error-repite">
           <legend class="paso__leyenda">
             <span class="paso__titulo" tabindex="-1" data-paso-titulo>
-              ¿Qué es lo que más se repite en tus relaciones?
+              ¿Qué es lo que más se repite en tu vida?
             </span>
           </legend>
           <div class="opciones" data-opciones="repite">
@@ -66,10 +73,36 @@ import { SITE } from '../config/site';
           </p>
         </fieldset>
 
-        <fieldset class="paso" data-step="2" aria-describedby="error-terapia">
+        <fieldset class="paso" data-step="2" aria-describedby="error-origen">
           <legend class="paso__leyenda">
             <span class="paso__titulo" tabindex="-1" data-paso-titulo>
-              ¿Has hecho antes terapia o algún proceso personal?
+              ¿Lo has visto antes en tu madre, tu padre o tus abuelos?
+            </span>
+          </legend>
+          <div class="opciones" data-opciones="origen">
+            {ORIGEN_OPCIONES.map((op, i) => (
+              <label class="opcion">
+                <input
+                  type="radio"
+                  name="origen"
+                  value={op}
+                  required={i === 0}
+                  class="opcion__input"
+                />
+                <span class="opcion__marca" aria-hidden="true" />
+                <span class="opcion__texto">{op}</span>
+              </label>
+            ))}
+          </div>
+          <p class="error" id="error-origen" data-error="origen" hidden>
+            {MESSAGES.origen}
+          </p>
+        </fieldset>
+
+        <fieldset class="paso" data-step="3" aria-describedby="error-terapia">
+          <legend class="paso__leyenda">
+            <span class="paso__titulo" tabindex="-1" data-paso-titulo>
+              ¿Has intentado cambiarlo antes con terapia u otro proceso?
             </span>
           </legend>
           <div class="opciones" data-opciones="terapia">
@@ -92,7 +125,7 @@ import { SITE } from '../config/site';
           </p>
         </fieldset>
 
-        <fieldset class="paso" data-step="3">
+        <fieldset class="paso" data-step="4">
           <legend class="paso__leyenda">
             <span class="paso__titulo" tabindex="-1" data-paso-titulo>
               ¿Cómo te llamas?
@@ -119,7 +152,7 @@ import { SITE } from '../config/site';
           </p>
         </fieldset>
 
-        <fieldset class="paso" data-step="4">
+        <fieldset class="paso" data-step="5">
           <legend class="paso__leyenda">
             <span class="paso__titulo" tabindex="-1" data-paso-titulo>
               ¿A qué WhatsApp te escribo?
@@ -203,7 +236,7 @@ import { SITE } from '../config/site';
         </div>
 
         <p class="regalo" data-regalo>
-          Te mando el taller gratuito por WhatsApp.
+          Te mando el taller de {SITE.taller.duracion} por WhatsApp.
         </p>
       </form>
 
@@ -213,7 +246,7 @@ import { SITE } from '../config/site';
           Gracias.
         </h3>
         <p class="gracias__texto">
-          Te abro WhatsApp: mándame el mensaje y te envío el taller gratuito.
+          Te abro WhatsApp: mándame el mensaje y te envío el taller de {SITE.taller.duracion}.
         </p>
         <p class="gracias__plan-b" data-gracias-planb hidden>
           Si no se ha abierto WhatsApp, escríbeme al{' '}

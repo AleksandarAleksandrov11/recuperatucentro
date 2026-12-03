@@ -115,7 +115,9 @@ try {
 
     await page.locator('a[data-cta="hero"]').click();
     await sleep(1200);
-    await page.getByText('Me atraen hombres que no están disponibles').click();
+    await page.getByText('Elijo siempre el mismo tipo de pareja').click();
+    await sleep(600);
+    await page.getByText('No lo sé, nunca lo he mirado', { exact: true }).click();
     await sleep(600);
     await page.getByText('Sí, varios, y sigo repitiendo lo mismo').click();
     await sleep(600);
@@ -137,8 +139,11 @@ try {
       .map((l) => JSON.parse(l))
       .at(-1);
     check(
-      `${b.name}: lead guardado con el dispositivo móvil`,
-      lead?.device === 'mobile' && lead?.nombre === 'PRUEBA',
+      `${b.name}: lead guardado con las tres respuestas`,
+      lead?.nombre === 'PRUEBA' &&
+        lead?.repite === 'Elijo siempre el mismo tipo de pareja' &&
+        lead?.origen === 'No lo sé, nunca lo he mirado' &&
+        lead?.terapia === 'Sí, varios, y sigo repitiendo lo mismo',
     );
     check(
       `${b.name}: UTM del anuncio en el lead`,
@@ -147,7 +152,7 @@ try {
     check(
       `${b.name}: WhatsApp se abre solo con el número y el mensaje`,
       decodeURIComponent(wa ?? '').startsWith(
-        'https://wa.me/34661864120?text=Hola Lorena, soy PRUEBA. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mis relaciones: Me atraen hombres que no están disponibles.',
+        'https://wa.me/34661864120?text=Hola Lorena, soy PRUEBA. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mi vida: Elijo siempre el mismo tipo de pareja.',
       ),
     );
     check(`${b.name}: sin errores de JavaScript`, errors.length === 0, errors.join(' | '));

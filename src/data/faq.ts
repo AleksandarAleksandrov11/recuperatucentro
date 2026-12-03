@@ -5,9 +5,21 @@ export type FaqItem = { q: string; a: string[] };
 
 export const FAQ: FaqItem[] = [
   {
-    q: '¿Es para mí si ahora estoy soltera?',
+    q: '¿Qué es un patrón familiar?',
     a: [
-      'Sí. Trabajamos sobre cómo te relacionas, tengas pareja o no. Si estás soltera, para que la próxima relación no repita la misma historia.',
+      'Una forma de sentir, de reaccionar o de elegir que se repite en tu familia de generación en generación. Muchas veces se sostiene por lealtad: repites lo que vivieron tu madre o tu abuela sin darte cuenta.',
+    ],
+  },
+  {
+    q: '¿Y si no conozco bien la historia de mi familia?',
+    a: [
+      'No necesitas un árbol genealógico perfecto. Partimos de lo que vives hoy, de los patrones que reconoces y de la información que sí tienes.',
+    ],
+  },
+  {
+    q: 'Ya he hecho terapia. ¿Esto es diferente?',
+    a: [
+      'No nos quedamos en entender de dónde viene. Vamos al origen familiar del patrón y lo trabajamos hasta que deja de repetirse en tu día a día.',
     ],
   },
   {
@@ -17,14 +29,8 @@ export const FAQ: FaqItem[] = [
     ],
   },
   {
-    q: '¿Cuánto dura el proceso?',
-    a: ['Tres meses, con sesiones individuales conmigo y acompañamiento entre sesiones.'],
-  },
-  {
-    q: '¿Y si no conozco bien la historia de mi familia?',
-    a: [
-      'No necesitas un árbol genealógico perfecto. Partimos de lo que vives hoy, de los patrones que reconoces y de la información que sí tienes.',
-    ],
+    q: '¿Tengo que creer en la astrología?',
+    a: ['No. La carta natal es una herramienta más, y solo la usamos si te ayuda.'],
   },
   {
     q: '¿Esto es terapia psicológica?',
@@ -35,7 +41,7 @@ export const FAQ: FaqItem[] = [
   {
     q: '¿Qué pasa cuando envío el formulario?',
     a: [
-      `Se abre WhatsApp con tu mensaje ya escrito. Me lo envías, te mando el taller gratuito y te respondo yo personalmente, ${SITE.plazoRespuesta}.`,
+      `Se abre WhatsApp con tu mensaje ya escrito. Me lo envías, te mando el taller de ${SITE.taller.duracion} y te respondo yo personalmente, ${SITE.plazoRespuesta}.`,
     ],
   },
 ];

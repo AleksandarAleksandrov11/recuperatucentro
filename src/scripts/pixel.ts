@@ -121,7 +121,7 @@ type StandardEvent = 'PageView' | 'ViewContent' | 'Lead' | 'Contact';
 type CustomEvent = 'FormStart' | 'FormStep';
 type AllowedEvent = StandardEvent | CustomEvent;
 const CUSTOM_EVENTS: readonly AllowedEvent[] = ['FormStart', 'FormStep'];
-const STEP_NAMES = ['repite', 'terapia', 'nombre', 'whatsapp'] as const;
+const STEP_NAMES = ['repite', 'origen', 'terapia', 'nombre', 'whatsapp'] as const;
 
 export type SafeParams = {
   content_name?: 'Formulario';

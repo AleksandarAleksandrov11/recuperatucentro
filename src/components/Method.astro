@@ -1,6 +1,6 @@
 ---
 /**
- * Método (fondo petróleo): las tres claves del webinar, el programa en tres meses como línea de
+ * Método (fondo petróleo): las tres claves para soltar un patrón familiar, el programa en tres meses como línea de
  * tiempo y la frase resultado. Poco texto: titulares cortos y una frase por bloque.
  */
 import CtaLink from './CtaLink.astro';
@@ -9,23 +9,23 @@ import { FOTOS } from '../data/fotos';
 
 const CLAVES = [
   {
-    titulo: 'Tu pareja como espejo',
-    texto: 'Deja de intentar cambiarle y mira qué papel ocupas tú en la relación.',
+    titulo: 'Desvela el pacto inconsciente',
+    texto: 'Construimos el mapa de tu patrón: tu árbol, tu historia y lo que cargas sin saberlo.',
   },
   {
-    titulo: 'Ve a la raíz',
-    texto: 'Tu historia familiar explica lo que aprendiste sobre el amor.',
+    titulo: 'Devuelve lo que no es tuyo',
+    texto: 'Sueltas la lealtad que te ata y pides permiso a tu clan para vivir tu propia vida.',
   },
   {
-    titulo: 'Deja de representarlo',
-    texto: 'No basta con entenderlo: integras una nueva forma de estar en pareja.',
+    titulo: 'Bájalo al cuerpo',
+    texto: 'No te quedas en entenderlo: integras el cambio hasta dejar de repetirlo.',
   },
 ];
 
 const MESES = [
-  { mes: 'Mes 1', titulo: 'Sueltas el rol de madre' },
-  { mes: 'Mes 2', titulo: 'Liberas los patrones heredados' },
-  { mes: 'Mes 3', titulo: 'Tomas tu propia dirección' },
+  { mes: 'Mes 1', titulo: 'Ves el origen de tu patrón' },
+  { mes: 'Mes 2', titulo: 'Sueltas las cargas heredadas' },
+  { mes: 'Mes 3', titulo: 'Escribes tu propia historia' },
 ];
 ---
 
@@ -40,8 +40,8 @@ const MESES = [
         Saber no es liberar
       </h2>
       <p class="entradilla">
-        Puedes entender por qué repites un patrón y seguir repitiéndolo. Por eso trabajamos en tres
-        claves.
+        Puedes saber que «esto viene de mi madre» y seguir repitiéndolo. La información se queda en
+        la cabeza; el patrón vive en el cuerpo y en tu historia familiar.
       </p>
     </div>
     <div class="foto metodo__foto" data-aparecer>
@@ -61,7 +61,7 @@ const MESES = [
     </ol>
 
     <div class="programa" data-aparecer>
-      <h3 class="programa__titulo">Recupera tu centro de pareja, en tres meses</h3>
+      <h3 class="programa__titulo">Recupera tu Centro, en tres meses</h3>
       <ol class="linea">
         {MESES.map((m) => (
           <li class="linea__paso">
@@ -77,12 +77,12 @@ const MESES = [
     </div>
 
     <p class="frase-centro frase" data-aparecer>
-      «Por fin puedo ser tu pareja, y no tu madre.»
+      Deja de repetir guiones ajenos y escribe tu propia vida.
     </p>
 
     <div class="cta-seccion">
       <CtaLink location="method" variante="oro" ancho>
-        Quiero hablar con Lorena
+        Quiero el taller gratuito
       </CtaLink>
     </div>
   </div>

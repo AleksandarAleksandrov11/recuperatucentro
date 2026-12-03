@@ -133,6 +133,8 @@ try {
     // Formulario a medias: el CTA enfoca el paso pendiente.
     await page.getByText('Otra cosa', { exact: true }).click();
     await sleep(600);
+    await page.getByText('No lo sé, nunca lo he mirado', { exact: true }).click();
+    await sleep(600);
     await page.getByText('Sí, alguno', { exact: true }).click();
     await sleep(600);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));

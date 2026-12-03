@@ -8,6 +8,7 @@ var HEADERS = [
   'Nombre',
   'WhatsApp',
   'Qué se repite',
+  'En su familia',
   'Terapia previa',
   'utm_source',
   'utm_medium',
@@ -16,9 +17,9 @@ var HEADERS = [
   'utm_term',
   'Estado',
 ];
-var ANCHOS = [130, 140, 150, 320, 270, 110, 110, 180, 180, 160, 170];
+var ANCHOS = [130, 140, 150, 320, 270, 270, 110, 110, 180, 180, 160, 170];
 var COL_WHATSAPP = 3;
-var COL_ESTADO = 11;
+var COL_ESTADO = 12;
 
 var ESTADOS = ['Nuevo', 'Contactada', 'Conversación hecha', 'Clienta', 'Descartada'];
 var COLORES = {
@@ -28,19 +29,6 @@ var COLORES = {
   Clienta: '#DCEFE0',
   Descartada: '#ECECEC',
 };
-
-var REPITE = [
-  'Acabo haciendo de madre de mi pareja',
-  'Me atraen hombres que no están disponibles',
-  'Repetimos las mismas discusiones una y otra vez',
-  'Cuando todo va bien, me entra miedo y lo boicoteo',
-  'Otra cosa',
-];
-var TERAPIA = [
-  'Sí, varios, y sigo repitiendo lo mismo',
-  'Sí, alguno',
-  'No, sería mi primer proceso',
-];
 
 function doPost(e) {
   var data;
@@ -121,10 +109,12 @@ function validateLead_(d) {
   if (nombre.length < 2 || !/\p{L}/u.test(nombre)) return { ok: false, error: 'invalid_name' };
   var telefono = str_(d.telefono, 20);
   if (!validPhone_(telefono)) return { ok: false, error: 'invalid_phone' };
-  var repite = str_(d.repite, 80);
-  if (REPITE.indexOf(repite) === -1) return { ok: false, error: 'invalid_repite' };
-  var terapia = str_(d.terapia, 80);
-  if (TERAPIA.indexOf(terapia) === -1) return { ok: false, error: 'invalid_terapia' };
+  var repite = str_(d.repite, 100);
+  if (!repite) return { ok: false, error: 'invalid_repite' };
+  var origen = str_(d.origen, 100);
+  if (!origen) return { ok: false, error: 'invalid_origen' };
+  var terapia = str_(d.terapia, 100);
+  if (!terapia) return { ok: false, error: 'invalid_terapia' };
   return {
     ok: true,
     lead: {
@@ -132,6 +122,7 @@ function validateLead_(d) {
       nombre: nombre,
       telefono: telefono,
       repite: repite,
+      origen: origen,
       terapia: terapia,
       utm_source: str_(d.utm_source, 200),
       utm_medium: str_(d.utm_medium, 200),
@@ -170,6 +161,10 @@ function getSheet_() {
     setupResumen_(ss);
   } else if (sheet.getLastRow() === 0) {
     setupSheet_(sheet);
+  } else if (sheet.getRange(1, 5).getValue() === 'Terapia previa') {
+    sheet.insertColumnBefore(5);
+    setupSheet_(sheet);
+    setupResumen_(ss);
   }
   return sheet;
 }
@@ -200,6 +195,7 @@ function applyFormats_(sheet) {
   columna_(sheet, COL_WHATSAPP).setNumberFormat('@');
   columna_(sheet, 4).setWrap(true);
   columna_(sheet, 5).setWrap(true);
+  columna_(sheet, 6).setWrap(true);
   sheet.getRange(1, 1, sheet.getMaxRows(), HEADERS.length).setVerticalAlignment('top');
   var regla = SpreadsheetApp.newDataValidation()
     .requireValueInList(ESTADOS, true)
@@ -223,8 +219,9 @@ function buildRow_(lead, fecha) {
     fecha,
     sanitize_(lead.nombre, 40),
     lead.telefono,
-    sanitize_(lead.repite),
-    sanitize_(lead.terapia),
+    sanitize_(lead.repite, 100),
+    sanitize_(lead.origen, 100),
+    sanitize_(lead.terapia, 100),
     sanitize_(lead.utm_source, 200),
     sanitize_(lead.utm_medium, 200),
     sanitize_(lead.utm_campaign, 200),
@@ -273,7 +270,7 @@ function setupResumen_(ss) {
       " '" +
       label +
       "', count(A) 'Leads'";
-    return f('=IFERROR(QUERY(Leads!A2:K|"' + q + '"|0)|"Sin datos todavía")');
+    return f('=IFERROR(QUERY(Leads!A2:L|"' + q + '"|0)|"Sin datos todavía")');
   };
 
   sheet.getRange('A1').setValue('Contador de leads').setFontWeight('bold').setFontSize(14);
@@ -282,8 +279,8 @@ function setupResumen_(ss) {
     ['A4', 'Leads hoy', '=COUNTIFS(Leads!A2:A|">="&TODAY()|Leads!A2:A|"<"&(TODAY()+1))'],
     ['A5', 'Últimos 7 días', '=COUNTIFS(Leads!A2:A|">="&(TODAY()-6))'],
     ['A6', 'Este mes', '=COUNTIFS(Leads!A2:A|">="&EOMONTH(TODAY()|-1)+1)'],
-    ['A7', 'Pendientes de contactar', '=COUNTIF(Leads!K2:K|"Nuevo")'],
-    ['A8', 'Clientas', '=COUNTIF(Leads!K2:K|"Clienta")'],
+    ['A7', 'Pendientes de contactar', '=COUNTIF(Leads!L2:L|"Nuevo")'],
+    ['A8', 'Clientas', '=COUNTIF(Leads!L2:L|"Clienta")'],
   ].forEach(function (t) {
     var cell = sheet.getRange(t[0]);
     cell.setValue(t[1]).setFontWeight('bold');
@@ -292,15 +289,16 @@ function setupResumen_(ss) {
 
   [
     ['A10', 'Por lo que más se repite', 'D', 'Qué se repite'],
-    ['D10', 'Por campaña', 'H', 'Campaña'],
-    ['G10', 'Por anuncio', 'I', 'Anuncio'],
-    ['J10', 'Por estado', 'K', 'Estado'],
+    ['D10', 'Por lo que ve en su familia', 'E', 'En su familia'],
+    ['G10', 'Por campaña', 'I', 'Campaña'],
+    ['J10', 'Por anuncio', 'J', 'Anuncio'],
+    ['M10', 'Por estado', 'L', 'Estado'],
   ].forEach(function (b) {
     var head = sheet.getRange(b[0]);
     head.setValue(b[1]).setFontWeight('bold');
     head.offset(1, 0).setFormula(query(b[2], b[3]));
   });
-  [1, 4, 7, 10].forEach(function (col) {
+  [1, 4, 7, 10, 13].forEach(function (col) {
     sheet.setColumnWidth(col, 260);
     sheet.setColumnWidth(col + 1, 70);
   });
@@ -328,6 +326,7 @@ function buildEmail_(lead, sheetUrl) {
     ['Nombre', lead.nombre],
     ['WhatsApp', lead.telefono],
     ['Qué se repite', lead.repite],
+    ['En su familia', lead.origen],
     ['Terapia previa', lead.terapia],
     ['Campaña', lead.utm_campaign || '(sin campaña)'],
     ['Anuncio', lead.utm_content || '(sin anuncio)'],
@@ -394,8 +393,9 @@ function testLead() {
     request_id: Utilities.getUuid(),
     nombre: 'PRUEBA',
     telefono: '+34600000000',
-    repite: REPITE[0],
-    terapia: TERAPIA[1],
+    repite: 'Repito la historia de mi madre o de mi familia',
+    origen: 'Sí, lo veo claramente en mi familia',
+    terapia: 'Sí, alguno',
     utm_source: 'prueba',
     utm_medium: 'paid_social',
     utm_campaign: 'PRUEBA campaña',

@@ -135,7 +135,9 @@ const evs = (log, name) => log.events.filter((e) => e.ev === name);
 async function fillForm(page, nombre = 'PRUEBA') {
   await page.locator('a[data-cta="hero"]').click();
   await page.waitForTimeout(900);
-  await page.getByText('Repetimos las mismas discusiones una y otra vez').click();
+  await page.getByText('Reacciono con mis hijos o mi pareja como no quiero').click();
+  await page.waitForTimeout(600);
+  await page.getByText('No lo sé, nunca lo he mirado', { exact: true }).click();
   await page.waitForTimeout(600);
   await page.getByText('Sí, alguno', { exact: true }).click();
   await page.waitForTimeout(600);
@@ -211,8 +213,8 @@ try {
   check('FormStart una vez', evs(log, 'FormStart').length === 1, `${evs(log, 'FormStart').length}`);
   const steps = evs(log, 'FormStep').map((e) => `${e['cd[step]']}:${e['cd[step_name]']}`);
   check(
-    'FormStep de los pasos 1 a 3 con step y step_name',
-    steps.join(',') === '1:repite,2:terapia,3:nombre',
+    'FormStep de los pasos 1 a 4 con step y step_name',
+    steps.join(',') === '1:repite,2:origen,3:terapia,4:nombre',
     steps.join(','),
   );
   check('Ningún Lead antes de enviar', evs(log, 'Lead').length === 0);

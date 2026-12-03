@@ -2,27 +2,40 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ORIGEN_OPCIONES,
   REPITE_OPCIONES,
   TERAPIA_OPCIONES,
   normalizePhone,
   validateNombre,
   whatsappMessage,
   cleanText,
+  isOrigen,
   isRepite,
   isTerapia,
 } from '../../src/lib/lead.ts';
 
-test('las opciones de los pasos 1 y 2', () => {
+test('las opciones de los pasos 1, 2 y 3', () => {
   assert.deepEqual(
     [...REPITE_OPCIONES],
     [
-      'Acabo haciendo de madre de mi pareja',
-      'Me atraen hombres que no están disponibles',
-      'Repetimos las mismas discusiones una y otra vez',
-      'Cuando todo va bien, me entra miedo y lo boicoteo',
+      'Repito la historia de mi madre o de mi familia',
+      'Elijo siempre el mismo tipo de pareja',
+      'Reacciono con mis hijos o mi pareja como no quiero',
+      'Me cuesta poner límites sin culpa',
+      'Me he perdido entre mis roles de madre, pareja e hija',
       'Otra cosa',
     ],
   );
+  assert.deepEqual(
+    [...ORIGEN_OPCIONES],
+    [
+      'Sí, lo veo claramente en mi familia',
+      'Creo que sí, pero no sé de dónde viene',
+      'No lo sé, nunca lo he mirado',
+    ],
+  );
+  assert.ok(isOrigen('No lo sé, nunca lo he mirado'));
+  assert.ok(!isOrigen('Quizá'));
   assert.deepEqual(
     [...TERAPIA_OPCIONES],
     ['Sí, varios, y sigo repitiendo lo mismo', 'Sí, alguno', 'No, sería mi primer proceso'],
@@ -73,7 +86,7 @@ test('cleanText quita caracteres de control y espacios de más', () => {
 
 test('mensaje de WhatsApp tras enviar', () => {
   assert.equal(
-    whatsappMessage('Marta', 'Repetimos las mismas discusiones una y otra vez'),
-    'Hola Lorena, soy Marta. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mis relaciones: Repetimos las mismas discusiones una y otra vez.',
+    whatsappMessage('Marta', 'Reacciono con mis hijos o mi pareja como no quiero'),
+    'Hola Lorena, soy Marta. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mi vida: Reacciono con mis hijos o mi pareja como no quiero.',
   );
 });

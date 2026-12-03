@@ -10,7 +10,8 @@ const valid = (extra = {}) => ({
   request_id: '0f8fad5b-d9cb-469f-a165-70867728950e',
   nombre: 'PRUEBA',
   telefono: '+34600000000',
-  repite: 'Repetimos las mismas discusiones una y otra vez',
+  repite: 'Reacciono con mis hijos o mi pareja como no quiero',
+  origen: 'Creo que sí, pero no sé de dónde viene',
   terapia: 'Sí, alguno',
   utm_source: 'fb',
   utm_medium: 'paid_social',
@@ -55,13 +56,19 @@ test('validPhone_ acepta móviles españoles y números internacionales en E.164
     assert.ok(!ctx.validPhone_(p), p);
 });
 
-test('validateLead_ rechaza lo que no es un valor permitido', () => {
+test('validateLead_ rechaza datos vacíos o no válidos', () => {
   const { ctx } = makeContext();
   assert.equal(ctx.validateLead_(valid()).ok, true);
   assert.equal(ctx.validateLead_(valid({ nombre: 'A' })).error, 'invalid_name');
   assert.equal(ctx.validateLead_(valid({ telefono: '+34512345678' })).error, 'invalid_phone');
-  assert.equal(ctx.validateLead_(valid({ repite: 'Algo' })).error, 'invalid_repite');
-  assert.equal(ctx.validateLead_(valid({ terapia: 'Mucha' })).error, 'invalid_terapia');
+  assert.equal(ctx.validateLead_(valid({ repite: ' ' })).error, 'invalid_repite');
+  assert.equal(ctx.validateLead_(valid({ origen: '' })).error, 'invalid_origen');
+  assert.equal(ctx.validateLead_(valid({ terapia: undefined })).error, 'invalid_terapia');
+  assert.equal(
+    ctx.validateLead_(valid({ repite: 'Una opción nueva de la web' })).ok,
+    true,
+    'una opción nueva en la web no obliga a cambiar el Apps Script',
+  );
   assert.equal(ctx.validateLead_(null).error, 'invalid_payload');
 });
 
@@ -86,7 +93,8 @@ test('un lead válido se guarda en el orden de la hoja y avisa por email', () =>
   assert.deepEqual(row.slice(1), [
     'PRUEBA',
     '+34600000000',
-    'Repetimos las mismas discusiones una y otra vez',
+    'Reacciono con mis hijos o mi pareja como no quiero',
+    'Creo que sí, pero no sé de dónde viene',
     'Sí, alguno',
     'fb',
     'paid_social',
@@ -123,16 +131,16 @@ test('los textos que parecen fórmulas se guardan como texto', () => {
   post(ctx, valid({ nombre: '=Marta', utm_campaign: '=HYPERLINK("http://x")', utm_content: '@x' }));
   const row = leads.row(2);
   assert.equal(row[1], "'=Marta");
-  assert.equal(row[7], `'=HYPERLINK("http://x")`);
-  assert.equal(row[8], "'@x");
+  assert.equal(row[8], `'=HYPERLINK("http://x")`);
+  assert.equal(row[9], "'@x");
 });
 
 test('limita la longitud de los campos', () => {
   const { ctx, leads } = makeContext();
   post(ctx, valid({ utm_campaign: 'x'.repeat(500), utm_term: 'y'.repeat(500) }));
   const row = leads.row(2);
-  assert.equal(row[7].length, 200);
-  assert.equal(row[9].length, 200);
+  assert.equal(row[8].length, 200);
+  assert.equal(row[10].length, 200);
 });
 
 test('el email escapa el HTML', () => {
@@ -154,4 +162,39 @@ test('testLead inserta una fila con el nombre PRUEBA', () => {
 test('el código no menciona IDs de Meta en las filas', () => {
   const body = code.slice(code.indexOf('function buildRow_'), code.indexOf('function appendLead_'));
   assert.ok(!/request_id|fbclid|fbc|fbp|event_id/.test(body));
+});
+
+test('una hoja con las columnas antiguas se adapta sola sin perder los leads', () => {
+  const { ctx, leads } = makeContext();
+  const antiguas = HEADERS.filter((h) => h !== 'En su familia');
+  for (let c = 1; c <= HEADERS.length; c++) leads.cell(1, c).v = undefined;
+  antiguas.forEach((h, i) => (leads.cell(1, i + 1).v = h));
+  const vieja = [
+    'x',
+    'Ana',
+    '+34611111111',
+    'Otra cosa',
+    'Sí, alguno',
+    'fb',
+    '',
+    '',
+    '',
+    '',
+    'Clienta',
+  ];
+  vieja.forEach((v, i) => (leads.cell(2, i + 1).v = v));
+  assert.equal(post(ctx, valid()).ok, true);
+  assert.deepEqual(
+    HEADERS.map((_, i) => leads.cell(1, i + 1).v),
+    HEADERS,
+  );
+  assert.deepEqual(leads.row(2).slice(1, 6), [
+    'Ana',
+    '+34611111111',
+    'Otra cosa',
+    undefined,
+    'Sí, alguno',
+  ]);
+  assert.equal(leads.row(2)[11], 'Clienta');
+  assert.equal(leads.row(3)[4], 'Creo que sí, pero no sé de dónde viene');
 });

@@ -1,5 +1,5 @@
 ---
-/** Cierre: fondo petróleo con foto, la promesa del webinar, el taller de regalo y el CTA. */
+/** Cierre: fondo petróleo con foto, la pregunta final del webinar, el taller de regalo y el CTA. */
 import CtaLink from './CtaLink.astro';
 import Foto from './Foto.astro';
 import { FOTOS } from '../data/fotos';
@@ -18,15 +18,16 @@ import { SITE } from '../config/site';
     <div class="cierre__texto" data-aparecer>
       <div class="cabecera">
         <h2 id="cierre-titulo" class="titular cierre__titulo">
-          Una relación en la que no tengas que perseguir, rescatar ni sostenerlo todo tú sola.
+          ¿Te imaginas mirarte hacia dentro en tres meses y reconocerte con amor?
         </h2>
         <p class="cierre__regalo">
-          Al enviar el formulario te regalo mi taller <em>{SITE.taller.nombre}</em>.
+          Empieza hoy con mi taller de {SITE.taller.duracion} <em>{SITE.taller.nombre}</em>. Gratis
+          por tiempo limitado.
         </p>
       </div>
       <div class="cta-seccion">
         <CtaLink location="closing" variante="oro" ancho>
-          Quiero hablar con Lorena
+          Quiero el taller gratuito
         </CtaLink>
         <p class="cierre__plazas">Respondo yo a cada mensaje, por eso las plazas son limitadas.</p>
       </div>

@@ -25,13 +25,13 @@ conjunto o campaña). Los UTM con los nombres de campaña, anuncio y conjunto s�
 
 ### Columnas de la hoja Leads
 
-Fecha y hora · Nombre · WhatsApp · Qué se repite · Terapia previa · utm_source · utm_medium ·
-utm_campaign · utm_content · utm_term · Estado (desplegable con color: Nuevo, Contactada,
+Fecha y hora · Nombre · WhatsApp · Qué se repite · En su familia · Terapia previa · utm_source ·
+utm_medium · utm_campaign · utm_content · utm_term · Estado (desplegable con color: Nuevo, Contactada,
 Conversación hecha, Clienta, Descartada).
 
 La pestaña **Resumen** es el contador de leads: totales, hoy, últimos 7 días, este mes, pendientes de
-contactar (Estado = Nuevo) y clientas, más los totales por respuesta del paso 1, por campaña, por
-anuncio y por estado. Son fórmulas: se actualizan solas.
+contactar (Estado = Nuevo) y clientas, más los totales por respuesta del paso 1, por lo que ve en su
+familia (paso 2), por campaña, por anuncio y por estado. Son fórmulas: se actualizan solas.
 
 Los avisos llegan siempre a `aaswebmarketing@gmail.com` (variable `EMAIL` al principio del código).
 `Code.gs` no lleva comentarios para poder copiarlo y pegarlo tal cual.

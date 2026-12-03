@@ -62,7 +62,9 @@ const row = (n) => gas.leads.row(n);
 async function fillAndSend(page, { nombre = 'PRUEBA', telefono = '600000000' } = {}) {
   await page.getByRole('button', { name: 'Rechazar' }).click();
   await page.locator('#formulario').scrollIntoViewIfNeeded();
-  await page.getByText('Acabo haciendo de madre de mi pareja').click();
+  await page.getByText('Repito la historia de mi madre o de mi familia').click();
+  await page.waitForTimeout(500);
+  await page.getByText('Sí, lo veo claramente en mi familia').click();
   await page.waitForTimeout(500);
   await page.getByText('No, sería mi primer proceso').click();
   await page.waitForTimeout(500);
@@ -107,6 +109,7 @@ try {
         JSON.stringify(
           [
             'nombre',
+            'origen',
             'repite',
             'request_id',
             'secret',
@@ -131,24 +134,26 @@ try {
       r[1] === 'PRUEBA' && r[2] === '+34600000000' && gas.leads.cell(2, 3).fmt === '@',
     );
     check(
-      'Fila: respuestas de los pasos 1 y 2',
-      r[3] === 'Acabo haciendo de madre de mi pareja' && r[4] === 'No, sería mi primer proceso',
+      'Fila: respuestas de los pasos 1, 2 y 3',
+      r[3] === 'Repito la historia de mi madre o de mi familia' &&
+        r[4] === 'Sí, lo veo claramente en mi familia' &&
+        r[5] === 'No, sería mi primer proceso',
     );
     check(
       'Fila: UTM con nombres de campaña',
-      r[5] === 'ig' &&
-        r[6] === 'paid_social' &&
-        r[7] === 'Invierno 2026' &&
-        r[9] === 'Mujeres 35-55',
+      r[6] === 'ig' &&
+        r[7] === 'paid_social' &&
+        r[8] === 'Invierno 2026' &&
+        r[10] === 'Mujeres 35-55',
     );
     check(
       'Fila: UTM con aspecto de fórmula guardado como texto',
-      r[8] === `'=HYPERLINK("x")`,
-      r[8],
+      r[9] === `'=HYPERLINK("x")`,
+      r[9],
     );
     check(
-      'Fila: Estado Nuevo y nada más después (11 columnas)',
-      r[10] === 'Nuevo' && r.length === 11,
+      'Fila: Estado Nuevo y nada más después (12 columnas)',
+      r[11] === 'Nuevo' && r.length === 12,
     );
     check(
       'La fila no lleva ningún ID',
@@ -167,6 +172,7 @@ try {
       headers: { 'content-type': 'application/json', origin: site.url },
       body: JSON.stringify({
         repite: body.repite,
+        origen: body.origen,
         terapia: body.terapia,
         nombre: 'PRUEBA',
         telefono: '+34600000000',
@@ -194,8 +200,9 @@ try {
     const page = await ctx.newPage();
     await page.goto(`${site.url}/`);
     await page
-      .locator('label.opcion', { hasText: 'Repetimos las mismas discusiones una y otra vez' })
+      .locator('label.opcion', { hasText: 'Reacciono con mis hijos o mi pareja como no quiero' })
       .click();
+    await page.locator('label.opcion', { hasText: 'No lo sé, nunca lo he mirado' }).click();
     await page.locator('label.opcion', { hasText: 'Sí, alguno' }).click();
     await page.fill('#nombre', 'PRUEBA');
     await page.fill('#telefono', '600000000');
@@ -206,8 +213,8 @@ try {
     check(
       'Sin JS: la fila se guarda',
       r[1] === 'PRUEBA' &&
-        r[3] === 'Repetimos las mismas discusiones una y otra vez' &&
-        r[10] === 'Nuevo',
+        r[3] === 'Reacciono con mis hijos o mi pareja como no quiero' &&
+        r[11] === 'Nuevo',
     );
     check(
       'Sin JS: /gracias abre WhatsApp sola con el mensaje (meta refresh, 1 s)',
@@ -238,6 +245,7 @@ try {
       headers: { 'content-type': 'application/json', origin: bad.url },
       body: JSON.stringify({
         repite: 'Otra cosa',
+        origen: 'No lo sé, nunca lo he mirado',
         terapia: 'Sí, alguno',
         nombre: 'PRUEBA',
         telefono: '600000000',
@@ -262,6 +270,7 @@ try {
       headers: { 'content-type': 'application/json', origin: off.url },
       body: JSON.stringify({
         repite: 'Otra cosa',
+        origen: 'No lo sé, nunca lo he mirado',
         terapia: 'Sí, alguno',
         nombre: 'PRUEBA',
         telefono: '600000000',

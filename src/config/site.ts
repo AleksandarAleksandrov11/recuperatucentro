@@ -42,12 +42,13 @@ export const SITE = {
   plazoRespuesta: 'normalmente en menos de 24 horas',
 
   /**
-   * Taller gratuito que se ofrece al enviar el formulario (como en la landing anterior del taller).
+   * Taller de 7 minutos que se regala al enviar el formulario (gratis por tiempo limitado).
    * Lorena manda el acceso por WhatsApp. Si se quiere enlazar el vídeo en la gracias, poner aquí su
    * URL (PENDIENTES.md).
    */
   taller: {
     nombre: 'Cómo dejar de repetir los mismos patrones en el amor',
+    duracion: '7 minutos',
     url: 'PENDIENTE_TALLER_URL',
   },
 
@@ -70,9 +71,9 @@ export const SITE = {
 } as const;
 
 export const SEO = {
-  title: 'Recupera tu centro de pareja · Lorena Ibáñez',
+  title: 'Deja de repetir los patrones de tu familia · Lorena Ibáñez',
   description:
-    'Deja de repetir la misma historia en el amor. Te acompaño a dejar de sostenerlo todo y a vivir una relación tranquila y recíproca. Taller gratuito al escribirme.',
+    'Lo que se repite en tu vida tiene un origen en tu historia familiar. Descubre qué patrón heredado estás repitiendo y llévate gratis mi taller de 7 minutos.',
 } as const;
 
 /** Texto visible de un dato legal pendiente (en las páginas legales). */

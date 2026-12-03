@@ -21,6 +21,7 @@ import {
   MESSAGES,
   STEP_NAMES,
   isRepite,
+  isOrigen,
   isTerapia,
   normalizePhone,
   validateNombre,
@@ -45,7 +46,7 @@ const PROGRESS_KEY = 'rtc_form';
 const PENDING_KEY = 'rtc_pending_leads';
 const SUBMIT_LABEL = 'Enviar y hablar con Lorena';
 
-type Field = 'repite' | 'terapia' | 'nombre' | 'telefono' | 'privacidad';
+type Field = 'repite' | 'origen' | 'terapia' | 'nombre' | 'telefono' | 'privacidad';
 type LeadResponse = { ok?: boolean; error?: string; sig?: string; fields?: string[] };
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -206,8 +207,11 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
 
   // ---------- Errores ----------
+  const isChoice = (key: Field): boolean =>
+    key === 'repite' || key === 'origen' || key === 'terapia';
+
   const fieldEl = (key: Field): HTMLElement | null =>
-    key === 'repite' || key === 'terapia'
+    isChoice(key)
       ? form.querySelector<HTMLElement>(`[data-opciones="${key}"]`)
       : key === 'nombre'
         ? nombre
@@ -242,11 +246,16 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
       return ok ? null : 'repite';
     }
     if (step === 2) {
+      const ok = isOrigen(radioValue('origen'));
+      if (show) setError('origen', ok ? null : MESSAGES.origen);
+      return ok ? null : 'origen';
+    }
+    if (step === 3) {
       const ok = isTerapia(radioValue('terapia'));
       if (show) setError('terapia', ok ? null : MESSAGES.terapia);
       return ok ? null : 'terapia';
     }
-    if (step === 3) {
+    if (step === 4) {
       const ok = validateNombre(nombre?.value ?? '');
       if (show) setError('nombre', ok ? null : MESSAGES.nombre);
       return ok ? null : 'nombre';
@@ -261,7 +270,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
   }
 
   function focusField(key: Field): void {
-    if (key === 'repite' || key === 'terapia') {
+    if (isChoice(key)) {
       const input =
         form.querySelector<HTMLInputElement>(`input[name="${key}"]:checked`) ??
         form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
@@ -286,6 +295,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
         PROGRESS_KEY,
         JSON.stringify({
           repite: radioValue('repite'),
+          origen: radioValue('origen'),
           terapia: radioValue('terapia'),
           nombre: nombre?.value ?? '',
           prefijo: prefijo?.value ?? '+34',
@@ -320,6 +330,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
         if (input) input.checked = true;
       };
       check('repite', data.repite);
+      check('origen', data.origen);
       check('terapia', data.terapia);
       if (nombre && typeof data.nombre === 'string') nombre.value = data.nombre.slice(0, 40);
       if (prefijo && typeof data.prefijo === 'string') {
@@ -349,9 +360,10 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
   function applyNav(step: number): void {
     const answered =
       (step === 1 && isRepite(radioValue('repite'))) ||
-      (step === 2 && isTerapia(radioValue('terapia')));
+      (step === 2 && isOrigen(radioValue('origen'))) ||
+      (step === 3 && isTerapia(radioValue('terapia')));
     if (backBtn) backBtn.hidden = step === 1;
-    if (nextBtn) nextBtn.hidden = step === total || ((step === 1 || step === 2) && !answered);
+    if (nextBtn) nextBtn.hidden = step === total || (step <= 3 && !answered);
     if (submitBtn) submitBtn.hidden = step !== total;
     if (regalo) regalo.hidden = step !== total;
   }
@@ -543,7 +555,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
   form.addEventListener('change', (event) => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
-    const step = input.name === 'repite' ? 1 : 2;
+    const step = input.name === 'repite' ? 1 : input.name === 'origen' ? 2 : 3;
     setError(input.name as Field, null);
     notice?.setAttribute('hidden', '');
     applyNav(current);
@@ -600,6 +612,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     const attribution = getAttribution();
     return {
       repite: radioValue('repite') as LeadPayload['repite'],
+      origen: radioValue('origen') as LeadPayload['origen'],
       terapia: radioValue('terapia') as LeadPayload['terapia'],
       nombre: (nombre?.value ?? '').trim().replace(/\s+/g, ' ').slice(0, LIMITS.nombreMax),
       telefono: normalizePhone(telefono?.value ?? '', prefijo?.value ?? '+34') ?? '',
@@ -678,10 +691,9 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     } catch (error) {
       setSubmitting(false);
       if (error instanceof ValidationError) {
-        const field = (['repite', 'terapia', 'nombre', 'telefono', 'privacidad'] as Field[]).find(
-          (f) => error.fields.includes(f),
-        );
-        const step = field === 'repite' ? 1 : field === 'terapia' ? 2 : field === 'nombre' ? 3 : 4;
+        const order: Field[] = ['repite', 'origen', 'terapia', 'nombre', 'telefono', 'privacidad'];
+        const field = order.find((f) => error.fields.includes(f));
+        const step = field ? Math.min(order.indexOf(field) + 1, total) : total;
         if (step !== current) showStep(step);
         if (field) {
           validateStep(step, true);

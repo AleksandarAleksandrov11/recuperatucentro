@@ -13,6 +13,7 @@ export const HEADERS = [
   'Nombre',
   'WhatsApp',
   'Qué se repite',
+  'En su familia',
   'Terapia previa',
   'utm_source',
   'utm_medium',
@@ -87,6 +88,14 @@ class FakeSheet {
   setColumnWidth() {}
   setConditionalFormatRules() {}
   insertRowsAfter() {}
+  insertColumnBefore(col) {
+    const moved = new Map();
+    for (const [k, v] of this.cells) {
+      const [r, c] = k.split(',').map(Number);
+      moved.set(`${r},${c >= col ? c + 1 : c}`, v);
+    }
+    this.cells = moved;
+  }
 }
 
 const chain = () =>

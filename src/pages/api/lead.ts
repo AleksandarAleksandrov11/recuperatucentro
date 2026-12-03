@@ -24,11 +24,13 @@ import {
   MESSAGES,
   UUID_RE,
   cleanText,
+  isOrigen,
   isRepite,
   isTerapia,
   maskPhone,
   normalizePhone,
   validateNombre,
+  type Origen,
   type Repite,
   type Terapia,
 } from '../../lib/lead';
@@ -48,6 +50,7 @@ export type Lead = {
   nombre: string;
   telefono: string;
   repite: Repite;
+  origen: Origen;
   terapia: Terapia;
   utm_source: string;
   utm_medium: string;
@@ -91,16 +94,19 @@ function tooFast(raw: Raw, isJson: boolean): boolean {
 export function buildLead(raw: Raw): { lead?: Lead; fields: string[] } {
   const fields: string[] = [];
   const repite = cleanText(raw.repite, 80);
+  const origen = cleanText(raw.origen, 80);
   const terapia = cleanText(raw.terapia, 80);
   const nombre = cleanText(raw.nombre, LIMITS.nombreMax + 1);
   const telefono = normalizePhone(cleanText(raw.telefono, 30), cleanText(raw.prefijo, 6) || '+34');
 
   if (!isRepite(repite)) fields.push('repite');
+  if (!isOrigen(origen)) fields.push('origen');
   if (!isTerapia(terapia)) fields.push('terapia');
   if (!validateNombre(nombre)) fields.push('nombre');
   if (!telefono) fields.push('telefono');
   if (!truthy(raw.privacidad)) fields.push('privacidad');
-  if (fields.length || !telefono || !isRepite(repite) || !isTerapia(terapia)) return { fields };
+  if (fields.length || !telefono || !isRepite(repite) || !isOrigen(origen) || !isTerapia(terapia))
+    return { fields };
 
   let landing = cleanText(raw.landing_url, 300);
   try {
@@ -118,6 +124,7 @@ export function buildLead(raw: Raw): { lead?: Lead; fields: string[] } {
       nombre,
       telefono,
       repite,
+      origen,
       terapia,
       utm_source: cleanText(raw.utm_source, 200),
       utm_medium: cleanText(raw.utm_medium, 200),
@@ -142,6 +149,7 @@ export const appsScriptBody = (lead: Lead, secret: string | undefined) => ({
   nombre: lead.nombre,
   telefono: lead.telefono,
   repite: lead.repite,
+  origen: lead.origen,
   terapia: lead.terapia,
   utm_source: lead.utm_source,
   utm_medium: lead.utm_medium,

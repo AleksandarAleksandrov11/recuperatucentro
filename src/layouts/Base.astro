@@ -36,8 +36,7 @@ const {
 const canonical = path === '/' ? `${SITE.url}/` : `${SITE.url}${path.replace(/\/+$/, '')}`;
 const robots = SITE.noindex || noindex ? 'noindex, nofollow' : (robotsProp ?? 'index, follow');
 const ogImage = `${SITE.url}/og.jpg`;
-const ogAlt =
-  'Recupera tu centro de pareja, con Lorena Ibáñez. Deja de repetir la misma historia en el amor.';
+const ogAlt = 'Lorena Ibáñez, de Recupera tu Centro. Deja de repetir lo que no es tuyo.';
 const pixelId = isPending(SITE.metaPixelId) ? undefined : SITE.metaPixelId;
 ---
 

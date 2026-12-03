@@ -1,9 +1,10 @@
 # Recupera tu Centro · Landing para Meta Ads
 
-Landing de captación para los anuncios de Meta de **Recupera tu centro de pareja**, el programa de
-**Lorena Ibáñez** para mujeres que quieren dejar de repetir la misma historia en el amor. Dominio: **recuperatucentro.com**.
+Landing de captación para los anuncios de Meta de **Recupera tu Centro**, el programa de
+**Lorena Ibáñez** para mujeres que quieren dejar de repetir los patrones heredados de su familia.
+Dominio: **recuperatucentro.com**. Regalo: su taller de 7 minutos, gratis por tiempo limitado.
 
-Una sola conversión: un formulario de cuatro preguntas. Al enviarlo, el lead se guarda en Google
+Una sola conversión: un formulario de cinco preguntas. Al enviarlo, el lead se guarda en Google
 Sheets (con aviso por email a `aaswebmarketing@gmail.com`), se registra el `Lead` en Meta (píxel y
 API de conversiones, con el mismo `event_id`) y se abre WhatsApp con un mensaje escrito para Lorena.
 No hay ningún enlace de salida antes de enviar (ni WhatsApp, ni redes, ni teléfono).
@@ -75,9 +76,9 @@ hoja nueva → Extensiones → Apps Script → pegar `apps-script/Code.gs` → p
 hay que borrar) → Implementar como aplicación web (Ejecutar como: yo; acceso: cualquier usuario) →
 `GOOGLE_SCRIPT_URL` y `LEAD_SECRET` en Vercel.
 
-La hoja **Leads** tiene, en este orden: Fecha y hora · Nombre · WhatsApp · Qué se repite ·
-Terapia previa · utm_source · utm_medium · utm_campaign · utm_content · utm_term · Estado · Notas ·
-Dispositivo · Landing. **Ningún ID de Meta** (ni fbclid, fbc, fbp, event_id ni IDs de anuncio).
+La hoja **Leads** tiene, en este orden: Fecha y hora · Nombre · WhatsApp · Qué se repite · En su
+familia · Terapia previa · utm_source · utm_medium · utm_campaign · utm_content · utm_term ·
+Estado. **Ningún ID de Meta** (ni fbclid, fbc, fbp, event_id ni IDs de anuncio).
 
 ## Meta: píxel y API de conversiones
 
@@ -117,7 +118,7 @@ La pestaña **Resumen** de la hoja cuenta los leads por campaña (`utm_campaign`
 | Qué                                                                                       | Dónde                                                                                |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Píxel, WhatsApp, dominio, datos legales, regalo, plazo de respuesta, modalidad, `noindex` | `src/config/site.ts`                                                                 |
-| Preguntas y opciones del formulario, validación del teléfono, mensaje de WhatsApp         | `src/lib/lead.ts` (y las mismas opciones en `apps-script/Code.gs`)                   |
+| Preguntas y opciones del formulario, validación del teléfono, mensaje de WhatsApp         | `src/lib/lead.ts` (el Apps Script acepta cualquier opción: no hay que tocarlo)       |
 | Preguntas frecuentes                                                                      | `src/data/faq.ts`                                                                    |
 | Testimonios (carrusel)                                                                    | `src/data/testimonials.ts` (capturas originales recortadas en `source/testimonios/`) |
 | Fotos (y su encuadre y texto alternativo)                                                 | `src/assets/fotos/` y `src/data/fotos.ts` · guía en `source/fotos/README.md`         |

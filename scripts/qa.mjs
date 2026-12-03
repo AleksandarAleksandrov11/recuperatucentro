@@ -233,10 +233,12 @@ try {
       );
     }
 
-    // Paso 4: el botón de enviar no queda tapado por nada fijo.
+    // Paso 5: el botón de enviar no queda tapado por nada fijo.
     if (w < 768) {
       await page.evaluate(() => document.getElementById('formulario').scrollIntoView());
       await page.getByText('Otra cosa', { exact: true }).click();
+      await sleep(500);
+      await page.getByText('No lo sé, nunca lo he mirado', { exact: true }).click();
       await sleep(500);
       await page.getByText('Sí, alguno', { exact: true }).click();
       await sleep(500);
@@ -298,8 +300,9 @@ try {
     for (const path of PAGES) {
       for (const withBanner of [false, true]) {
         const ctx = await newContext(w, h, touch, !withBanner);
-        // /gracias abre WhatsApp al cabo de 1 s: se bloquea para analizar la propia página.
-        await ctx.route('https://wa.me/**', (route) => route.abort());
+        // /gracias abre WhatsApp al cabo de 1 s: se responde con un 204 (sin contenido), así el
+        // navegador se queda en la página y axe la puede analizar entera.
+        await ctx.route('https://wa.me/**', (route) => route.fulfill({ status: 204 }));
         const page = await ctx.newPage();
         await page.goto(`${SITE}${path}`, { waitUntil: 'networkidle' });
         if (path === '/') await loadAll(page);
