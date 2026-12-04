@@ -58,8 +58,10 @@ Ejemplo en [`.env.example`](.env.example). Tras cambiar una variable hay que vol
 redirige a la home nueva.
 
 1. Vercel → proyecto → Settings → Domains: añadir `recuperatucentro.com` y `www.recuperatucentro.com`.
-   Marcar `www` como redirección (308) a `recuperatucentro.com` (dominio canónico, sin www).
-   `vercel.json` también lo redirige por si acaso.
+   `recuperatucentro.com` es el principal (Connect to an environment: Production) y `www` se marca
+   como redirección (308) a `recuperatucentro.com` (dominio canónico, sin www). La redirección
+   solo se configura ahí: si `vercel.json` también la tuviera y en Vercel estuviera al revés, se
+   formaría un bucle y la web no cargaría.
 2. En el registrador del dominio, quitar los registros que apuntan a GoHighLevel y poner los que
    muestra Vercel en esa pantalla. Normalmente:
    - `recuperatucentro.com` → registro **A** a `76.76.21.21`
