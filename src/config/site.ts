@@ -18,8 +18,8 @@ const fromEnv = (value: unknown, fallback: string): string => {
 export const isPending = (value: string): boolean => !value || value.startsWith('PENDIENTE_');
 
 export const SITE = {
-  /** Dominio canónico, sin www (www redirige aquí). En Vercel se fija con SITE_URL. */
-  url: fromEnv(env.SITE_URL, 'https://recuperatucentro.com').replace(/\/+$/, ''),
+  /** Dominio canónico, con www (el dominio sin www redirige aquí). En Vercel se fija con SITE_URL. */
+  url: fromEnv(env.SITE_URL, 'https://www.recuperatucentro.com').replace(/\/+$/, ''),
   name: 'Recupera tu Centro',
   /** true = la web pide no aparecer en buscadores (meta robots noindex y sin sitemap). */
   noindex: false,

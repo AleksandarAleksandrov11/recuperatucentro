@@ -40,7 +40,7 @@ el lead **no se guarda** y queda un aviso en los logs.
 
 | Variable               | Dónde                | Para qué                                                                                       |
 | ---------------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
-| `SITE_URL`             | Production y Preview | URL pública sin barra final: `https://recuperatucentro.com`. Canonical, Open Graph y sitemap.  |
+| `SITE_URL`             | Production y Preview | URL pública sin barra final: `https://www.recuperatucentro.com`. Canonical, OG y sitemap.      |
 | `GOOGLE_SCRIPT_URL`    | Production y Preview | URL de la aplicación web del Apps Script (acaba en `/exec`). Nunca llega al navegador.         |
 | `LEAD_SECRET`          | Production y Preview | Cadena larga y aleatoria; la misma que la propiedad `LEAD_SECRET` del Apps Script.             |
 | `PUBLIC_META_PIXEL_ID` | Production           | ID del píxel (alternativa a ponerlo en `src/config/site.ts`). Sin él no se carga nada de Meta. |
@@ -58,10 +58,10 @@ Ejemplo en [`.env.example`](.env.example). Tras cambiar una variable hay que vol
 redirige a la home nueva.
 
 1. Vercel → proyecto → Settings → Domains: añadir `recuperatucentro.com` y `www.recuperatucentro.com`.
-   `recuperatucentro.com` es el principal (Connect to an environment: Production) y `www` se marca
-   como redirección (308) a `recuperatucentro.com` (dominio canónico, sin www). La redirección
-   solo se configura ahí: si `vercel.json` también la tuviera y en Vercel estuviera al revés, se
-   formaría un bucle y la web no cargaría.
+   `www.recuperatucentro.com` es el principal (Connect to an environment: Production) y
+   `recuperatucentro.com` se marca como redirección (308) a `www.recuperatucentro.com` (dominio
+   canónico, con www). La redirección solo se configura ahí: si `vercel.json` también la tuviera y
+   en Vercel estuviera al revés, se formaría un bucle y la web no cargaría.
 2. En el registrador del dominio, quitar los registros que apuntan a GoHighLevel y poner los que
    muestra Vercel en esa pantalla. Normalmente:
    - `recuperatucentro.com` → registro **A** a `76.76.21.21`

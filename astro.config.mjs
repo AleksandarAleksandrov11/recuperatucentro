@@ -9,7 +9,7 @@ const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '')
 const SITE_URL = (
   process.env.SITE_URL ||
   fileEnv.SITE_URL ||
-  'https://recuperatucentro.com'
+  'https://www.recuperatucentro.com'
 ).replace(/\/+$/, '');
 
 export default defineConfig({
