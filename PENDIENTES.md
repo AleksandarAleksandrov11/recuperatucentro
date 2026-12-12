@@ -43,8 +43,8 @@ guarda** (queda un aviso en los logs de Vercel).
       en más resolución (la actual mide 1448 px): en móviles grandes el hero se ve algo blando.
 - [x] **Logo**: el árbol del logo oficial, recortado y sin fondo, junto a "Recupera tu Centro"
       (también en los favicons). Si hay un vector (SVG o PDF) se ve aún más nítido.
-- [ ] **Taller de 7 minutos.** La web lo regala al enviar el formulario ("Cómo dejar de repetir
-      los mismos patrones en el amor", gratis por tiempo limitado) y el mensaje de WhatsApp dice
+- [ ] **Taller de 12 minutos.** La web lo regala al enviar el formulario ("Cómo dejar de repetir
+      los mismos patrones", gratis por tiempo limitado) y el mensaje de WhatsApp dice
       "quiero ver el taller gratuito":
       **Lorena tiene que responder con el enlace al vídeo**. Si se prefiere que la web lo muestre
       directamente, pasadme el enlace y lo pongo en `taller.url` de `src/config/site.ts`.
@@ -88,7 +88,7 @@ guarda** (queda un aviso en los logs de Vercel).
   hero "Deja de repetir lo que no es tuyo", lealtades familiares, "saber no es liberar", la
   historia de Lorena con su madre y su bisabuela y una sección de preguntas clave ("¿Qué se repite
   en mi vida?", "¿De quién lo aprendí?", "¿Esto es mío, o lo cargo por lealtad a mi familia?").
-  El regalo es el taller de 7 minutos, gratis por tiempo limitado. No se mencionan la edad (+40)
+  El regalo es el taller de 12 minutos, gratis por tiempo limitado. No se mencionan la edad (+40)
   ni el precio: Meta revisa la landing y no conviene afirmar atributos personales de quien la lee.
 - **Cinco preguntas** en el formulario, todas de un toque salvo nombre y WhatsApp: qué se repite
   en tu vida, si lo has visto en tu madre, tu padre o tus abuelos (pregunta nueva), si has hecho

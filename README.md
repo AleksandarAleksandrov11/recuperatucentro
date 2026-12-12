@@ -2,7 +2,7 @@
 
 Landing de captación para los anuncios de Meta de **Recupera tu Centro**, el programa de
 **Lorena Ibáñez** para mujeres que quieren dejar de repetir los patrones heredados de su familia.
-Dominio: **recuperatucentro.com**. Regalo: su taller de 7 minutos, gratis por tiempo limitado.
+Dominio: **recuperatucentro.com**. Regalo: su taller de 12 minutos, gratis por tiempo limitado.
 
 Una sola conversión: un formulario de cinco preguntas. Al enviarlo, el lead se guarda en Google
 Sheets (con aviso por email a `aaswebmarketing@gmail.com`), se registra el `Lead` en Meta (píxel y
