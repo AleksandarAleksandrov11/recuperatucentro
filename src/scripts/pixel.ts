@@ -15,6 +15,7 @@ import { pageViewId, readCookie, sendVisit } from './meta-events';
 
 type FbqFn = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
+  disablePushState?: boolean;
   queue: unknown[];
   push: FbqFn;
   loaded: boolean;
@@ -46,6 +47,9 @@ function installSnippet(): void {
   n.loaded = true;
   n.version = '2.0';
   n.queue = [];
+  // Sin PageView automático al cambiar la URL (los CTA ponen #formulario con replaceState): un
+  // solo PageView por página.
+  n.disablePushState = true;
   const t = document.createElement('script');
   t.async = true;
   t.src = FBEVENTS_SRC;

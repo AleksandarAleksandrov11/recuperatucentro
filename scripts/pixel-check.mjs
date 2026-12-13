@@ -231,6 +231,11 @@ try {
     evs(log, 'FormStep').some((e) => e['cd[step]'] === '5'),
   );
   check('Un solo Lead en el píxel', leadPx.length === 1, `${leadPx.length}`);
+  check(
+    'Un solo PageView en toda la visita (los CTA cambian la URL a #formulario)',
+    evs(log, 'PageView').length === 1,
+    `${evs(log, 'PageView').length}`,
+  );
   check('Lead: eventID = event_id del lead guardado', leadPx[0]?.eid === lead?.request_id);
   check(
     'Lead: mismo event_id en la CAPI',
