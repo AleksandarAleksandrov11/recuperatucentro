@@ -84,15 +84,18 @@ Estado. **Ningún ID de Meta** (ni fbclid, fbc, fbp, event_id ni IDs de anuncio)
 
 ## Meta: píxel y API de conversiones
 
+- Píxel **Impulso 360 - Recupera tu centro** (`955889623455481`, en `src/config/site.ts`), el mismo
+  de los anuncios anteriores.
 - El píxel se carga **solo tras aceptar las cookies de marketing** y solo si hay ID. Al retirar el
   consentimiento: `fbq('consent','revoke')` y se borran `_fbp` y `_fbc`. Sin `<noscript>`.
 - Eventos: `PageView` (al aceptar o al cargar con consentimiento), `ViewContent` (primera vez que
   se ve el formulario), `FormStart` y `FormStep` (custom, con `step` y `step_name`), `Lead` (solo
-  cuando el Apps Script responde `ok: true`, con `eventID`) y `Contact` (justo antes de abrir
+  cuando el servidor confirma que lo ha guardado, nunca con el campo trampa relleno ni dos veces por
+  envío, con `content_name: 'Taller gratuito'`, `eventID` y sin nombre ni teléfono) y `Contact` (justo antes de abrir
   WhatsApp). PageView y ViewContent van también por la API de conversiones con el mismo `event_id`.
-- `Lead` por la API de conversiones para **todos** los envíos, con `fn`, `ph` y `country` en
-  SHA-256 y `fbc`/`fbp` (solo con consentimiento)/IP/user agent. **Nunca se envían las respuestas del
-  formulario.** Mismo `event_id` que el píxel: Meta deduplica.
+- API de conversiones: **inactiva** mientras no haya `META_CAPI_TOKEN` (ver PENDIENTES antes de
+  activarla). Si se activa, manda el `Lead` de todos los envíos con `fn`, `ph` y `country` en
+  SHA-256 y el mismo `event_id` que el píxel (Meta deduplica). Nunca las respuestas.
 - El `Lead` sale siempre **antes** de abrir WhatsApp (unos 700 ms entre el Lead y la navegación,
   con `sendBeacon` o `fetch` con `keepalive`). Comprobado también con red 3G lenta.
 - Otros píxeles (TikTok, Google): hueco preparado en `loadMarketingTags()` de

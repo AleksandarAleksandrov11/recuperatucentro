@@ -15,6 +15,8 @@
  *  4. Si /api/lead falla: no hay Lead, la solicitud queda pendiente y se envía (con su Lead, una
  *     vez) en la siguiente visita.
  *  5. Con red 3G lenta, el Lead (píxel y CAPI) sale antes de la navegación a WhatsApp.
+ *  6. Campo trampa relleno (bot): el servidor no guarda nada y no sale ningún Lead.
+ *  7. Doble clic en Enviar: un solo lead guardado y un solo Lead.
  */
 import { spawn } from 'node:child_process';
 import { readFileSync, rmSync, existsSync } from 'node:fs';
@@ -225,8 +227,8 @@ try {
   const lead = readJsonl(LEADS).at(-1);
   const leadPx = evs(log, 'Lead');
   check(
-    'FormStep del paso 4 al enviar',
-    evs(log, 'FormStep').some((e) => e['cd[step]'] === '4'),
+    'FormStep del paso 5 al enviar',
+    evs(log, 'FormStep').some((e) => e['cd[step]'] === '5'),
   );
   check('Un solo Lead en el píxel', leadPx.length === 1, `${leadPx.length}`);
   check('Lead: eventID = event_id del lead guardado', leadPx[0]?.eid === lead?.request_id);
@@ -235,9 +237,16 @@ try {
     log.capiLead.length === 1 && log.capiLead[0].event_id === lead?.request_id,
   );
   check(
-    'Lead con advanced matching cifrado (ph, fn)',
-    /^[a-f0-9]{64}$/.test(leadPx[0]?.['ud[ph]'] ?? '') &&
-      /^[a-f0-9]{64}$/.test(leadPx[0]?.['ud[fn]'] ?? ''),
+    'Lead del píxel 955889623455481 con content_name «Taller gratuito»',
+    leadPx[0]?.id === pixelId && leadPx[0]?.['cd[content_name]'] === 'Taller gratuito',
+    `${leadPx[0]?.id} ${leadPx[0]?.['cd[content_name]']}`,
+  );
+  check(
+    'Lead sin nombre ni teléfono (ni cifrados)',
+    !Object.keys(leadPx[0] ?? {}).some((k) => k.startsWith('ud[')),
+    Object.keys(leadPx[0] ?? {})
+      .filter((k) => k.startsWith('ud['))
+      .join(','),
   );
   const t = log.timeline;
   check(
@@ -382,6 +391,51 @@ try {
       t.join(' > '),
     );
     check('3G lenta: un solo Lead', evs(log, 'Lead').length === 1);
+    await ctx.close();
+  }
+
+  // 6) Campo trampa relleno: sin Lead.
+  {
+    const { ctx, log } = await newContext();
+    const page = await ctx.newPage();
+    await page.goto(SITE, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Aceptar' }).click();
+    await waitFor(() => evs(log, 'PageView').length > 0);
+    await fillForm(page);
+    await page.evaluate(() => {
+      document.getElementById('website').value = 'http://spam.example';
+    });
+    const before = readJsonl(LEADS).length;
+    await page.getByRole('button', { name: 'Enviar y hablar con Lorena' }).click();
+    await page.waitForTimeout(2000);
+    check('Campo trampa relleno: no se guarda nada', readJsonl(LEADS).length === before);
+    check(
+      'Campo trampa relleno: ningún Lead (píxel ni CAPI) ni Contact',
+      evs(log, 'Lead').length === 0 &&
+        evs(log, 'Contact').length === 0 &&
+        log.capiLead.length === 0,
+    );
+    await ctx.close();
+  }
+
+  // 7) Doble clic en Enviar: un solo Lead.
+  {
+    const { ctx, log } = await newContext();
+    const page = await ctx.newPage();
+    await page.goto(SITE, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: 'Aceptar' }).click();
+    await waitFor(() => evs(log, 'PageView').length > 0);
+    await fillForm(page);
+    const before = readJsonl(LEADS).length;
+    await page.getByRole('button', { name: 'Enviar y hablar con Lorena' }).dblclick();
+    await waitFor(() => log.wa);
+    await page.waitForTimeout(500);
+    check('Doble clic: un solo lead guardado', readJsonl(LEADS).length === before + 1);
+    check(
+      'Doble clic: un solo Lead en el píxel y en la CAPI',
+      evs(log, 'Lead').length === 1 && log.capiLead.length === 1,
+      `${evs(log, 'Lead').length} / ${log.capiLead.length}`,
+    );
     await ctx.close();
   }
 } catch (error) {

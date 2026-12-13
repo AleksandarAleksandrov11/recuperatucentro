@@ -248,7 +248,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
   if (!raw) return fail(400, 'invalid_body');
 
-  // Antispam: ok sin guardar nada (y sin firma: no hay Lead para Meta).
+  // Antispam: ok sin guardar nada, sin `saved` y sin firma: el navegador no lanza el Lead.
   if (cleanText(raw.website, 200) !== '' || tooFast(raw, isJson)) {
     return isJson ? json({ ok: true }) : redirect('/gracias');
   }
@@ -271,7 +271,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   if (isJson) {
     const sig = signLead(lead.event_id, lead.telefono);
-    return json(sig ? { ok: true, sig } : { ok: true });
+    return json(sig ? { ok: true, saved: true, sig } : { ok: true, saved: true });
   }
 
   // Sin JS: Lead de la API de conversiones aquí mismo y gracias, que abre WhatsApp sola.

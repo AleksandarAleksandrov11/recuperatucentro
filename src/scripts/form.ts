@@ -47,7 +47,13 @@ const PENDING_KEY = 'rtc_pending_leads';
 const SUBMIT_LABEL = 'Enviar y hablar con Lorena';
 
 type Field = 'repite' | 'origen' | 'terapia' | 'nombre' | 'telefono' | 'privacidad';
-type LeadResponse = { ok?: boolean; error?: string; sig?: string; fields?: string[] };
+type LeadResponse = {
+  ok?: boolean;
+  saved?: boolean;
+  error?: string;
+  sig?: string;
+  fields?: string[];
+};
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -160,8 +166,10 @@ async function retryPending(): Promise<void> {
       removePending(payload.event_id);
       // El Lead cuenta igual (una sola vez por event_id), aunque ya no se abre WhatsApp.
       trackEvent('lead', { retry: true });
-      void trackLead(payload.event_id, { telefono: payload.telefono, nombre: payload.nombre });
-      sendCapiLead(payload, data.sig);
+      if (data.saved === true && !payload.website) {
+        trackLead(payload.event_id);
+        sendCapiLead(payload, data.sig);
+      }
     } catch (error) {
       if (error instanceof ValidationError) removePending(payload.event_id);
     }
@@ -724,13 +732,18 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
       return;
     }
 
-    // 1. Guardado. 2. Lead (píxel + CAPI, mismo event_id) antes de salir de la página.
+    // 1. Guardado. 2. Lead (píxel + CAPI, mismo event_id) antes de salir de la página. Solo si el
+    // servidor confirma que lo ha guardado: un envío antispam (campo trampa relleno o demasiado
+    // rápido) recibe ok sin `saved` y no cuenta como Lead.
     sent = true;
     removePending(payload.event_id);
     clearProgress();
-    trackEvent('lead');
-    await trackLead(payload.event_id, { telefono: payload.telefono, nombre: payload.nombre });
-    sendCapiLead(payload, data.sig);
+    const isLead = data.saved === true && !payload.website;
+    if (isLead) {
+      trackEvent('lead');
+      trackLead(payload.event_id);
+      sendCapiLead(payload, data.sig);
+    }
 
     // 3. Gracias en la tarjeta.
     showThanks(payload);
@@ -738,7 +751,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     // 4. WhatsApp en la misma pestaña, con el mensaje escrito.
     const href = waLink(payload);
     window.setTimeout(() => {
-      pixelTrack('Contact', { content_name: 'Formulario' });
+      if (isLead) pixelTrack('Contact', { content_name: 'Formulario' });
       trackEvent('whatsapp_auto');
       window.setTimeout(() => window.location.assign(href), 60);
     }, WA_DELAY_MS);

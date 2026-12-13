@@ -28,7 +28,7 @@ export const SITE = {
    * ID del Meta Pixel. Se puede poner aquí o en la variable PUBLIC_META_PIXEL_ID de Vercel.
    * Mientras sea PENDIENTE_PIXEL_ID no se carga nada de Meta.
    */
-  metaPixelId: fromEnv(env.PUBLIC_META_PIXEL_ID, 'PENDIENTE_PIXEL_ID'),
+  metaPixelId: fromEnv(env.PUBLIC_META_PIXEL_ID, '955889623455481'),
 
   /**
    * WhatsApp de Lorena (solo cifras, con prefijo de país). Solo se usa en el JavaScript que abre
@@ -66,7 +66,7 @@ export const SITE = {
     /** Solo como texto en los legales (nunca un enlace mailto). */
     email: 'recuperatucentro@gmail.com',
     actividad: 'Acompañamiento personal en patrones familiares',
-    ultimaActualizacion: '1 de diciembre de 2026',
+    ultimaActualizacion: '13 de diciembre de 2026',
   },
 } as const;
 

@@ -1,5 +1,8 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { SITE } from '../config/site';
+
+const L = SITE.legal;
 ---
 
 <Legal
@@ -10,8 +13,9 @@ import Legal from '../layouts/Legal.astro';
 >
   <p>
     Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web usa solo las
-    imprescindibles para funcionar y, si las aceptas, las de Meta para medir los anuncios. Puedes
-    cambiar tu elección cuando quieras:
+    imprescindibles para funcionar y, si las aceptas, las de Meta para medir los anuncios. Las de
+    marketing no se instalan hasta que pulsas «Aceptar» o las activas en «Configurar», y puedes
+    cambiar tu elección cuando quieras, aquí o en «Configurar cookies», al pie de cada página:
   </p>
   <p>
     <button type="button" class="boton" data-abrir-cookies>
@@ -78,6 +82,13 @@ import Legal from '../layouts/Legal.astro';
   </p>
 
   <h2>Marketing (solo si las aceptas)</h2>
+  <p>
+    Son cookies de terceros que pone Meta Platforms Ireland Limited (Merrion Road, Dublín 4,
+    Irlanda), la empresa de Facebook e Instagram, a través del píxel de Meta. Sirven para saber si
+    una visita o una solicitud llega desde un anuncio de Meta, medir cuántas solicitudes consigue
+    cada anuncio y mostrar los anuncios a personas a las que les puedan interesar. A Meta nunca se
+    envían tu nombre, tu teléfono ni tus respuestas al formulario.
+  </p>
   <section class="tabla" aria-label="Cookies de marketing" tabindex="0">
     <table>
       <thead>
@@ -91,29 +102,57 @@ import Legal from '../layouts/Legal.astro';
       <tbody>
         <tr>
           <td>_fbp</td>
-          <td>Meta</td>
-          <td>Relacionar tu visita con los anuncios de Meta.</td>
+          <td>Meta Platforms Ireland</td>
+          <td>
+            Identificar tu navegador para medir las visitas y solicitudes que llegan desde los
+            anuncios de Meta.
+          </td>
           <td>3 meses</td>
         </tr>
         <tr>
           <td>_fbc</td>
-          <td>Meta</td>
-          <td>Guardar el anuncio en el que hiciste clic.</td>
+          <td>Meta Platforms Ireland</td>
+          <td>
+            Guardar el clic en el anuncio de Meta desde el que llegaste (solo si vienes de un
+            anuncio).
+          </td>
           <td>3 meses</td>
         </tr>
         <tr>
           <td>fr y otras de Meta</td>
-          <td>Meta</td>
+          <td>Meta Platforms Ireland</td>
           <td>Medir y mejorar los anuncios, si tienes sesión iniciada en Facebook o Instagram.</td>
           <td>Hasta 3 meses</td>
         </tr>
       </tbody>
     </table>
   </section>
-  <p>Más información en la política de privacidad de Meta:</p>
+  <p>
+    La base legal es tu consentimiento. Meta puede transferir estos datos a Estados Unidos, con las
+    garantías del Marco de Privacidad de Datos UE-EE. UU. y las cláusulas contractuales tipo de la
+    Comisión Europea. Meta trata los datos también como responsable, según su propia política:
+  </p>
   <p>
     <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">
       facebook.com/privacy/policy
+    </a>
+  </p>
+
+  <h2>Cómo retirar el consentimiento</h2>
+  <p>
+    Pulsa «Configurar cookies» (arriba o al pie de cualquier página), desactiva Marketing y guarda.
+    El píxel deja de enviar datos y se borran las cookies _fbp y _fbc de esta web. Retirarlo no
+    afecta a lo tratado antes.
+  </p>
+
+  <h2>Responsable</h2>
+  <p>
+    {L.titularCompleto} ({L.nombreComercial}), NIF {L.nif}, {L.domicilio}. Para cualquier duda sobre
+    las cookies o tus datos, escribe a {L.email}.
+  </p>
+  <p>
+    <a href="/privacidad" target="_blank" rel="noopener">
+      Política de privacidad
     </a>
   </p>
 

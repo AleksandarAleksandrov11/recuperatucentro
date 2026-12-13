@@ -16,9 +16,11 @@
   data-tema="claro"
   hidden
 >
+  <p class="cb__titulo">Tu privacidad</p>
   <p class="cb__texto">
-    Uso cookies propias para que la web funcione y, si me dejas, de analítica y de Meta para medir
-    los anuncios.{' '}
+    Uso cookies técnicas para que la web funcione. Si me dejas, también uso las de Meta (Facebook e
+    Instagram) para medir mis anuncios. Puedes cambiar de opinión cuando quieras en «Configurar
+    cookies», al pie de la página.{' '}
     <a href="/cookies" target="_blank" rel="noopener">
       Política de cookies
     </a>
@@ -45,8 +47,8 @@
       <span>
         <span class="cb__cat-titulo">Marketing</span>
         <span class="cb__cat-texto">
-          Píxel de Meta, para saber qué anuncios funcionan y mostrar menos anuncios que no te
-          interesan.
+          Cookies de Meta Platforms Ireland (_fbp y _fbc) para medir los anuncios de Facebook e
+          Instagram. Nunca se envían tu nombre, tu teléfono ni tus respuestas.
         </span>
       </span>
       <input type="checkbox" id="cookies-marketing" class="cb__switch" />
@@ -98,6 +100,19 @@
 
   .cb:focus {
     outline: none;
+  }
+
+  .cb__titulo {
+    margin: 0 0 4px;
+    font-family: var(--font-titular);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1.2;
+    color: var(--petroleo);
+  }
+
+  .cb__texto {
+    margin: 0;
   }
 
   .cb__texto a {

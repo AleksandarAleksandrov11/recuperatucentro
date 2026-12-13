@@ -10,10 +10,13 @@ guarda** (queda un aviso en los logs de Vercel).
 - [ ] **Apps Script y hoja de leads.** Seguir `apps-script/README-apps-script.md`: crear la hoja,
       pegar `Code.gs`, poner la propiedad `LEAD_SECRET`, ejecutar `testLead` (y borrar la fila
       PRUEBA), publicar como aplicación web y poner `GOOGLE_SCRIPT_URL` y `LEAD_SECRET` en Vercel.
-- [ ] **ID del Meta Pixel.** Pegarlo en `metaPixelId` de `src/config/site.ts` (o en la variable
-      `PUBLIC_META_PIXEL_ID` de Vercel) y volver a desplegar. Ahora: `PENDIENTE_PIXEL_ID`.
-- [ ] **Token de la API de conversiones.** `META_CAPI_TOKEN` en Vercel (Production). Se genera en
-      el Administrador de eventos: el píxel → Configuración → API de conversiones → Generar token.
+- [x] **Meta Pixel**: Impulso 360 - Recupera tu centro (`955889623455481`), en `metaPixelId` de
+      `src/config/site.ts`. Solo carga con consentimiento de marketing. Si en Vercel existe la
+      variable `PUBLIC_META_PIXEL_ID`, manda ella: tiene que estar vacía o con ese mismo ID.
+- [ ] **API de conversiones: no activar sin revisar.** El código existe pero no envía nada mientras
+      no haya `META_CAPI_TOKEN` en Vercel. Si se activa, manda el Lead también sin consentimiento de
+      cookies y con nombre y teléfono cifrados (SHA-256): antes hay que decidirlo, ajustarlo y
+      actualizar la política de privacidad.
       Para probar: `META_TEST_EVENT_CODE` solo en Preview. Nunca en el repo ni en el chat.
 - [ ] **Dominio.** Añadir `recuperatucentro.com` y `www.recuperatucentro.com` al proyecto de Vercel
       y cambiar los DNS (ver README, "Dominio y DNS"). **Hoy el dominio apunta a GoHighLevel**: al

@@ -2,8 +2,9 @@
  * Meta Pixel cargado de forma programática y SOLO con consentimiento de marketing y con un ID
  * configurado (src/config/site.ts o PUBLIC_META_PIXEL_ID). Sin <noscript>: la imagen de reserva
  * enviaría un PageView sin consentimiento.
- * Eventos y parámetros cerrados (AllowedEvent y SafeParams): nunca las respuestas del formulario.
- * Nombre y teléfono solo en el Lead, como advanced matching manual ya cifrado en SHA-256.
+ * Píxel: Impulso 360 - Recupera tu centro (955889623455481), el mismo de los anuncios anteriores.
+ * Eventos y parámetros cerrados (AllowedEvent y SafeParams): nunca el nombre, el teléfono ni las
+ * respuestas del formulario.
  *
  * Otros píxeles (TikTok, Google): se añadirían aquí con la misma lógica, en loadMarketingTags()
  * y revokeMarketingTags(), que boot.ts llama según el consentimiento de marketing.
@@ -123,8 +124,11 @@ type AllowedEvent = StandardEvent | CustomEvent;
 const CUSTOM_EVENTS: readonly AllowedEvent[] = ['FormStart', 'FormStep'];
 const STEP_NAMES = ['repite', 'origen', 'terapia', 'nombre', 'whatsapp'] as const;
 
+type ContentName = 'Formulario' | 'Taller gratuito';
+const CONTENT_NAMES: readonly ContentName[] = ['Formulario', 'Taller gratuito'];
+
 export type SafeParams = {
-  content_name?: 'Formulario';
+  content_name?: ContentName;
   step?: number;
   step_name?: (typeof STEP_NAMES)[number];
 };
@@ -132,8 +136,10 @@ export type SafeParams = {
 /** Solo pasan los valores previstos. */
 function sanitize(params: SafeParams): SafeParams {
   const safe: SafeParams = {};
-  if (params.content_name === 'Formulario') safe.content_name = 'Formulario';
-  if (params.step !== undefined && [1, 2, 3, 4].includes(params.step)) safe.step = params.step;
+  if (params.content_name && CONTENT_NAMES.includes(params.content_name))
+    safe.content_name = params.content_name;
+  if (params.step !== undefined && params.step >= 1 && params.step <= STEP_NAMES.length)
+    safe.step = params.step;
   if (params.step_name && STEP_NAMES.includes(params.step_name)) safe.step_name = params.step_name;
   return safe;
 }
@@ -157,26 +163,12 @@ export function track(
   );
 }
 
-async function sha256Hex(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-/** Normalización de Meta para nombres (la misma que en src/lib/capi.ts). */
-const normName = (value: string) =>
-  value
-    .toLowerCase()
-    .normalize('NFC')
-    .replace(/[^\p{L}\p{M}]/gu, '');
-
 /**
- * Lead del píxel, una sola vez por event_id (sessionStorage), con el mismo event_id que la CAPI.
- * Antes, advanced matching manual con teléfono, nombre y país cifrados. Devuelve true si salió.
+ * Lead del píxel: una sola vez por event_id (sessionStorage), con content_name «Taller gratuito» y
+ * sin ningún dato de la persona. El event_id es el del envío (el mismo que usaría la CAPI para no
+ * contar dos veces). Devuelve true si salió.
  */
-export async function trackLead(
-  eventId: string,
-  user: { telefono: string; nombre: string },
-): Promise<boolean> {
+export function trackLead(eventId: string): boolean {
   if (!isPixelActive() || !window.fbq) return false;
   const key = `rtc_lead_${eventId}`;
   try {
@@ -185,17 +177,7 @@ export async function trackLead(
   } catch {
     // sin sessionStorage: sale igualmente
   }
-  try {
-    const phone = user.telefono.replace(/\D/g, '');
-    const fn = normName(user.nombre.trim().split(/\s+/)[0] ?? '');
-    const data: Record<string, string> = { ph: await sha256Hex(phone) };
-    if (fn) data.fn = await sha256Hex(fn);
-    if (user.telefono.startsWith('+34')) data.country = await sha256Hex('es');
-    window.fbq('init', getPixelId(), data);
-  } catch {
-    // sin crypto.subtle: Lead sin advanced matching
-  }
-  track('Lead', { content_name: 'Formulario' }, { eventID: eventId });
+  track('Lead', { content_name: 'Taller gratuito' }, { eventID: eventId });
   return true;
 }
 
