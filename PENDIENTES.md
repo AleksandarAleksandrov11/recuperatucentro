@@ -99,6 +99,10 @@ guarda** (queda un aviso en los logs de Vercel).
   su familia"). Si la hoja ya tenía leads con las columnas antiguas, se adapta sola con el primer
   lead nuevo, sin perder nada. Desde esta versión el Apps Script acepta cualquier texto en las
   respuestas, así que cambiar las opciones de la web ya no obliga a volver a pegarlo.
+- **«Otra cosa» abre un campo de texto** (opcional) para contarlo con sus palabras. Va a la
+  columna nueva "En sus palabras", al email de aviso y al mensaje de WhatsApp; nunca a Meta.
+  **Hay que pegar el `Code.gs` actual**: con el anterior, ese texto no se guarda. La hoja se
+  adapta sola con el primer lead nuevo, sin perder nada.
 - **Testimonios**: un solo carrusel infinito que se mueve solo hacia la izquierda (como se pidió).
   Se para al pasar el ratón, al tocarlo y con un botón de pausa (accesibilidad); con "reducir
   movimiento" activado no se mueve y se desliza a mano.

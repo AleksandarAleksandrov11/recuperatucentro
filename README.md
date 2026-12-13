@@ -78,8 +78,8 @@ hoja nueva → Extensiones → Apps Script → pegar `apps-script/Code.gs` → p
 hay que borrar) → Implementar como aplicación web (Ejecutar como: yo; acceso: cualquier usuario) →
 `GOOGLE_SCRIPT_URL` y `LEAD_SECRET` en Vercel.
 
-La hoja **Leads** tiene, en este orden: Fecha y hora · Nombre · WhatsApp · Qué se repite · En su
-familia · Terapia previa · utm_source · utm_medium · utm_campaign · utm_content · utm_term ·
+La hoja **Leads** tiene, en este orden: Fecha y hora · Nombre · WhatsApp · Qué se repite · En sus
+palabras (lo que cuenta si elige «Otra cosa») · En su familia · Terapia previa · utm_source · utm_medium · utm_campaign · utm_content · utm_term ·
 Estado. **Ningún ID de Meta** (ni fbclid, fbc, fbp, event_id ni IDs de anuncio).
 
 ## Meta: píxel y API de conversiones

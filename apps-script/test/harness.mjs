@@ -13,6 +13,7 @@ export const HEADERS = [
   'Nombre',
   'WhatsApp',
   'Qué se repite',
+  'En sus palabras',
   'En su familia',
   'Terapia previa',
   'utm_source',

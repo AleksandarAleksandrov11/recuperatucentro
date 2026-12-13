@@ -8,6 +8,7 @@ var HEADERS = [
   'Nombre',
   'WhatsApp',
   'Qué se repite',
+  'En sus palabras',
   'En su familia',
   'Terapia previa',
   'utm_source',
@@ -17,9 +18,9 @@ var HEADERS = [
   'utm_term',
   'Estado',
 ];
-var ANCHOS = [130, 140, 150, 320, 270, 270, 110, 110, 180, 180, 160, 170];
+var ANCHOS = [130, 140, 150, 320, 300, 270, 270, 110, 110, 180, 180, 160, 170];
 var COL_WHATSAPP = 3;
-var COL_ESTADO = 12;
+var COL_ESTADO = 13;
 
 var ESTADOS = ['Nuevo', 'Contactada', 'Conversación hecha', 'Clienta', 'Descartada'];
 var COLORES = {
@@ -111,6 +112,7 @@ function validateLead_(d) {
   if (!validPhone_(telefono)) return { ok: false, error: 'invalid_phone' };
   var repite = str_(d.repite, 100);
   if (!repite) return { ok: false, error: 'invalid_repite' };
+  var repiteOtro = str_(d.repite_otro, 300);
   var origen = str_(d.origen, 100);
   if (!origen) return { ok: false, error: 'invalid_origen' };
   var terapia = str_(d.terapia, 100);
@@ -122,6 +124,7 @@ function validateLead_(d) {
       nombre: nombre,
       telefono: telefono,
       repite: repite,
+      repite_otro: repiteOtro,
       origen: origen,
       terapia: terapia,
       utm_source: str_(d.utm_source, 200),
@@ -161,10 +164,14 @@ function getSheet_() {
     setupResumen_(ss);
   } else if (sheet.getLastRow() === 0) {
     setupSheet_(sheet);
-  } else if (sheet.getRange(1, 5).getValue() === 'Terapia previa') {
-    sheet.insertColumnBefore(5);
-    setupSheet_(sheet);
-    setupResumen_(ss);
+  } else {
+    var col5 = sheet.getRange(1, 5).getValue();
+    if (col5 === 'Terapia previa') sheet.insertColumnBefore(5);
+    if (col5 === 'Terapia previa' || col5 === 'En su familia') {
+      sheet.insertColumnBefore(5);
+      setupSheet_(sheet);
+      setupResumen_(ss);
+    }
   }
   return sheet;
 }
@@ -196,6 +203,7 @@ function applyFormats_(sheet) {
   columna_(sheet, 4).setWrap(true);
   columna_(sheet, 5).setWrap(true);
   columna_(sheet, 6).setWrap(true);
+  columna_(sheet, 7).setWrap(true);
   sheet.getRange(1, 1, sheet.getMaxRows(), HEADERS.length).setVerticalAlignment('top');
   var regla = SpreadsheetApp.newDataValidation()
     .requireValueInList(ESTADOS, true)
@@ -220,6 +228,7 @@ function buildRow_(lead, fecha) {
     sanitize_(lead.nombre, 40),
     lead.telefono,
     sanitize_(lead.repite, 100),
+    sanitize_(lead.repite_otro, 300),
     sanitize_(lead.origen, 100),
     sanitize_(lead.terapia, 100),
     sanitize_(lead.utm_source, 200),
@@ -270,7 +279,7 @@ function setupResumen_(ss) {
       " '" +
       label +
       "', count(A) 'Leads'";
-    return f('=IFERROR(QUERY(Leads!A2:L|"' + q + '"|0)|"Sin datos todavía")');
+    return f('=IFERROR(QUERY(Leads!A2:M|"' + q + '"|0)|"Sin datos todavía")');
   };
 
   sheet.getRange('A1').setValue('Contador de leads').setFontWeight('bold').setFontSize(14);
@@ -279,8 +288,8 @@ function setupResumen_(ss) {
     ['A4', 'Leads hoy', '=COUNTIFS(Leads!A2:A|">="&TODAY()|Leads!A2:A|"<"&(TODAY()+1))'],
     ['A5', 'Últimos 7 días', '=COUNTIFS(Leads!A2:A|">="&(TODAY()-6))'],
     ['A6', 'Este mes', '=COUNTIFS(Leads!A2:A|">="&EOMONTH(TODAY()|-1)+1)'],
-    ['A7', 'Pendientes de contactar', '=COUNTIF(Leads!L2:L|"Nuevo")'],
-    ['A8', 'Clientas', '=COUNTIF(Leads!L2:L|"Clienta")'],
+    ['A7', 'Pendientes de contactar', '=COUNTIF(Leads!M2:M|"Nuevo")'],
+    ['A8', 'Clientas', '=COUNTIF(Leads!M2:M|"Clienta")'],
   ].forEach(function (t) {
     var cell = sheet.getRange(t[0]);
     cell.setValue(t[1]).setFontWeight('bold');
@@ -289,10 +298,10 @@ function setupResumen_(ss) {
 
   [
     ['A10', 'Por lo que más se repite', 'D', 'Qué se repite'],
-    ['D10', 'Por lo que ve en su familia', 'E', 'En su familia'],
-    ['G10', 'Por campaña', 'I', 'Campaña'],
-    ['J10', 'Por anuncio', 'J', 'Anuncio'],
-    ['M10', 'Por estado', 'L', 'Estado'],
+    ['D10', 'Por lo que ve en su familia', 'F', 'En su familia'],
+    ['G10', 'Por campaña', 'J', 'Campaña'],
+    ['J10', 'Por anuncio', 'K', 'Anuncio'],
+    ['M10', 'Por estado', 'M', 'Estado'],
   ].forEach(function (b) {
     var head = sheet.getRange(b[0]);
     head.setValue(b[1]).setFontWeight('bold');
@@ -326,6 +335,7 @@ function buildEmail_(lead, sheetUrl) {
     ['Nombre', lead.nombre],
     ['WhatsApp', lead.telefono],
     ['Qué se repite', lead.repite],
+    ['En sus palabras', lead.repite_otro],
     ['En su familia', lead.origen],
     ['Terapia previa', lead.terapia],
     ['Campaña', lead.utm_campaign || '(sin campaña)'],
@@ -333,6 +343,9 @@ function buildEmail_(lead, sheetUrl) {
     ['Conjunto', lead.utm_term],
     ['Origen', [lead.utm_source, lead.utm_medium].filter(String).join(' / ')],
   ];
+  rows = rows.filter(function (r) {
+    return r[0] !== 'En sus palabras' || r[1];
+  });
   var text = ['Nuevo lead desde la landing de Recupera tu Centro.', ''];
   rows.forEach(function (r) {
     text.push(r[0] + ': ' + (r[1] || ''));

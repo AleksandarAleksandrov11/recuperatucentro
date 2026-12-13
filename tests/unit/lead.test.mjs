@@ -8,6 +8,7 @@ import {
   normalizePhone,
   validateNombre,
   whatsappMessage,
+  repiteOtro,
   cleanText,
   isOrigen,
   isRepite,
@@ -82,6 +83,21 @@ test('cleanText quita caracteres de control y espacios de más', () => {
   assert.equal(cleanText('  hola\u0000   mundo  '), 'hola mundo');
   assert.equal(cleanText('abcdef', 3), 'abc');
   assert.equal(cleanText(null), '');
+});
+
+test('«Otra cosa»: el texto solo cuenta con esa opción, limpio y con 300 caracteres como mucho', () => {
+  assert.equal(repiteOtro('Otra cosa', '  Me cuesta\n decir que no  '), 'Me cuesta decir que no');
+  assert.equal(repiteOtro('Me cuesta poner límites sin culpa', 'algo'), '');
+  assert.equal(repiteOtro('Otra cosa', undefined), '');
+  assert.equal(repiteOtro('Otra cosa', 'x'.repeat(500)).length, 300);
+});
+
+test('mensaje de WhatsApp con lo que cuenta en «Otra cosa»', () => {
+  assert.equal(
+    whatsappMessage('Marta', 'Otra cosa', 'Me cuesta decir que no a mi madre.'),
+    'Hola Lorena, soy Marta. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mi vida: Me cuesta decir que no a mi madre.',
+  );
+  assert.match(whatsappMessage('Marta', 'Otra cosa'), /en mi vida: Otra cosa\.$/);
 });
 
 test('mensaje de WhatsApp tras enviar', () => {

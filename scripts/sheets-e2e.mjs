@@ -111,6 +111,7 @@ try {
             'nombre',
             'origen',
             'repite',
+            'repite_otro',
             'request_id',
             'secret',
             'telefono',
@@ -136,24 +137,25 @@ try {
     check(
       'Fila: respuestas de los pasos 1, 2 y 3',
       r[3] === 'Repito la historia de mi madre o de mi familia' &&
-        r[4] === 'Sí, lo veo claramente en mi familia' &&
-        r[5] === 'No, sería mi primer proceso',
+        r[4] === '' &&
+        r[5] === 'Sí, lo veo claramente en mi familia' &&
+        r[6] === 'No, sería mi primer proceso',
     );
     check(
       'Fila: UTM con nombres de campaña',
-      r[6] === 'ig' &&
-        r[7] === 'paid_social' &&
-        r[8] === 'Invierno 2026' &&
-        r[10] === 'Mujeres 35-55',
+      r[7] === 'ig' &&
+        r[8] === 'paid_social' &&
+        r[9] === 'Invierno 2026' &&
+        r[11] === 'Mujeres 35-55',
     );
     check(
       'Fila: UTM con aspecto de fórmula guardado como texto',
-      r[9] === `'=HYPERLINK("x")`,
-      r[9],
+      r[10] === `'=HYPERLINK("x")`,
+      r[10],
     );
     check(
-      'Fila: Estado Nuevo y nada más después (12 columnas)',
-      r[11] === 'Nuevo' && r.length === 12,
+      'Fila: Estado Nuevo y nada más después (13 columnas)',
+      r[12] === 'Nuevo' && r.length === 13,
     );
     check(
       'La fila no lleva ningún ID',
@@ -199,9 +201,16 @@ try {
     });
     const page = await ctx.newPage();
     await page.goto(`${site.url}/`);
-    await page
-      .locator('label.opcion', { hasText: 'Reacciono con mis hijos o mi pareja como no quiero' })
-      .click();
+    check(
+      'Sin JS: el campo de «Otra cosa» está oculto hasta elegirla',
+      !(await page.locator('#repite-otro').isVisible()),
+    );
+    await page.locator('label.opcion', { hasText: 'Otra cosa' }).click();
+    check(
+      'Sin JS: al elegir «Otra cosa» aparece el campo de texto',
+      await page.locator('#repite-otro').isVisible(),
+    );
+    await page.fill('#repite-otro', 'Me cuesta decir que no a mi madre');
     await page.locator('label.opcion', { hasText: 'No lo sé, nunca lo he mirado' }).click();
     await page.locator('label.opcion', { hasText: 'Sí, alguno' }).click();
     await page.fill('#nombre', 'PRUEBA');
@@ -212,9 +221,18 @@ try {
     const r = row(3);
     check(
       'Sin JS: la fila se guarda',
-      r[1] === 'PRUEBA' &&
-        r[3] === 'Reacciono con mis hijos o mi pareja como no quiero' &&
-        r[11] === 'Nuevo',
+      r[1] === 'PRUEBA' && r[3] === 'Otra cosa' && r[12] === 'Nuevo',
+    );
+    check(
+      'Sin JS: lo que cuenta en «Otra cosa» se guarda en «En sus palabras»',
+      r[4] === 'Me cuesta decir que no a mi madre',
+      r[4],
+    );
+    check(
+      'Sin JS: el mensaje de WhatsApp lleva lo que ha contado',
+      decodeURIComponent(refresh ?? '').includes(
+        'Lo que más se repite en mi vida: Me cuesta decir que no a mi madre.',
+      ),
     );
     check(
       'Sin JS: /gracias abre WhatsApp sola con el mensaje (meta refresh, 1 s)',

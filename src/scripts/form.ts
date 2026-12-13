@@ -12,6 +12,9 @@
  * Si el envío falla, se conserva todo, se puede reintentar y el lead queda pendiente en
  * localStorage para reintentarlo en la siguiente visita. Ningún lead se pierde.
  *
+ * «Otra cosa» en el paso 1 no avanza sola: abre un campo de texto (opcional) para contarlo con sus
+ * palabras y se sigue con «Continuar». Ese texto va a la hoja y al mensaje de WhatsApp, nunca a Meta.
+ *
  * Eventos (Meta solo con consentimiento): ViewContent la primera vez que el formulario entra en
  * pantalla, FormStart al primer toque del paso 1, FormStep {step, step_name} al completar cada
  * paso (una vez por sesión). Vercel: form_step, form_submit, form_error, lead, whatsapp_auto.
@@ -19,11 +22,13 @@
 import {
   LIMITS,
   MESSAGES,
+  REPITE_OTRA,
   STEP_NAMES,
   isRepite,
   isOrigen,
   isTerapia,
   normalizePhone,
+  repiteOtro,
   validateNombre,
   whatsappMessage,
   type Device,
@@ -190,6 +195,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
   const submitBtn = form.querySelector<HTMLButtonElement>('[data-enviar]');
   const submitText = form.querySelector<HTMLElement>('[data-enviar-texto]');
   const regalo = form.querySelector<HTMLElement>('[data-regalo]');
+  const otro = form.querySelector<HTMLTextAreaElement>('#repite-otro');
   const nombre = form.querySelector<HTMLInputElement>('#nombre');
   const telefono = form.querySelector<HTMLInputElement>('#telefono');
   const prefijo = form.querySelector<HTMLSelectElement>('#prefijo');
@@ -303,6 +309,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
         PROGRESS_KEY,
         JSON.stringify({
           repite: radioValue('repite'),
+          repite_otro: otro?.value ?? '',
           origen: radioValue('origen'),
           terapia: radioValue('terapia'),
           nombre: nombre?.value ?? '',
@@ -338,6 +345,9 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
         if (input) input.checked = true;
       };
       check('repite', data.repite);
+      if (otro && typeof data.repite_otro === 'string') {
+        otro.value = data.repite_otro.slice(0, LIMITS.repiteOtroMax);
+      }
       check('origen', data.origen);
       check('terapia', data.terapia);
       if (nombre && typeof data.nombre === 'string') nombre.value = data.nombre.slice(0, 40);
@@ -571,12 +581,19 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     const viaArrow = arrowNav;
     arrowNav = false;
     if (viaArrow || step !== current) return;
+    // «Otra cosa»: sin avanzar, al campo de texto para que lo cuente.
+    if (step === 1 && input.value === REPITE_OTRA) {
+      window.clearTimeout(advanceTimer);
+      window.setTimeout(() => otro?.focus({ preventScroll: true }), 60);
+      return;
+    }
     window.clearTimeout(advanceTimer);
     advanceTimer = window.setTimeout(() => {
       if (current === step && !validateStep(step, false)) next();
     }, AUTO_ADVANCE_MS);
   });
 
+  otro?.addEventListener('input', saveProgress);
   nombre?.addEventListener('input', () => {
     if (validateNombre(nombre.value)) setError('nombre', null);
     saveProgress();
@@ -620,6 +637,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
     const attribution = getAttribution();
     return {
       repite: radioValue('repite') as LeadPayload['repite'],
+      repite_otro: repiteOtro(radioValue('repite'), otro?.value),
       origen: radioValue('origen') as LeadPayload['origen'],
       terapia: radioValue('terapia') as LeadPayload['terapia'],
       nombre: (nombre?.value ?? '').trim().replace(/\s+/g, ' ').slice(0, LIMITS.nombreMax),
@@ -642,7 +660,7 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
   }
 
   function waLink(payload: LeadPayload): string {
-    const text = whatsappMessage(payload.nombre, payload.repite);
+    const text = whatsappMessage(payload.nombre, payload.repite, payload.repite_otro);
     return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
   }
 
@@ -761,7 +779,8 @@ function init(root: HTMLElement, form: HTMLFormElement): void {
   const vv = window.visualViewport;
   function keepVisible(): void {
     const field = document.activeElement;
-    if (!vv || !(field instanceof HTMLInputElement) || !form.contains(field)) return;
+    const isText = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement;
+    if (!vv || !isText || !form.contains(field)) return;
     if (field.type === 'radio' || field.type === 'checkbox') return;
     const button = current === total ? submitBtn : nextBtn;
     if (!button || button.hidden) return;

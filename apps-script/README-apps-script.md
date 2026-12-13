@@ -25,7 +25,8 @@ conjunto o campaña). Los UTM con los nombres de campaña, anuncio y conjunto s�
 
 ### Columnas de la hoja Leads
 
-Fecha y hora · Nombre · WhatsApp · Qué se repite · En su familia · Terapia previa · utm_source ·
+Fecha y hora · Nombre · WhatsApp · Qué se repite · En sus palabras (lo que cuenta si elige «Otra cosa», puede ir
+vacío) · En su familia · Terapia previa · utm_source ·
 utm_medium · utm_campaign · utm_content · utm_term · Estado (desplegable con color: Nuevo, Contactada,
 Conversación hecha, Clienta, Descartada).
 

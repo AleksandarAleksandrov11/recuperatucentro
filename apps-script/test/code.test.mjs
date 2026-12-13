@@ -94,6 +94,7 @@ test('un lead válido se guarda en el orden de la hoja y avisa por email', () =>
     'PRUEBA',
     '+34600000000',
     'Reacciono con mis hijos o mi pareja como no quiero',
+    '',
     'Creo que sí, pero no sé de dónde viene',
     'Sí, alguno',
     'fb',
@@ -131,16 +132,16 @@ test('los textos que parecen fórmulas se guardan como texto', () => {
   post(ctx, valid({ nombre: '=Marta', utm_campaign: '=HYPERLINK("http://x")', utm_content: '@x' }));
   const row = leads.row(2);
   assert.equal(row[1], "'=Marta");
-  assert.equal(row[8], `'=HYPERLINK("http://x")`);
-  assert.equal(row[9], "'@x");
+  assert.equal(row[9], `'=HYPERLINK("http://x")`);
+  assert.equal(row[10], "'@x");
 });
 
 test('limita la longitud de los campos', () => {
   const { ctx, leads } = makeContext();
   post(ctx, valid({ utm_campaign: 'x'.repeat(500), utm_term: 'y'.repeat(500) }));
   const row = leads.row(2);
-  assert.equal(row[8].length, 200);
-  assert.equal(row[10].length, 200);
+  assert.equal(row[9].length, 200);
+  assert.equal(row[11].length, 200);
 });
 
 test('el email escapa el HTML', () => {
@@ -164,37 +165,82 @@ test('el código no menciona IDs de Meta en las filas', () => {
   assert.ok(!/request_id|fbclid|fbc|fbp|event_id/.test(body));
 });
 
-test('una hoja con las columnas antiguas se adapta sola sin perder los leads', () => {
+test('«Otra cosa» guarda lo que cuenta en «En sus palabras» y lo manda en el email', () => {
+  const { ctx, leads, mails } = makeContext();
+  post(ctx, valid({ repite: 'Otra cosa', repite_otro: 'Me cuesta  decir que no a mi madre' }));
+  const row = leads.row(2);
+  assert.equal(row[3], 'Otra cosa');
+  assert.equal(row[4], 'Me cuesta decir que no a mi madre');
+  assert.match(mails[0].body, /En sus palabras: Me cuesta decir que no a mi madre/);
+});
+
+test('sin texto de «Otra cosa» el email no lleva la fila «En sus palabras»', () => {
+  const { ctx, mails } = makeContext();
+  post(ctx, valid());
+  assert.ok(!mails[0].body.includes('En sus palabras'));
+});
+
+test('«En sus palabras» se limita a 300 caracteres y neutraliza fórmulas', () => {
   const { ctx, leads } = makeContext();
-  const antiguas = HEADERS.filter((h) => h !== 'En su familia');
+  post(ctx, valid({ repite: 'Otra cosa', repite_otro: '=' + 'x'.repeat(500) }));
+  assert.equal(leads.row(2)[4], "'=" + 'x'.repeat(299));
+});
+
+const migrar = (quitar, vieja) => {
+  const { ctx, leads } = makeContext();
+  const antiguas = HEADERS.filter((h) => !quitar.includes(h));
   for (let c = 1; c <= HEADERS.length; c++) leads.cell(1, c).v = undefined;
   antiguas.forEach((h, i) => (leads.cell(1, i + 1).v = h));
-  const vieja = [
-    'x',
-    'Ana',
-    '+34611111111',
-    'Otra cosa',
-    'Sí, alguno',
-    'fb',
-    '',
-    '',
-    '',
-    '',
-    'Clienta',
-  ];
   vieja.forEach((v, i) => (leads.cell(2, i + 1).v = v));
   assert.equal(post(ctx, valid()).ok, true);
   assert.deepEqual(
     HEADERS.map((_, i) => leads.cell(1, i + 1).v),
     HEADERS,
   );
-  assert.deepEqual(leads.row(2).slice(1, 6), [
+  assert.equal(leads.row(2)[12], 'Clienta');
+  assert.equal(leads.row(3)[5], 'Creo que sí, pero no sé de dónde viene');
+  return leads;
+};
+
+test('una hoja de 11 columnas (sin «En su familia») se adapta sola sin perder los leads', () => {
+  const leads = migrar(
+    ['En sus palabras', 'En su familia'],
+    ['x', 'Ana', '+34611111111', 'Otra cosa', 'Sí, alguno', 'fb', '', '', '', '', 'Clienta'],
+  );
+  assert.deepEqual(leads.row(2).slice(1, 7), [
     'Ana',
     '+34611111111',
     'Otra cosa',
     undefined,
+    undefined,
     'Sí, alguno',
   ]);
-  assert.equal(leads.row(2)[11], 'Clienta');
-  assert.equal(leads.row(3)[4], 'Creo que sí, pero no sé de dónde viene');
+});
+
+test('una hoja de 12 columnas (sin «En sus palabras») se adapta sola sin perder los leads', () => {
+  const leads = migrar(
+    ['En sus palabras'],
+    [
+      'x',
+      'Ana',
+      '+34611111111',
+      'Otra cosa',
+      'No lo sé, nunca lo he mirado',
+      'Sí, alguno',
+      'fb',
+      '',
+      '',
+      '',
+      '',
+      'Clienta',
+    ],
+  );
+  assert.deepEqual(leads.row(2).slice(1, 7), [
+    'Ana',
+    '+34611111111',
+    'Otra cosa',
+    undefined,
+    'No lo sé, nunca lo he mirado',
+    'Sí, alguno',
+  ]);
 });

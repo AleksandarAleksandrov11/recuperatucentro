@@ -7,10 +7,12 @@
  * abre WhatsApp. El enlace de WhatsApp no existe en el HTML: lo construye form.ts tras el envío.
  */
 import {
+  LIMITS,
   MESSAGES,
   ORIGEN_OPCIONES,
   PREFIJOS,
   REPITE_OPCIONES,
+  REPITE_OTRA,
   TERAPIA_OPCIONES,
 } from '../lib/lead';
 import { SITE } from '../config/site';
@@ -62,11 +64,28 @@ import { SITE } from '../config/site';
                   value={op}
                   required={i === 0}
                   class="opcion__input"
+                  data-otra={op === REPITE_OTRA ? '' : undefined}
+                  aria-controls={op === REPITE_OTRA ? 'repite-otro' : undefined}
                 />
                 <span class="opcion__marca" aria-hidden="true" />
                 <span class="opcion__texto">{op}</span>
               </label>
             ))}
+          </div>
+          <!-- Solo con «Otra cosa» (por CSS, también sin JS). Opcional. -->
+          <div class="otra" data-otra-campo>
+            <label class="campo__etiqueta" for="repite-otro">
+              Cuéntamelo con tus palabras <span class="otra__opcional">(si quieres)</span>
+            </label>
+            <textarea
+              id="repite-otro"
+              name="repite_otro"
+              class="campo otra__texto"
+              rows="3"
+              maxlength={LIMITS.repiteOtroMax}
+              autocapitalize="sentences"
+              enterkeyhint="next"
+            ></textarea>
           </div>
           <p class="error" id="error-repite" data-error="repite" hidden>
             {MESSAGES.repite}
@@ -534,6 +553,41 @@ import { SITE } from '../config/site';
     .opcion__texto {
       font-size: 1.0625rem;
     }
+  }
+
+  /* «Otra cosa»: el campo de texto aparece al elegirla. */
+  .otra {
+    display: none;
+    margin-top: 16px;
+  }
+
+  .paso:has([data-otra]:checked) .otra {
+    display: block;
+    animation: otra-entra 0.28s var(--ease);
+  }
+
+  @keyframes otra-entra {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paso:has([data-otra]:checked) .otra {
+      animation: none;
+    }
+  }
+
+  .otra__opcional {
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  .otra__texto {
+    min-height: 104px;
+    padding: 14px 16px;
+    resize: vertical;
   }
 
   /* ---------- Campos ---------- */

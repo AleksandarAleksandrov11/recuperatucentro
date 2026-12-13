@@ -13,6 +13,9 @@ export const REPITE_OPCIONES = [
   'Otra cosa',
 ] as const;
 
+/** Opción del paso 1 que abre un campo de texto para contarlo con sus palabras. */
+export const REPITE_OTRA = 'Otra cosa';
+
 /** Paso 2: ¿Lo has visto antes en tu madre, tu padre o tus abuelos? */
 export const ORIGEN_OPCIONES = [
   'Sí, lo veo claramente en mi familia',
@@ -73,6 +76,8 @@ export const PREFIJOS = [
 export const LIMITS = {
   nombreMin: 2,
   nombreMax: 40,
+  /** Texto libre de «Otra cosa» (opcional). */
+  repiteOtroMax: 300,
   /** Tiempo mínimo entre que se empieza y se envía (antispam). */
   minFillMs: 3000,
 } as const;
@@ -182,6 +187,8 @@ export type Device = 'mobile' | 'tablet' | 'desktop' | '';
 /** Lo que el navegador envía a /api/lead. */
 export type LeadPayload = {
   repite: Repite;
+  /** Lo que cuenta con sus palabras si elige «Otra cosa» (opcional, vacío en otro caso). */
+  repite_otro: string;
   origen: Origen;
   terapia: Terapia;
   nombre: string;
@@ -204,6 +211,12 @@ export type LeadPayload = {
   submitted_at: number | null;
 };
 
+/** Texto libre de «Otra cosa»: solo cuenta con esa opción; limpio y recortado. */
+export const repiteOtro = (repite: unknown, otro: unknown): string =>
+  repite === REPITE_OTRA ? cleanText(otro, LIMITS.repiteOtroMax) : '';
+
 /** Mensaje de WhatsApp que se abre tras enviar el formulario. */
-export const whatsappMessage = (nombre: string, repite: string): string =>
-  `Hola Lorena, soy ${nombre}. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mi vida: ${repite}.`;
+export const whatsappMessage = (nombre: string, repite: string, otro = ''): string => {
+  const lo = otro ? otro.replace(/[.\s]+$/, '') : repite;
+  return `Hola Lorena, soy ${nombre}. Acabo de rellenar el formulario de tu web y quiero ver el taller gratuito. Lo que más se repite en mi vida: ${lo}.`;
+};

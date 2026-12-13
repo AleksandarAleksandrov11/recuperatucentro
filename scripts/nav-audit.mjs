@@ -133,6 +133,18 @@ try {
     // Formulario a medias: el CTA enfoca el paso pendiente.
     await page.getByText('Otra cosa', { exact: true }).click();
     await sleep(600);
+    const otro = await page.evaluate(() => {
+      const t = document.getElementById('repite-otro');
+      return { visible: Boolean(t?.offsetParent), focused: document.activeElement === t };
+    });
+    check(
+      `${name}: «Otra cosa» abre el campo de texto con el foco y no avanza`,
+      otro.visible && otro.focused,
+      JSON.stringify(otro),
+    );
+    await page.fill('#repite-otro', 'Me cuesta decir que no a mi madre');
+    await page.getByRole('button', { name: 'Continuar' }).click();
+    await sleep(600);
     await page.getByText('No lo sé, nunca lo he mirado', { exact: true }).click();
     await sleep(600);
     await page.getByText('Sí, alguno', { exact: true }).click();

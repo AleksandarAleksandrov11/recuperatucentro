@@ -29,6 +29,7 @@ import {
   isTerapia,
   maskPhone,
   normalizePhone,
+  repiteOtro,
   validateNombre,
   type Origen,
   type Repite,
@@ -50,6 +51,8 @@ export type Lead = {
   nombre: string;
   telefono: string;
   repite: Repite;
+  /** Lo que cuenta con sus palabras si elige «Otra cosa» (puede ir vacío). */
+  repite_otro: string;
   origen: Origen;
   terapia: Terapia;
   utm_source: string;
@@ -124,6 +127,7 @@ export function buildLead(raw: Raw): { lead?: Lead; fields: string[] } {
       nombre,
       telefono,
       repite,
+      repite_otro: repiteOtro(repite, raw.repite_otro),
       origen,
       terapia,
       utm_source: cleanText(raw.utm_source, 200),
@@ -149,6 +153,7 @@ export const appsScriptBody = (lead: Lead, secret: string | undefined) => ({
   nombre: lead.nombre,
   telefono: lead.telefono,
   repite: lead.repite,
+  repite_otro: lead.repite_otro,
   origen: lead.origen,
   terapia: lead.terapia,
   utm_source: lead.utm_source,
@@ -278,7 +283,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (firstTime(lead.event_id)) await sendLeadEvent(capiFromForm(lead, request), request);
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
   return redirect('/gracias', {
-    'set-cookie': `${THANKS_COOKIE}=${encodeThanks(lead.nombre, lead.repite)}; Max-Age=600; Path=/gracias; HttpOnly; SameSite=Lax${secure}`,
+    'set-cookie': `${THANKS_COOKIE}=${encodeThanks(lead.nombre, lead.repite, lead.repite_otro)}; Max-Age=600; Path=/gracias; HttpOnly; SameSite=Lax${secure}`,
   });
 };
 

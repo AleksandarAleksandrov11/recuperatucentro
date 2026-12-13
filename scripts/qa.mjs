@@ -238,6 +238,9 @@ try {
       await page.evaluate(() => document.getElementById('formulario').scrollIntoView());
       await page.getByText('Otra cosa', { exact: true }).click();
       await sleep(500);
+      await page.fill('#repite-otro', 'Me cuesta decir que no a mi madre');
+      await page.getByRole('button', { name: 'Continuar' }).click();
+      await sleep(500);
       await page.getByText('No lo sé, nunca lo he mirado', { exact: true }).click();
       await sleep(500);
       await page.getByText('Sí, alguno', { exact: true }).click();
