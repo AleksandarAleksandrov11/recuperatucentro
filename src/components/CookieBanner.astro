@@ -18,9 +18,8 @@
 >
   <p class="cb__titulo">Tu privacidad</p>
   <p class="cb__texto">
-    Uso cookies técnicas para que la web funcione. Si me dejas, también uso las de Meta (Facebook e
-    Instagram) para medir mis anuncios. Puedes cambiar de opinión cuando quieras en «Configurar
-    cookies», al pie de la página.{' '}
+    Uso cookies técnicas para que la web funcione y, si me dejas, las de Meta (Facebook e Instagram)
+    para medir mis anuncios. Puedes cambiarlo cuando quieras en «Configurar cookies».{' '}
     <a href="/cookies" target="_blank" rel="noopener">
       Política de cookies
     </a>
@@ -113,6 +112,18 @@
 
   .cb__texto {
     margin: 0;
+  }
+
+  /* Pantallas bajas (móviles pequeños): sin título y texto algo menor, para no tapar la página. */
+  @media (max-height: 640px) {
+    .cb__titulo {
+      display: none;
+    }
+
+    .cb__texto {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
   }
 
   .cb__texto a {
